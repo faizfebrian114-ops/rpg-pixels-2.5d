@@ -18,6 +18,8 @@ var side := 1
 var stride := 0.0
 var impulse := Vector2.ZERO
 var tactic := 0.0
+var patrol_offset := Vector2(46,13)
+var patrol_time := 1.3
 
 func setup(scene, data: Resource, group: int):
 	world = scene
@@ -89,8 +91,8 @@ func _physics_process(dt):
 			if Sight.sees(self,spec.detection): Sight.alert(self)
 			elif state==State.IDLE and age>1.5: enter(State.PATROL)
 			elif state==State.PATROL:
-				motion.go(self,home+Vector2(46*side,13),0.36,dt)
-				if age>1.3:
+				motion.go(self,home+Vector2(patrol_offset.x*side,patrol_offset.y),0.36,dt)
+				if age>patrol_time:
 					side *= -1
 					enter(State.IDLE)
 		State.ALERT:
