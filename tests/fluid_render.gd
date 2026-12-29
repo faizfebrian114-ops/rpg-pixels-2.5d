@@ -17,7 +17,7 @@ func _initialize():
 	await tap(KEY_F3)
 	swing(Vector2.RIGHT)
 	await wait(10)
-	check(h.active and h.pose.slash.visible and h.weapon.struck.size()==1,"active strike")
+	check(h.active and h.pose.trail.get_point_count()>0 and h.weapon.struck.size()==1,"active strike")
 	await shot("debug-strike")
 	await wait(13)
 	await tap(KEY_SPACE)

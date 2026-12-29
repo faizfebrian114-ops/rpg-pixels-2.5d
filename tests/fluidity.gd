@@ -73,7 +73,7 @@ func windows():
 	swing(Vector2.RIGHT)
 	await wait(20)
 	check(h.combo==1 and h.state==h.State.ATTACK,"second attack")
-	await wait(13)
+	await wait(3)
 	check(not h.can_cancel(),"locked early recovery")
 	h.request("roll")
 	await wait(2)

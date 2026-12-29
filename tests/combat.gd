@@ -73,7 +73,8 @@ func combos():
 	await wait(2)
 	swing(Vector2.RIGHT)
 	for i in 3:
-		await wait(15)
+		# Press in active frames, before the 120 ms buffer can reach cancel.
+		await wait([7,6,10][i])
 		check(h.state==h.State.ATTACK and h.combo==i,"combo "+str(i))
 		swing(Vector2.RIGHT)
 		await tap(KEY_SPACE)

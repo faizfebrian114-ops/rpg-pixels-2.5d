@@ -17,7 +17,7 @@ const POTION = 40
 const CHARGES = 3
 const RESPAWN = 1.7
 # Each tuple is wind-up, active time and recovery in seconds.
-const SWINGS = [Vector3(0.10,0.13,0.20),Vector3(0.09,0.14,0.21),Vector3(0.17,0.16,0.37)]
+const SWINGS = [Vector3(0.08,0.10,0.14),Vector3(0.07,0.11,0.15),Vector3(0.14,0.12,0.22)]
 const BLADE = 20
 const REACH = 46.0
 const FOES = {

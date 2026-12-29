@@ -18,13 +18,23 @@ var flash := 0.0
 var impulse := Vector2.ZERO
 var spawn: Vector2
 var fx
+@export_range(0,360,1) var protection_degrees := 120.0
 var guard := false
+var raise := 0.0
+var impact_left := 0.0
+
 var queued := ""
 var queue_left := 0.0
 var roll_axis := Vector2.ZERO
 var active := false
 var cursor: Vector2
 var stride := 0.0
+
+func direction_index() -> int:
+	return posmod(roundi(atan2(face.x,face.y)*4/PI),8)
+
+func protects(incoming: Vector2) -> bool:
+	return state==State.BLOCK and face.dot(incoming.normalized())+0.00001 >= cos(deg_to_rad(protection_degrees/2))
 
 func movement() -> Vector2:
 	var axis := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
@@ -63,7 +73,7 @@ func _ready():
 	cursor = get_viewport_rect().size/2+Vector2.RIGHT*60
 
 func aim() -> Vector2:
-	var d := cursor - get_global_transform_with_canvas().origin + Vector2(0,18)
+	var d := get_global_transform_with_canvas().affine_inverse()*cursor + Vector2(0,18)
 	if d.length_squared()<4: return face
 	return Vector2.RIGHT.rotated(roundf(d.angle()*4/PI)*PI/4)
 
@@ -87,6 +97,7 @@ func enter(next: State):
 	elapsed = 0
 	buffered = false
 	active = false
+	if next!=State.BLOCK: impact_left = 0
 	if next!=State.MOVE: queued = ""
 	if state==State.ATTACK:
 		weapon.begin()
@@ -96,8 +107,10 @@ func enter(next: State):
 func receive(amount: int, source: Vector2):
 	if state in [State.DEATH,State.HURT] or invulnerable(): return
 	var away := (position-source).normalized()
-	if state==State.BLOCK and face.dot(-away)>0.15 and stats.spend(B.GUARD_HIT):
-		fx.impact(position,0,false,away)
+	if protects(-away) and stats.spend(B.GUARD_HIT):
+		impact_left = 0.14
+		pose.animate()
+		fx.impact(position+pose.shield.position+Vector2(0,20),0,false,away)
 		return
 	stats.adjust(-amount)
 	fx.impact(position,amount,true,away)
@@ -108,6 +121,7 @@ func receive(amount: int, source: Vector2):
 func _physics_process(dt):
 	if fx.freeze>0: return
 	elapsed += dt
+	impact_left = maxf(0,impact_left-dt)
 	flash = maxf(0,flash-dt)
 	var axis := movement()
 	velocity = Vector2.ZERO
@@ -166,6 +180,7 @@ func _physics_process(dt):
 				$Camera2D.reset_smoothing()
 				enter(State.MOVE)
 	if state not in [State.DODGE,State.BLOCK]: stats.regenerate(dt)
+	raise = move_toward(raise,1.0 if state==State.BLOCK else 0.0,dt/0.1)
 	move_and_slide()
 	stride += dt*(velocity.length()/12 if velocity.length()>0 else 1.6)
 	pose.animate()
