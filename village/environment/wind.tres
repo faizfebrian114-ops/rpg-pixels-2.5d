@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[sub_resource type="Shader" id="wind"]
+code = "shader_type canvas_item;
+varying float phase; varying vec4 tint;
+void vertex(){
+    tint = COLOR; phase = MODEL_MATRIX[3].x * 0.027 + MODEL_MATRIX[3].y * 0.012;
+}
+void fragment(){
+    float bend = (1.0-UV.y) * sin(TIME * 1.8 + phase + UV.y * 2.0);
+    vec2 uv = UV + vec2(round(bend * 1.6) * TEXTURE_PIXEL_SIZE.x, 0.0);
+    COLOR = texture(TEXTURE, clamp(uv, 0.0, 1.0)) * tint;
+}"
+
+[resource]
+shader = SubResource("wind")

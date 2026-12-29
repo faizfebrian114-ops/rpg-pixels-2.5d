@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="rpg_pixels"
-run/main_scene="res://AssetPreviewV2.tscn"
+run/main_scene="res://PlayableVillage.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 [display]
 window/size/viewport_width=640

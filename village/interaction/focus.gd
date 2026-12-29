@@ -1,0 +1,29 @@
+extends CanvasLayer
+
+var target: VillageInteractive
+var timer := 0.0
+@onready var player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(delta):
+	timer -= delta
+	$Message.visible = timer > 0
+	target = null
+	var best := 48.0
+	for item in get_tree().get_nodes_in_group("usable"):
+		var distance: float = player.global_position.distance_to(item.global_position)
+		if distance >= best:
+			continue
+		var query := PhysicsRayQueryParameters2D.create(player.global_position,item.global_position,1,[player.get_rid(),item.blocker.get_rid()])
+		if player.get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+			target = item
+			best = distance
+	$Hint.visible = target != null
+	if target:
+		$Hint.text = "[E]  "+target.prompt()
+
+func _unhandled_key_input(event: InputEvent):
+	if target and event.pressed and not event.echo and event.keycode == KEY_E:
+		var response := target.use(player)
+		timer = 3.5 if response else 0.0
+		$Message.text = response
+		$Hint.text = "[E]  "+target.prompt()

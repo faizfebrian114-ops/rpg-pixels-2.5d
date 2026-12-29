@@ -1,6 +1,12 @@
-# rpg_pixels — Environment Asset Pack V1
+# rpg_pixels — Standar visual resmi
 
-Buka project.godot dengan Godot 4.8 dan tekan F5. Spasi atau Enter menukar tampilan desa dan katalog. Di editor, ubah properti Catalog pada node AssetPreview.
+**Environment Asset Pack V2** pada commit `adb3fd1` menjadi acuan untuk Playable Village V1 dan pengembangan selanjutnya. Lihat [panduan Rowan](docs/ROWAN.md). F5 menjalankan PlayableVillage.tscn.
+
+Pertahankan grid 32 px, kamera ortografis menatap dari atas, tinggi aktor dewasa sekitar 41 px, tekstur nearest tanpa mipmap, atap dengan kedua sisi kemiringan terlihat, serta warna hangat sisi kiri atas dan bayangan sejuk menuju kanan bawah. Pakai landmark dengan siluet berbeda untuk orientasi. Saat menambah aset, bandingkan di viewport 640 × 384 dengan karakter berdiri di depan pintu.
+
+## Arsip — Environment Asset Pack V1
+
+Buka AssetPreview.tscn di Godot 4.8 dan tekan F6. Spasi atau Enter menukar tampilan desa dan katalog. Di editor, ubah properti Catalog pada node AssetPreview.
 
 ## Bahasa visual
 
@@ -35,7 +41,7 @@ Dari akar proyek dengan Python 3 dan Pillow, jalankan `python tests/validate_ass
 
 V1 menyusun dua fasad setinggi hampir setengah layar pada sumbu yang sama. Jalan berbentuk T dan pengulangan batu memperkuat kesan panggung. Acuan awal memperlihatkan lantai dan tajuk dari atas serta jarak antarobjek yang mudah dinilai dari sosok manusia. Di V2, gunakan tinggi karakter 41 px dan bukaan pintu sekitar 30 px sebagai patokan. Pertahankan orientasi selatan, cahaya kiri atas dan bayangan ke kanan bawah.
 
-F5 menjalankan AssetPreviewV2.tscn. Gunakan WASD atau panah. Dari titik awal, bergerak ke kiri lalu ke utara melewati celah rumah kayu. Ikuti jalan ke timur menuju gerbang hutan. Rumah batu berada di ujung cabang utara sebelum gerbang. F6 pada AssetPreview.tscn tetap menjalankan V1.
+Buka AssetPreviewV2.tscn lalu tekan F6. Gunakan WASD atau panah. Dari titik awal, bergerak ke kiri lalu ke utara melewati celah rumah kayu. Ikuti jalan ke timur menuju gerbang hutan. Rumah batu berada di ujung cabang utara sebelum gerbang. F6 pada AssetPreview.tscn tetap menjalankan V1.
 
 - Peta 80 × 52 tile dibangun saat runtime oleh v2/valley.gd. Objek diurutkan menurut kaki. Collision ditempatkan di batang dan bagian bawah objek. Tajuk acak meredup di dekat pemain.
 - Rumah menggunakan titik tengah bawah sebagai acuan. Gabungkan inside dan walls pada posisi 25 px di atas titik ini, front pada titik acuan dan roof 24 px di atasnya. Perabot menyatu dengan gambar ruangan. Dua rancangan digunakan ulang untuk empat rumah.
