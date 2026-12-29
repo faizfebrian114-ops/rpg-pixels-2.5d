@@ -1,0 +1,55 @@
+extends "res://tests/combat_movie.gd"
+
+func roll(dir: int):
+	var v := Vector2.RIGHT.rotated(PI*dir/4)
+	var actions := []
+	if v.x>0.5: actions.append("ui_right")
+	if v.x< -0.5: actions.append("ui_left")
+	if v.y>0.5: actions.append("ui_down")
+	if v.y< -0.5: actions.append("ui_up")
+	for action in actions: Input.action_press(action)
+	await hold(1)
+	key(KEY_SPACE,true)
+	await hold(2)
+	print("roll ",dir," ",h.state," stamina ",h.stats.stamina," enemy ",arena.foes[1].state)
+	key(KEY_SPACE,false)
+	await hold(11)
+	for action in actions: Input.action_release(action)
+
+func _initialize():
+	change_scene_to_file("res://CombatTest.tscn")
+	await hold(4)
+	arena = current_scene
+	h = arena.hero
+	await hold(16)
+	await walk(Vector2(328,575),false)
+	for i in [0,1,6,7]:
+		await roll(i)
+		await hold(15)
+		await roll((i+4)%8)
+		await hold(54)
+	await walk(Vector2(399,482),false)
+	for i in 3:
+		slash(arena.foes[0])
+		await hold(13)
+		print("attack ",h.combo," dummy ",arena.foes[0].stats.hp)
+	await hold(26)
+	slash(arena.foes[0])
+	await hold(10)
+	await roll(3)
+	await walk(Vector2(455,540),false)
+	await walk(Vector2(686,482),false)
+	await hold(6)
+	await roll(4)
+	await hold(6)
+	await fight(arena.foes[1])
+	await walk(Vector2(825,478),false)
+	await walk(Vector2(960,472),false)
+	await walk(Vector2(1094,572),false)
+	await hold(6)
+	await roll(6)
+	await fight(arena.foes[2])
+	await hold(28)
+	print("duration frames ",Engine.get_process_frames())
+	if DisplayServer.get_name()=="headless": OS.delay_msec(500)
+	quit()

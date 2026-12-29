@@ -126,9 +126,10 @@ func landscape():
 	prop("flora/stump",Vector2(1148,695),28)
 	prop("legacy/props/rocks",Vector2(1282,534),49,24)
 	for p in [Vector2(1021,511),Vector2(1110,460),Vector2(1325,742),Vector2(580,335),Vector2(667,589),Vector2(875,305)]:
-		prop("legacy/vegetation/bush",p,0)
-		VillageArt.draw_at($Depth,"flora/fern",p+Vector2(24,4)).material = VillageArt.WIND
-		VillageArt.draw_at($Depth,"legacy/vegetation/flowers",p+Vector2(-23,6)).material = VillageArt.WIND
+		var bush := VillageArt.draw_at($Depth,"legacy/vegetation/bush",p,-2)
+		VillageArt.cast(bush)
+		VillageArt.draw_at($Depth,"flora/fern",p+Vector2(24,4),-2).material = VillageArt.WIND
+		VillageArt.draw_at($Depth,"legacy/vegetation/flowers",p+Vector2(-23,6),-2).material = VillageArt.WIND
 	for i in 245:
 		var pos := Vector2(rng.randi_range(24,1510),rng.randi_range(55,942))
 		if pos.y>310 and pos.y<790: continue

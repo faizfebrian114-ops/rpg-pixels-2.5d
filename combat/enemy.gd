@@ -75,7 +75,7 @@ func enter(next: State):
 func receive(amount: int, source: Vector2):
 	if state==State.DEATH: return
 	stats.adjust(-amount)
-	arena.fx.impact(position,amount)
+	arena.fx.impact(position,amount,false,position.direction_to(source)*-1)
 	impulse = (position-source).normalized()*160
 	enter(State.HURT if stats.hp else State.DEATH)
 
@@ -103,7 +103,7 @@ func _physics_process(dt):
 	elif state==State.HURT:
 		if kind!="dummy":
 			velocity = impulse
-			impulse = impulse.move_toward(Vector2.ZERO,1250*dt)
+			impulse *= exp(-13*dt)
 		if age>=0.21: enter(State.IDLE)
 	elif kind=="dummy":
 		if age>2 and stats.hp<spec.hp: stats.adjust(spec.hp)
@@ -145,23 +145,41 @@ func animate():
 	cleave.visible = active and kind=="bone"
 	cleave.position = Vector2(0,-18)+face*26
 	cleave.rotation = face.angle()
-	var index := 1 if absf(face.x)>0.4 else (0 if face.y>0 else 2)
-	if (kind=="bone" and charge) or (kind=="wolf" and active): index = 3
-	body.texture = frames[index]
+	var sheet = preload("res://combat/art/bone_motion.png") if kind=="bone" else preload("res://combat/art/wolf_motion.png")
+	var use_sheet := kind!="dummy" and (state==State.ATTACK or velocity.length()>1 or state==State.DEATH)
+	var phase := int(stride)%6
+	var texture = sheet
+	if not use_sheet:
+		texture = frames[1 if absf(face.x)>0.4 else (0 if face.y>0 else 2)]
+		phase = 0
+	elif state==State.ATTACK:
+		var timing: Vector3 = spec.timing
+		if charge:
+			phase = 6+mini(2,int(age/timing.x*3)) if kind=="bone" else 6
+		elif active:
+			phase = (9 if kind=="bone" else 7)+mini(2,int((age-timing.x)/timing.y*3))
+		else:
+			var rest := (age-timing.x-timing.y)/timing.z
+			phase = (11 if rest<0.55 else 0) if kind=="bone" else (10 if rest<0.14 else (11 if rest<0.6 else 0))
+	elif state==State.DEATH: phase = 11
+	elif state==State.HURT: phase = 1
+	for sprite in [body,shade]:
+		if sprite.texture!=texture:
+			sprite.frame = 0
+			sprite.texture = texture
+			sprite.hframes = 6 if use_sheet else 1
+			sprite.vframes = 2 if use_sheet else 1
+		sprite.frame = phase
 	body.flip_h = face.x<0
-	body.scale.y = 0.78 if charge and kind=="wolf" else 1.0
 	telegraph.visible = charge
 	bar.visible = state!=State.DEATH
-	body.modulate = Color(2.8,2.4,2) if state==State.HURT and age<0.10 else Color(1.7,0.84,0.56) if charge else Color.WHITE
-	var fall := minf(age*3,1) if state==State.DEATH else 0.0
-	body.rotation = fall*1.57 + (0.25 if state==State.HURT else 0.0)
-	body.position.y = lerpf(-body.texture.get_height()*body.scale.y/2,-6,fall)
-	if velocity.length()>0: body.position.y -= absf(sin(stride))*2
-	if active and kind=="bone":
-		body.rotation = signf(face.x)*0.28
-	if active and kind=="wolf": body.position.y -= 5
+	body.modulate = Color(2.8,2.4,2) if state==State.HURT and age<0.10 else Color(1.6,0.89,0.66) if charge else Color.WHITE
+	var fall := smoothstep(0,0.48,age) if state==State.DEATH else 0.0
+	body.rotation = fall*(1.48 if kind=="bone" else 0.26)
+	if state==State.HURT: body.rotation = 0.31*sin(PI*age/0.21)
+	body.position.y = lerpf(-26 if use_sheet else -body.texture.get_height()/2.0,-7 if kind=="bone" else -20,fall)
+	if active and kind=="wolf": body.position.y -= 9*sin(PI*(age-spec.timing.x)/spec.timing.y)
 	body.visible = state!=State.DEATH or age<1.6
 	shade.visible = body.visible
-	shade.texture = body.texture
 	shade.flip_h = body.flip_h
 	shade.transform = Transform2D(Vector2(0.91,0),Vector2(-0.36,0.36),Vector2(3,3))*body.transform

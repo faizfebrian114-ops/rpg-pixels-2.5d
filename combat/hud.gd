@@ -7,6 +7,7 @@ var hero
 var zone := ""
 var near_gate := false
 var paused := false
+var debug_enabled := false
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -24,6 +25,7 @@ func _input(event):
 			hero.guard = false
 			hero.queued = ""
 			get_viewport().set_input_as_handled()
+		if event.keycode==KEY_F3: debug_enabled = not debug_enabled
 		if event.keycode==KEY_C:
 			hero.fx.shaking = not hero.fx.shaking
 
@@ -70,3 +72,14 @@ func _draw():
 		label("Esc   Lanjutkan",204,174,13)
 		label("C       Getaran kamera   "+("aktif" if hero.fx.shaking else "mati"),204,199,13)
 		label("Shift   Sprint     ·     Q   Ramuan",204,230,12)
+	if debug_enabled:
+		label("%s  frame %d  SP %.1f  i-frame %s  cancel %s" % [hero.State.keys()[hero.state],hero.pose.phase,hero.stats.stamina,hero.invulnerable(),hero.can_cancel()],120,78,12)
+		var p: Vector2 = hero.get_global_transform_with_canvas().origin
+		draw_circle(p,10,Color.CYAN if hero.invulnerable() else GOLD,false,1)
+		if hero.active:
+			var angle: float = hero.face.angle()
+			var arc := acos(0.32)
+			var radius: float = hero.weapon.shape.radius
+			draw_arc(p,radius,angle-arc,angle+arc,32,Color.RED,1)
+			for sign_dir in [-1,1]:
+				draw_line(p,p+Vector2.RIGHT.rotated(angle+sign_dir*arc)*radius,Color.RED)

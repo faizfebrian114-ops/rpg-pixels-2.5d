@@ -20,8 +20,39 @@ var spawn: Vector2
 var fx
 var guard := false
 var queued := ""
+var queue_left := 0.0
+var roll_axis := Vector2.ZERO
+var active := false
 var cursor: Vector2
 var stride := 0.0
+
+func movement() -> Vector2:
+	var axis := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+	if axis.is_zero_approx():
+		axis = Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),
+			int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+	return axis.normalized()
+
+func invulnerable() -> bool:
+	return state==State.DODGE and elapsed>=B.EVADE_START and elapsed<B.EVADE_START+B.INVULNERABLE
+
+func can_cancel() -> bool:
+	var times: Vector3 = B.SWINGS[combo]
+	return state==State.ATTACK and elapsed>=times.x+times.y+times.z*B.CANCEL
+
+# Integral of 20u(1-u)^3. Finite differences keep distance independent of tick rate.
+func travel(t: float) -> float:
+	var u := clampf(t/B.ROLL_TIME,0,1)
+	return B.ROLL_DISTANCE*(1.0-pow(1-u,4)*(1+4*u))
+
+func request(action: String):
+	if state==State.DEATH: return
+	queued = action
+	queue_left = B.BUFFER
+	if action=="roll":
+		roll_axis = movement()
+		if roll_axis.is_zero_approx(): roll_axis = face
+
 
 func _ready():
 	spawn = position
@@ -42,12 +73,12 @@ func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_RIGHT: guard = event.pressed
 		if event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
-			if state==State.MOVE: queued = "attack"
-			elif state==State.ATTACK and combo<2 and elapsed>=B.SWINGS[combo].x:
+			if state!=State.ATTACK: request("attack")
+			elif combo<2 and elapsed>=B.SWINGS[combo].x:
 				buffered = true
-	if event is InputEventKey and event.pressed and not event.echo and state==State.MOVE:
-		if event.keycode==KEY_SPACE: queued = "roll"
-		if event.keycode==KEY_Q and potions>0 and stats.hp<B.HP:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode==KEY_SPACE: request("roll")
+		if event.keycode==KEY_Q and state==State.MOVE and potions>0 and stats.hp<B.HP:
 			potions -= 1
 			stats.adjust(B.POTION)
 
@@ -55,20 +86,21 @@ func enter(next: State):
 	state = next
 	elapsed = 0
 	buffered = false
-	queued = ""
+	active = false
+	if next!=State.MOVE: queued = ""
 	if state==State.ATTACK:
 		weapon.begin()
 		face = aim()
 	if state==State.DODGE: fx.sound("roll")
 
 func receive(amount: int, source: Vector2):
-	if state in [State.DEATH,State.HURT] or (state==State.DODGE and elapsed<B.INVULNERABLE): return
+	if state in [State.DEATH,State.HURT] or invulnerable(): return
 	var away := (position-source).normalized()
 	if state==State.BLOCK and face.dot(-away)>0.15 and stats.spend(B.GUARD_HIT):
-		fx.impact(position,0)
+		fx.impact(position,0,false,away)
 		return
 	stats.adjust(-amount)
-	fx.impact(position,amount,true)
+	fx.impact(position,amount,true,away)
 	flash = 0.10
 	impulse = away*154
 	enter(State.HURT if stats.hp else State.DEATH)
@@ -77,47 +109,55 @@ func _physics_process(dt):
 	if fx.freeze>0: return
 	elapsed += dt
 	flash = maxf(0,flash-dt)
-	var axis := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
-	if axis.is_zero_approx():
-		axis = Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),
-			int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W))).normalized()
+	var axis := movement()
 	velocity = Vector2.ZERO
-	if state==State.MOVE:
-		if queued=="attack":
-			combo = 0
-			enter(State.ATTACK)
-		elif queued=="roll" and stats.spend(B.ROLL_COST):
-			face = aim() if axis.is_zero_approx() else axis.normalized()
-			enter(State.DODGE)
-		elif guard and not stats.exhausted: enter(State.BLOCK)
-		queued = ""
+	if state==State.ATTACK:
+		var times: Vector3 = B.SWINGS[combo]
+		if elapsed>=times.x+times.y+times.z:
+			if buffered and queued!="roll":
+				combo += 1
+				enter(State.ATTACK)
+			else: enter(State.MOVE)
+	elif (state==State.DODGE and elapsed>=B.ROLL_TIME) or (state==State.HURT and elapsed>=0.29):
+		enter(State.MOVE)
+	elif state==State.BLOCK and not guard: enter(State.MOVE)
+
+	var free := state in [State.MOVE,State.BLOCK]
+	if queued=="roll" and (free or can_cancel()) and stats.spend(B.ROLL_COST):
+		face = roll_axis
+		enter(State.DODGE)
+	elif queued=="attack" and free:
+		combo = 0
+		enter(State.ATTACK)
+	elif guard and state==State.MOVE and not stats.exhausted: enter(State.BLOCK)
+	queue_left -= dt
+	if queue_left<=0: queued = ""
+
 	match state:
 		State.MOVE:
-			if not axis.is_zero_approx(): face = axis.normalized()
+			if not axis.is_zero_approx(): face = axis
 			var run := not axis.is_zero_approx() and Input.is_key_pressed(KEY_SHIFT) and stats.spend(dt*B.RUN_DRAIN)
 			velocity = axis*(205 if run else 121)
 		State.ATTACK:
 			var timing: Vector3 = B.SWINGS[combo]
-			if elapsed>=timing.x and elapsed<timing.x+timing.y:
-				if elapsed-dt<timing.x: fx.sound("swing")
-				velocity = face*65
+			var progress := (elapsed-timing.x)/timing.y
+			if progress>=0 and progress<1:
+				if not active: fx.sound("swing")
+				active = true
+				velocity = face*[95,108,139][combo]*sin(PI*progress)
 				weapon.sample(face,B.REACH,B.BLADE)
-			elif elapsed>=timing.x+timing.y+timing.z:
-				if buffered:
-					combo += 1
-					enter(State.ATTACK)
-				else: enter(State.MOVE)
+			else: active = false
 		State.DODGE:
-			velocity = face*300*(1.0-elapsed/B.ROLL_TIME*0.55)
-			if elapsed>=B.ROLL_TIME: enter(State.MOVE)
+			velocity = face*(travel(elapsed+dt)-travel(elapsed))/dt
+			for time in [0.045,0.245]:
+				if elapsed<=time and elapsed+dt>time: fx.dust(position,face)
 		State.BLOCK:
 			face = aim()
 			velocity = axis*52
-			if not guard or not stats.spend(dt*B.GUARD_DRAIN): enter(State.MOVE)
+			if not stats.spend(dt*B.GUARD_DRAIN): enter(State.MOVE)
 		State.HURT:
 			velocity = impulse
-			impulse = impulse.move_toward(Vector2.ZERO,1200*dt)
-			if elapsed>=0.29: enter(State.MOVE)
+			impulse *= exp(-14*dt)
 		State.DEATH:
 			if elapsed>B.RESPAWN:
 				position = spawn
