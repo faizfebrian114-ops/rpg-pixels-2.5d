@@ -53,8 +53,8 @@ func leave():
 	get_tree().current_scene = rowan
 	queue_free()
 
-func build_grid():
-	nav.region = Rect2i(0,0,96,60)
+func build_grid(bounds := SIZE):
+	nav.region = Rect2i(Vector2i.ZERO,bounds/16)
 	nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
 	# All arena obstacles are axis-aligned; reserve clearance around their footprints.
@@ -62,8 +62,8 @@ func build_grid():
 		if not collider.get_parent() is StaticBody2D: continue
 		var box: Rect2 = collider.shape.get_rect().grow(12)
 		box.position += collider.global_position
-		for x in range(maxi(0,floori(box.position.x/16)),mini(96,ceili(box.end.x/16))):
-			for y in range(maxi(0,floori(box.position.y/16)),mini(60,ceili(box.end.y/16))):
+		for x in range(maxi(0,floori(box.position.x/16)),mini(nav.region.end.x,ceili(box.end.x/16))):
+			for y in range(maxi(0,floori(box.position.y/16)),mini(nav.region.end.y,ceili(box.end.y/16))):
 				if box.has_point(Vector2(x*16+8,y*16+8)): nav.set_point_solid(Vector2i(x,y))
 
 func nearest(p: Vector2) -> Vector2i:

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://forest/spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://forest/art/wolf.png" id="2"]
+[resource]
+script = ExtResource("1")
+kind = "wolf"
+atlas = ExtResource("2")
+hp = 40
+damage = 10
+speed = 139.0
+detection = 223.0
+aggro = 333.0
+leash = 378.0
+trigger = 102.0
+reach = 27.0
+drive = 365.0
+timing = Vector3(0.43,0.23,0.78)
+cooldown = 1.7
+spacing = 1.15
+keep_distance = 0.0
+loot = {"Gold": 4, "Kulit serigala": 1}

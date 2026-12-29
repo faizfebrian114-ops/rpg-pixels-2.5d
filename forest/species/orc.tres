@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://forest/spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://forest/art/orc.png" id="2"]
+[resource]
+script = ExtResource("1")
+kind = "orc"
+atlas = ExtResource("2")
+hp = 120
+damage = 30
+speed = 55.0
+detection = 208.0
+aggro = 318.0
+leash = 363.0
+trigger = 61.0
+reach = 51.0
+drive = 75.0
+timing = Vector3(0.95,0.24,1.22)
+cooldown = 2.6
+spacing = 1.15
+keep_distance = 0.0
+loot = {"Gold": 12, "Besi orc": 1}

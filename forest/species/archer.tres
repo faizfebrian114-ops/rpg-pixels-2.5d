@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://forest/spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://forest/art/archer.png" id="2"]
+[resource]
+script = ExtResource("1")
+kind = "archer"
+atlas = ExtResource("2")
+hp = 45
+damage = 12
+speed = 92.0
+detection = 285.0
+aggro = 395.0
+leash = 440.0
+trigger = 236.0
+reach = 240.0
+drive = 0.0
+timing = Vector3(0.75,0.19,0.8)
+cooldown = 2.1
+spacing = 1.15
+keep_distance = 120.0
+loot = {"Gold": 4, "Tulang": 1}

@@ -6,7 +6,7 @@ const GATE = Vector2(2448,1615)
 
 func _ready():
 	var prompt := Label.new()
-	prompt.text = "[E]   Masuk arena latihan"
+	prompt.text = "[E] Latihan     [F] Hutan Rowan"
 	prompt.position = Vector2(233,338)
 	prompt.add_theme_constant_override("outline_size",6)
 	prompt.add_theme_font_size_override("font_size",14)
@@ -17,14 +17,14 @@ func _physics_process(_dt):
 	visible = player.position.distance_to(GATE)<52
 
 func _unhandled_key_input(event):
-	if visible and event.pressed and not event.echo and event.keycode==KEY_E:
+	if visible and event.pressed and not event.echo and event.keycode in [KEY_E,KEY_F]:
 		hide()
 		get_viewport().set_input_as_handled()
-		call_deferred("enter")
+		call_deferred("enter",event.keycode==KEY_F)
 
-func enter():
+func enter(forest := false):
 	hide()
-	var arena = load("res://CombatTest.tscn").instantiate()
+	var arena = load("res://RowanForest.tscn" if forest else "res://CombatTest.tscn").instantiate()
 	arena.rowan = village
 	village.hide()
 	village.get_node("Focus").hide()

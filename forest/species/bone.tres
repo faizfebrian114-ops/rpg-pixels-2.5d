@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+[ext_resource type="Script" path="res://forest/spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://forest/art/bone.png" id="2"]
+[resource]
+script = ExtResource("1")
+kind = "bone"
+atlas = ExtResource("2")
+hp = 60
+damage = 15
+speed = 76.0
+detection = 203.0
+aggro = 313.0
+leash = 358.0
+trigger = 44.0
+reach = 39.0
+drive = 55.0
+timing = Vector3(0.53,0.16,0.81)
+cooldown = 1.7
+spacing = 1.15
+keep_distance = 0.0
+loot = {"Gold": 6, "Tulang": 1}
