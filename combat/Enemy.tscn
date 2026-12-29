@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://combat/enemy.gd" id="enemy"]
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 9.0
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("enemy")
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")
