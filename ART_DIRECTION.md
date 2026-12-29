@@ -30,3 +30,29 @@ Gunakan simpul bersama agar warna tepi cocok. Setiap tile mendukung dua material
 ## Pengujian
 
 Dari akar proyek dengan Python 3 dan Pillow, jalankan `python tests/validate_assets.py` untuk memeriksa ukuran, alfa dan kesamaan piksel tepi berdasarkan pasangan material. Jalankan `godot --headless --import` dengan Godot 4.8 lalu periksa kedua tampilan melalui F5.
+
+## V2 — Lembah kebun apel
+
+V1 menyusun dua fasad setinggi hampir setengah layar pada sumbu yang sama. Jalan berbentuk T dan pengulangan batu memperkuat kesan panggung. Acuan awal memperlihatkan lantai dan tajuk dari atas serta jarak antarobjek yang mudah dinilai dari sosok manusia. Di V2, gunakan tinggi karakter 41 px dan bukaan pintu sekitar 30 px sebagai patokan. Pertahankan orientasi selatan, cahaya kiri atas dan bayangan ke kanan bawah.
+
+F5 menjalankan AssetPreviewV2.tscn. Gunakan WASD atau panah. Dari titik awal, bergerak ke kiri lalu ke utara melewati celah rumah kayu. Ikuti jalan ke timur menuju gerbang hutan. Rumah batu berada di ujung cabang utara sebelum gerbang. F6 pada AssetPreview.tscn tetap menjalankan V1.
+
+- Peta 80 × 52 tile dibangun saat runtime oleh v2/valley.gd. Objek diurutkan menurut kaki. Collision ditempatkan di batang dan bagian bawah objek. Tajuk acak meredup di dekat pemain.
+- Rumah menggunakan titik tengah bawah sebagai acuan. Gabungkan inside dan walls pada posisi 25 px di atas titik ini, front pada titik acuan dan roof 24 px di atasnya. Perabot menyatu dengan gambar ruangan. Dua rancangan digunakan ulang untuk empat rumah.
+- v2/roads.tres berisi dua terrain set dengan mode Match Corners and Sides. Gunakan Dust untuk jalan tanah dan Paving untuk lapisan batu. Masing-masing berisi 47 pola × 4 variasi. Meadow adalah tekstur berulang di bawah kedua layer. Pengecatan manual pada layer scene akan bercampur dengan jalan yang dibuat saat runtime.
+- Pose delapan arah pada v2/ranger.png memakai frame 32 × 48 dari selatan ke tenggara, timur, timur laut, utara, barat laut, barat, barat daya. Gerakan memakai ayunan vertikal sementara.
+
+### Verifikasi Godot 4.8
+
+Jalankan dari akar proyek. Perintah terakhir membutuhkan tampilan grafis dan menulis ulang empat PNG di docs.
+
+```sh
+godot --headless --import
+godot --headless --fixed-fps 60 --script tests/move.gd
+godot --audio-driver Dummy --script tests/v2.gd
+```
+
+![Desa](docs/village.png)
+![Rumah kayu](docs/inside.png)
+![Hutan](docs/forest.png)
+![Rumah batu](docs/kitchen.png)
