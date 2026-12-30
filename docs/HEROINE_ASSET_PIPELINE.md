@@ -4,7 +4,7 @@
 
 ![Perbandingan skala](m83/zoom.png)
 
-Buka HeroinePreview.tscn dengan F6. Demo memuat PlayableVillage, menempatkan tiga tokoh pada lapisan Depth bersama pemain dan menjalankan peragaan berulang. F5 tetap membuka OpenWorld. Demo ini menonaktifkan interaksi desa lama secara lokal. Karakter belum diintegrasikan ke permainan utama.
+Buka HeroinePreview.tscn dengan F6. Demo memuat PlayableVillage, menempatkan tiga tokoh pada lapisan Depth bersama pemain dan menjalankan peragaan berulang. F5 tetap membuka OpenWorld. Demo ini menonaktifkan interaksi desa lama secara lokal. Integrasi F5 dijelaskan di [sistem dialog](DIALOGUE_SYSTEM.md).
 
 | Tombol | Fungsi |
 |---|---|
@@ -40,8 +40,8 @@ godot --script tests/heroine_depth.gd
 godot --fixed-fps 24 --write-movie /tmp/rowan.avi --script tests/heroine_review.gd
 ```
 
-Tes lintasan mencatat kedelapan arah, posisi akhir, 16 frame gestur, kesesuaian frame bayangan, collision pemain dan respons E. Tes kedalaman membandingkan piksel saat protagonis di depan dan belakang setiap tokoh. Video memakai waktu tetap 24 fps, viewport 640 × 384 diperbesar dua kali dengan nearest. Lingkungan uji Linux Godot 4.8 stable GL Compatibility memakai Mesa llvmpipe. Performa GTX 1650 dan regresi lengkap belum diuji.
+Tes lintasan mencatat kedelapan arah, posisi akhir, 16 frame gestur, kesesuaian frame bayangan, collision pemain dan respons E. Tes kedalaman membandingkan piksel saat protagonis di depan dan belakang setiap tokoh. Video memakai waktu tetap 24 fps, viewport 640 × 384 diperbesar dua kali dengan nearest. Lingkungan uji Linux Godot 4.8 stable GL Compatibility memakai Mesa llvmpipe. Lihat [hasil pengujian terbaru](M8_TESTS.md).
 
 ## Batas tinjauan
 
-Tiga arah dicerminkan sehingga aksesori asimetris dapat berpindah sisi. Beberapa langkah samping terlihat mirip. Gestur memakai dua pose per aksi dan menghadap ke depan. Gerak diam memakai pergeseran satu piksel di atas pinggang. Lintasan menggunakan titik tujuan tetap dengan collision fisik. Jika dihalangi, karakter dapat tertahan sampai jalur kosong. Belum ada pencarian rute dinamis, percakapan bercabang atau integrasi save. Tunggu persetujuan visual ketiga sebelum integrasi penuh.
+Tiga arah dicerminkan sehingga aksesori asimetris dapat berpindah sisi. Beberapa langkah samping terlihat mirip. Gestur memakai dua pose per aksi dan menghadap ke depan. Gerak diam memakai pergeseran satu piksel di atas pinggang. Lintasan menggunakan titik tujuan tetap dengan collision fisik. Jika dihalangi, karakter dapat tertahan sampai jalur kosong. Belum ada pencarian rute dinamis. Setelah tinjauan visual ketiga, percakapan dan save diintegrasikan dalam OpenWorld.
