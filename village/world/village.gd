@@ -39,8 +39,11 @@ func plant(species: String, p: Vector2):
 	tree.plant(species)
 	reserved.append(Rect2(p-Vector2(38,37),Vector2(76,74)))
 
+func lots():
+	return LOTS
+
 func village():
-	for lot in LOTS:
+	for lot in lots():
 		var p := Vector2(lot[0]*32+16,lot[1]*32)
 		var house = HOUSE.instantiate()
 		house.position = p

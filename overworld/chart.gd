@@ -41,6 +41,10 @@ func _draw():
 	draw_circle(pin,6,Color.BLACK)
 	draw_circle(pin,4,Color("60ffee"))
 	draw_circle(pin,9,Color.WHITE,false,1)
-	label(Vector2(395,291),"●  Kamu   ·   %d, %d"%[pos.x,pos.y],Color("60ffee"))
-	label(Vector2(395,317),"Jembatan  ·  garis emas di sungai")
+	label(Vector2(395,322),"●  Kamu   ·   %d, %d"%[pos.x,pos.y],Color("60ffee"))
 	label(Vector2(395,348),"M   Tutup peta",Color.WHITE)
+	for person in preload("res://dialogue/catalog.gd").PEOPLE.values():
+		var lot = world.get_node("Depth/Rowan").LOTS[person.lot]
+		var marker = ORIGIN + Vector2(lot[0],lot[1])*SCALE
+		draw_circle(marker,2.5,Color("ffacdd"))
+		label(Vector2(395,263+person.art*18),"%s · %s (%d,%d)"%[person.name,person.place,lot[0],lot[1]],Color("ffcfdf"),11)

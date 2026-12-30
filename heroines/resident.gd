@@ -64,3 +64,10 @@ func tick(delta:float, target:Vector2):
 	else:
 		body.frame = 8*(int(phase*1.55)%2) + direction
 	shade.frame = body.frame
+
+# Focus ignores the speaker's own collision body when checking line of sight.
+var blocker:CharacterBody2D:
+	get: return self
+
+func prompt():
+	return "Bicara · "+NAMES[actor]

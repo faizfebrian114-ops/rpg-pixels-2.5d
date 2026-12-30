@@ -13,6 +13,7 @@ func capture(w):
 		gold=w.pack.gold,cells=w.pack.cells.duplicate(true),gear=w.pack.gear.duplicate(),
 		chests=w.opened_at.keys(),open=[],loot=[],nests=[]
 	}
+	data.relationships = w.bonds.records.duplicate(true)
 	data.crypt = {id=w.Crypt.ID,flags=w.crypt_flags.duplicate(),spot=null,ground=w.ground_inside()}
 	if w.interior:
 		data.pos = w.return_point
@@ -43,6 +44,7 @@ func number(n):
 
 func valid(d,w):
 	if not d is Dictionary or d.get("version")!=VERSION or not point(d.get("pos")): return false
+	if not preload("res://dialogue/bonds.gd").valid(d.get("relationships",{})): return false
 	for key in ["cells","chests","open","loot","nests"]:
 		if not d.get(key) is Array: return false
 	for key in ["shake","debug","exhausted"]:
@@ -134,6 +136,7 @@ func write(w):
 	return DirAccess.rename_absolute(tmp,path)==OK
 
 func apply(w,d):
+	w.bonds.restore(d.get("relationships",{}))
 	w.pack.cells = d.cells
 	w.pack.gear = d.gear
 	w.pack.gold = d.gold

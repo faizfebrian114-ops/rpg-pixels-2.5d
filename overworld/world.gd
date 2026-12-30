@@ -66,6 +66,8 @@ func _ready():
 	spawner = preload("res://overworld/population.gd").new()
 	spawner.register(self)
 	setup_inventory()
+	add_child(dialogue)
+	dialogue.setup(self)
 	restore_session()
 
 func _physics_process(dt):
@@ -125,6 +127,8 @@ func _unhandled_key_input(event: InputEvent):
 		collect({"Gold":30})
 
 var pack = preload("res://inventory/bag.gd").new()
+var bonds = preload("res://dialogue/bonds.gd").new()
+var dialogue = preload("res://dialogue/manager.gd").new()
 var menu = preload("res://inventory/menu.gd").new()
 
 func setup_inventory():

@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-var target: VillageInteractive
+var target: Node2D
 var timer := 0.0
 @onready var player = get_tree().get_first_node_in_group("player")
 
@@ -23,12 +23,16 @@ func _physics_process(delta):
 
 func _unhandled_key_input(event: InputEvent):
 	if target and event.pressed and not event.echo and event.keycode == KEY_E:
+		if target.has_meta("speaker"):
+			get_viewport().set_input_as_handled()
+			get_tree().current_scene.dialogue.begin(target.get_meta("speaker"))
+			return
 		var shop = target.get_meta("shop","")
 		if shop:
 			get_tree().current_scene.menu.open(shop)
 			get_viewport().set_input_as_handled()
 			return
-		var response := target.use(player)
+		var response = target.use(player)
 		timer = 3.5 if response else 0.0
 		$Message.text = response
 		$Hint.text = "[E]  "+target.prompt()
