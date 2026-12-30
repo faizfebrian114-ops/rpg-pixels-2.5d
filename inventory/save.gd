@@ -13,6 +13,7 @@ func capture(w):
 		gold=w.pack.gold,cells=w.pack.cells.duplicate(true),gear=w.pack.gear.duplicate(),
 		chests=w.opened_at.keys(),open=[],loot=[],nests=[]
 	}
+	data.studio_revision = 1
 	data.relationships = w.bonds.records.duplicate(true)
 	data.crypt = {id=w.Crypt.ID,flags=w.crypt_flags.duplicate(),spot=null,ground=w.ground_inside()}
 	if w.interior:
@@ -142,8 +143,15 @@ func apply(w,d):
 	w.pack.gold = d.gold
 	w.pack.changed.emit()
 	w.hero.position = d.pos
-	if not d.has("relationships") and d.crypt.spot==null:
-		w.hero.position = w.get_node("Depth/Rowan").legacy_spawn(d.pos)
+	if d.get("studio_revision",0)!=1 and d.crypt.spot==null:
+		w.hero.position = w.get_node("Depth/Rowan").legacy_spawn(d.pos,not d.has("relationships"))
+	elif d.crypt.spot==null:
+		# Work routes restart at the greeting position on reload.
+		for place in w.dialogue.places.values():
+			var greeting = place.home.global_position+place.actor.home
+			if greeting.distance_to(d.pos)<14:
+				w.hero.position = greeting+Vector2.DOWN*24
+				break
 	w.hero.stats.hp = d.hp
 	w.hero.stats.stamina = d.sp
 	w.hero.stats.delay = d.delay

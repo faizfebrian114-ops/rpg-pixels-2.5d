@@ -47,17 +47,23 @@ func lots():
 func village():
 	for lot in lots():
 		var p := Vector2(lot[0]*32+16,lot[1]*32)
-		var house = preload("res://village/buildings/hall.gd").new() if lot[2] in ["church","raid"] else HOUSE.instantiate()
+		var house
+		match lot[2]:
+			"church","guard","alchemy": house = preload("res://village/buildings/studio.gd").new()
+			"raid": house = preload("res://village/buildings/hall.gd").new()
+			_: house = HOUSE.instantiate()
 		house.position = p
 		depth.add_child(house)
 		house.build(lot[2],lot[3])
 		homes.append(house)
+		if lot[2] in ["guard","alchemy"]: exclusions.append(Rect2(p+Vector2(-220,-270),Vector2(440,415)))
 		if lot[2]=="church": exclusions.append(Rect2(p+Vector2(-285,-630),Vector2(480,680)))
 		if lot[2]=="raid": exclusions.append(Rect2(p+Vector2(-298,-423),Vector2(596,470)))
 		reserved.append(Rect2(p-Vector2(154,185),Vector2(308,265)))
 		for side in [-1,1]:
 			for j in 3:
-				VillageArt.draw_at(depth,["flora/fern",HERB+"flowers",HERB+"poppies"][j],p+Vector2(side*(36+12*j),10+j*3))
+				var flower = VillageArt.draw_at(depth,["flora/fern",HERB+"flowers",HERB+"poppies"][j],p+Vector2(side*(36+12*j),10+j*3))
+				if lot[2] in ["guard","alchemy","church"]: house.flowers.append(flower)
 		if lot[2]=="home":
 			prop(PROP+"barrel",p+Vector2(85,18),20)
 	# Square and traders

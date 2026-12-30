@@ -1,29 +1,16 @@
 extends Node
 const Resident = preload("res://heroines/Resident.tscn")
-const Sheet = preload("res://dialogue/furnishings.png")
 var person
 var actor
 var home
 var time := 0.0
-var last := -1
+enum State { GREET, APPROACH, WORK, RETURN }
+var state := State.GREET
+var task := 0
 
 func install(world,id:String,definition:Dictionary):
 	person = definition
 	home = world.get_node("Depth/Rowan").homes[person.lot]
-	for item in person.room:
-		var sprite := Sprite2D.new()
-		sprite.texture = Sheet
-		sprite.hframes = 3
-		sprite.vframes = 3
-		sprite.frame = item[0]
-		sprite.offset.y = -200
-		sprite.position = Vector2(item[1],item[2])
-		sprite.scale = Vector2.ONE*([58,44,59,41,55,44,59,51,40][item[0]]/418.0)
-		home.add_child(sprite)
-		VillageArt.block(home,sprite.position-Vector2(0,item[4]*0.5),Vector2(item[3],item[4]))
-	if person.get("rack",false):
-		home.furniture("weapons",32,-90,48,13)
-	VillageArt.light(home,Vector2(-55,-103),0.5)
 	actor = Resident.instantiate()
 	actor.actor = person.art
 	actor.position = person.get("station",Vector2(0,-72))
@@ -31,17 +18,43 @@ func install(world,id:String,definition:Dictionary):
 	actor.collision_mask = 3
 	home.add_child(actor)
 	actor.add_to_group("usable")
-	world.mark(actor.global_position,Vector2(12,12))
+	actor.modulate = Color(1.12,1.1,1.08)
 
 func _physics_process(delta):
 	warm(home.player.global_position.distance_squared_to(actor.global_position)<220*220)
 	if not home.inside: return
 	time += delta
-	var beat := int(time/3.5)
-	if beat!=last:
-		last = beat
-		actor.gesture(-1 if beat%2==0 else person.work[(beat/2)%person.work.size()])
-	actor.tick(delta,actor.home)
+	var stop:Vector2 = person.stops[task]
+	match state:
+		State.GREET:
+			actor.face(0,delta)
+			actor.tick(delta,actor.home)
+			if time>=4.8:
+				state = State.APPROACH
+				time = 0
+		State.APPROACH,State.RETURN:
+			var target:Vector2 = stop if state==State.APPROACH else actor.home
+			actor.tick(delta,target)
+			if actor.position.distance_to(target)<1:
+				time = 0
+				if state==State.APPROACH:
+					state = State.WORK
+					actor.gesture(person.work[task])
+				else:
+					state = State.GREET
+					task = 0
+			elif time>5 and state==State.APPROACH:
+				# If the player blocks a station, abandon that visit.
+				state = State.RETURN
+				time = 0
+		State.WORK:
+			actor.tick(delta,stop)
+			if time>=2.8:
+				actor.gesture(-1)
+				task += 1
+				state = State.RETURN if task==person.work.size() else State.APPROACH
+				task %= person.work.size()
+				time = 0
 
 var cached := []
 var loading := []

@@ -86,18 +86,12 @@ func church():
 			var leaf = piece(VillageArt.texture("legacy/buildings/door"),side*29,threshold,11,42)
 			leaf.flip_h = side>0
 		wall(-61 if side<0 else 24,-12,37,12)
-		item(2,side*70,-525,29,53)
-		VillageArt.light(interior,Vector2(side*69,-497),0.48)
 		for row in 6:
 			pew(side*57,-123-39*row)
-		for y in [-119,-240,-362]:
-			piece(preload("res://dungeon/art/torch.png"),side*106,y,14,32)
-			VillageArt.light(interior,Vector2(side*102,y-22),0.4)
 	for y in [-88,-229]:
 		piece(RUNNER,0,y,40,143,-1)
 	for y in [-378,-372]:
 		tile(WALL,Rect2(-109,y,218,7),-1)
-	item(0,0,-525,31,49)
 	piece(cut(preload("res://dialogue/furnishings.png"),Rect2(0,0,418,418)),0,-453,89,83)
 	solid(0,-462,76,24)
 	item(1,-65,-375,29,36,18)

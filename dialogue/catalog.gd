@@ -4,7 +4,7 @@ const PEOPLE = {
 	"heroine_elysia":{
 		name="Elysia", age=22, race="Manusia", role="Pendeta", personality="Pemalu dan peduli",
 		bio="Merawat pelintas yang terluka di jalan barat.", lot=4, place="Gereja Rowan", art=0,
-		concern=6, room=[], station=Vector2(0,-413), work=[4,5,6], heal=20,
+		concern=6, station=Vector2(0,-413), work=[4,5,6], stops=[Vector2(0,-439),Vector2(-38,-414),Vector2(48,-414)], heal=20,
 		first="Aku Elysia. Letakkan tasmu dulu. Boleh kulihat tanganmu?",
 		before="Banyak yang pulang dari hutan dengan luka kecil yang mereka abaikan.",
 		after="Kau pulang dari makam Sang Raja… Tanganmu masih gemetar. Sejak kapan?",
@@ -17,7 +17,7 @@ const PEOPLE = {
 	"heroine_scarlett":{
 		name="Scarlett", age=25, race="Manusia", role="Kapten penjaga", personality="Disiplin dan kompetitif",
 		bio="Memimpin patroli jalur timur.", lot=5, place="Markas Penjaga", art=1,
-		concern=5, room=[[4,-60,-81,51,23],[5,75,-85,22,10],[3,81,44,25,12]], rack=true, work=[4,5,6,7],
+		concern=5, station=Vector2(0,-104), work=[4,5,6,7], stops=[Vector2(-21,-105),Vector2(-48,-79),Vector2(51,-108),Vector2(83,-75)],
 		first="Scarlett, kapten penjaga. Kau berjalan sendirian? Kalau begitu, dengarkan baik-baik.",
 		before="Serigala mengintai di tepi hutan. Mereka merunduk sebelum menerkam.",
 		after="Kau mengalahkan The Fallen King seorang diri. Aku meragukanmu waktu itu. Penilaianku keliru.",
@@ -30,7 +30,7 @@ const PEOPLE = {
 	"heroine_selene":{
 		name="Selene", age=27, race="Manusia", role="Alkemis", personality="Penasaran dan suka menggoda",
 		bio="Meneliti prasasti kerajaan dan reaksi mineral.", lot=6, place="Toko Alkemis", art=2,
-		room=[[6,-57,-63,55,22],[7,69,-89,40,12],[8,74,-39,25,13]], work=[4,5,6],
+		station=Vector2(0,-104), work=[4,5,6], stops=[Vector2(48,-91),Vector2(-52,-72),Vector2(83,-65)],
 		first="Selene. Kalau mencari obat batuk, rak kedua. Kalau mencari jawaban, duduklah.",
 		before="Ada tinta yang hanya terlihat di bawah cahaya bulan. Kau pernah menjumpainya?",
 		after="Sejak Sang Raja tumbang, tulisan di buku ini mulai berubah. Apa yang kau lihat di makam?",
