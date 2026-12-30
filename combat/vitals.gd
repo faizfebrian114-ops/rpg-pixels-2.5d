@@ -4,6 +4,7 @@ signal changed
 const B = preload("res://combat/balance.gd")
 var hp: int
 var maximum: int
+var max_sp := B.MAX_SP
 var stamina := B.MAX_SP
 var delay := 0.0
 var exhausted := false
@@ -27,7 +28,7 @@ func spend(amount: float) -> bool:
 
 func regenerate(dt: float):
 	delay -= dt
-	if delay<=0 and stamina<B.MAX_SP:
-		stamina = minf(B.MAX_SP,stamina+B.REGEN*dt)
+	if delay<=0 and stamina<max_sp:
+		stamina = minf(max_sp,stamina+B.REGEN*dt)
 		if stamina>=25: exhausted = false
 		changed.emit()

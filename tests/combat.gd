@@ -193,4 +193,6 @@ func _initialize():
 	await wait(4)
 	check(current_scene.name=="Rowan" and current_scene.visible,"exit")
 	print("Combat: ",count," checks, ",failures," failed")
+	# Fixed FPS tests can finish before the audio thread drains.
+	OS.delay_msec(500)
 	quit(1 if failures else 0)

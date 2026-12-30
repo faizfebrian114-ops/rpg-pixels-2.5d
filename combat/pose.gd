@@ -47,11 +47,13 @@ func attach(owner_body):
 	sword.offset.y = -11
 
 func sheet(texture: Texture2D, rows: int, frame: int):
+	var columns := 12 if texture==EAST else 8
+	texture = wardrobe.get(texture,texture)
 	for s in [body,shadow]:
 		if s.texture!=texture:
 			s.frame = 0
 			s.texture = texture
-			s.hframes = 12 if texture==EAST else 8
+			s.hframes = columns
 			s.vframes = rows
 		s.frame = frame
 
@@ -141,8 +143,8 @@ func animate():
 	sword.position = (body.transform*Vector2(hands.x,hands.y)).round()
 	# Foreshorten downward sweeps in the ground plane, keeping the grip fixed.
 	sword.scale.y = clampf((4-sword.position.y)/(28*maxf(0.01,blade.y)),0.5,1.0)
-	sword.visible = equipped and not tuck
-	shield.visible = sword.visible
+	sword.visible = equipped and armed and not tuck
+	shield.visible = equipped and defended and not tuck
 	forearm.position = shield.position
 	forearm.rotation = (shield.position-pivot).angle()
 	forearm.visible = shield.visible and (dir in [2,6] or hero.raise>0) and (shield.position-pivot).length()>6
@@ -163,3 +165,25 @@ func animate():
 	winding = hero.state==hero.State.ATTACK and hero.elapsed<B.SWINGS[hero.combo].x
 	last_tip = world_tip
 	shadow.transform = Transform2D(Vector2(0.91,0),Vector2(-0.36,0.36),Vector2(3,3))*body.transform
+
+var wardrobe := {}
+var armed := true
+var defended := true
+const ART = "res://inventory/art/"
+
+func dress(pack):
+	armed = pack.gear.has("Main hand")
+	defended = pack.gear.has("Off hand")
+	for slot in ["Main hand","Off hand","Chest"]:
+		var visual = pack.catalog[pack.gear[slot]].visual if pack.gear.has(slot) else ""
+		if slot=="Chest":
+			wardrobe.clear()
+			for base in [WALK,STRIKE,ROLL,EAST]:
+				var path = ART+visual+"_"+base.resource_path.get_file()
+				if visual and ResourceLoader.exists(path): wardrobe[base] = load(path)
+			forearm.texture = wardrobe.get(EAST,EAST)
+		else:
+			var part = sword if slot=="Main hand" else shield
+			var path = ART+visual+"_held.png"
+			part.texture = load(path) if visual and ResourceLoader.exists(path) else load("res://combat/art/"+("sword" if part==sword else "guard")+".png")
+	animate()

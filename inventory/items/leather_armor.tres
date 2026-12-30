@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "leather_armor"
+title = "Leather Armor"
+description = "Kulit lentur untuk berburu."
+icon = "res://inventory/art/leather_armor.png"
+category = "Armor"
+rarity = "Uncommon"
+limit = 1
+buy = 48
+sell = 24
+slot = "Chest"
+visual = "leather_armor"
+vendor = "Bara"
+mods = {"def": 3, "sp": 12}

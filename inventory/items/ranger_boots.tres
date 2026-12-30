@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ranger_boots"
+title = "Ranger Boots"
+description = "Sol kulit bertapak tebal."
+icon = "res://inventory/art/ranger_boots.png"
+category = "Armor"
+rarity = "Common"
+limit = 1
+buy = 44
+sell = 22
+slot = "Boots"
+visual = ""
+vendor = "Bara"
+mods = {"sp": 10}

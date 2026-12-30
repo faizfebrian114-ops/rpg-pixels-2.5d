@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "knight_sword"
+title = "Knight Sword"
+description = "Bilah pusaka para ksatria."
+icon = "res://inventory/art/knight_sword.png"
+category = "Weapon"
+rarity = "Rare"
+limit = 1
+buy = 156
+sell = 78
+slot = "Main hand"
+visual = "knight_sword"
+vendor = "Bara"
+mods = {"attack": 23}

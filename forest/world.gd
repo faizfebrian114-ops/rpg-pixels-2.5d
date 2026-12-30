@@ -70,6 +70,7 @@ func collect(table: Dictionary):
 		parts.append("+%d %s (%d)"%[table[key],key,bag[key]])
 	notice = "    ".join(parts)
 	left = 2.5
+	return true
 
 func _process(_dt):
 	var p: Vector2 = hero.position

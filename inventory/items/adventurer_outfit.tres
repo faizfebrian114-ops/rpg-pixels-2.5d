@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "adventurer_outfit"
+title = "Adventurer Outfit"
+description = "Mantel penjelajah hutan."
+icon = "res://inventory/art/adventurer_outfit.png"
+category = "Armor"
+rarity = "Common"
+limit = 1
+buy = 16
+sell = 8
+slot = "Chest"
+visual = "adventurer_outfit"
+vendor = "Bara"
+mods = {}

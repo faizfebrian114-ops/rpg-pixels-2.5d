@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "lambang_rusa"
+title = "Lambang Rusa"
+description = "Relik dari peti Rowan."
+icon = "res://combat/art/shield.png"
+category = "Quest"
+rarity = "Rare"
+limit = 1
+buy = 0
+sell = 0
+slot = ""
+visual = ""
+vendor = ""
+restore = {}

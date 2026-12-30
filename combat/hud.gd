@@ -37,19 +37,20 @@ func panel(rect: Rect2):
 	draw_rect(rect,INK)
 	draw_rect(rect,GOLD,false,1.0)
 
-func gauge(y: int, value: float, color: Color):
+func gauge(y: int, value: float, maximum: float, color: Color):
 	panel(Rect2(44,y,132,12))
-	draw_rect(Rect2(46,y+2,128*value/100,8),color)
-	draw_rect(Rect2(46,y+2,128*value/100,2),color.lightened(0.26))
+	draw_rect(Rect2(46,y+2,128*value/maximum,8),color)
+	draw_rect(Rect2(46,y+2,128*value/maximum,2),color.lightened(0.26))
 	label(str(ceili(value)),104,y+10,10)
 
 func _draw():
 	if not hero: return
-	gauge(14,hero.stats.hp,Color("ac3332"))
-	gauge(29,hero.stats.stamina,Color("589450"))
+	gauge(14,hero.stats.hp,hero.stats.maximum,Color("ac3332"))
+	gauge(29,hero.stats.stamina,hero.stats.max_sp,Color("589450"))
 	draw_texture(preload("res://combat/art/portrait.png"),Vector2(11,10))
 	draw_texture(preload("res://combat/art/rim.png"),Vector2(7,6))
 	label("Lv. 1",22,57,10)
+	if hero.get("pack"): label("I   Tas",int(size.x)-134,41,10)
 	label(zone,int(size.x)-155,24,12)
 	label("Esc   Jeda",int(size.x)-77,41,10)
 	var y := int(size.y)-36

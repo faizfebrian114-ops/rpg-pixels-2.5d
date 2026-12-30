@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "orc_material"
+title = "Orc Material"
+description = "Bijih hitam milik orc."
+icon = "res://inventory/art/orc_material.png"
+category = "Material"
+rarity = "Uncommon"
+limit = 20
+buy = 0
+sell = 25
+slot = ""
+visual = ""
+vendor = ""
+restore = {}

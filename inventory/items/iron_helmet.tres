@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "iron_helmet"
+title = "Iron Helmet"
+description = "Pelindung kepala besi."
+icon = "res://inventory/art/iron_helmet.png"
+category = "Armor"
+rarity = "Uncommon"
+limit = 1
+buy = 46
+sell = 23
+slot = "Head"
+visual = ""
+vendor = "Bara"
+mods = {"def": 2}

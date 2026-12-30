@@ -74,14 +74,21 @@ func _initialize():
 	print("Slime HP ",target.stats.hp," player HP ",h.stats.hp)
 	await leg(target.position,false)
 	await hold(20)
-	var trail := [Vector2(3650,1170),Vector2(4048,1424),Vector2(4460,1328)]
-	for point in trail: await leg(point,true)
-	await hold(22)
-	for i in [1,0]: await leg(trail[i],true)
+	if not short_route():
+		var trail := [Vector2(3650,1170),Vector2(4048,1424),Vector2(4460,1328)]
+		for point in trail: await leg(point,true)
+		await hold(22)
+		for i in [1,0]: await leg(trail[i],true)
 	for i in range(ROUTE.size()-1,-1,-1): await leg(ROUTE[i],i%3!=0)
 	await leg(Vector2(1456,1518),false)
 	await hold(16)
 	print("Return ",h.position," loot ",arena.bag," max tick ",largest," camera ",camera_step," failed ",failed)
 	physics_frame.disconnect(monitor)
+	failed = failed or not arena.bag.has("Slime gel")
+	await finish_trip()
 	OS.delay_msec(400)
-	quit(1 if failed or not arena.bag.has("Slime gel") else 0)
+	quit(1 if failed else 0)
+
+func short_route(): return false
+
+func finish_trip(): pass

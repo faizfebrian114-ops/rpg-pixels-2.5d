@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ranger_legs"
+title = "Ranger Legs"
+description = "Celana perjalanan jauh."
+icon = "res://inventory/art/ranger_legs.png"
+category = "Armor"
+rarity = "Common"
+limit = 1
+buy = 42
+sell = 21
+slot = "Legs"
+visual = ""
+vendor = "Bara"
+mods = {"sp": 8}

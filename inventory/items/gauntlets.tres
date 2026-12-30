@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gauntlets"
+title = "Gauntlets"
+description = "Sarung tangan berlapis."
+icon = "res://inventory/art/gauntlets.png"
+category = "Armor"
+rarity = "Uncommon"
+limit = 1
+buy = 54
+sell = 27
+slot = "Hands"
+visual = ""
+vendor = "Bara"
+mods = {"attack": 3}

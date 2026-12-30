@@ -59,4 +59,6 @@ func _initialize():
 					p.sample()
 					await hold(1)
 				await hold(6)
+	# Fixed FPS tests can finish before the audio thread drains.
+	OS.delay_msec(500)
 	quit()

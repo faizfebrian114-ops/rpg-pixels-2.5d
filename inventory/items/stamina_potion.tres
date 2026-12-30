@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stamina_potion"
+title = "Stamina Potion"
+description = "Ekstrak daun penyegar."
+icon = "res://inventory/art/stamina_potion.png"
+category = "Consumable"
+rarity = "Uncommon"
+limit = 20
+buy = 12
+sell = 6
+slot = ""
+visual = ""
+vendor = "Sari"
+restore = {"sp": 50}

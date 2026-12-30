@@ -1,3 +1,27 @@
+# Milestone 6 • Perlengkapan Rowan
+
+Slot aktif adalah Head, Chest, Legs, Hands, Boots, Main hand, Off hand, Necklace dan Ring. Klik kanan item dalam tas untuk memasang. Barang sebelumnya mengisi slot asal. Klik kanan perlengkapan yang dipakai untuk melepas. Jika tas penuh, perlengkapan tetap terpasang.
+
+| Nilai | Perhitungan |
+|---|---|
+| HP maksimum | 100 + hp |
+| Stamina maksimum | 100 + sp |
+| Serangan | 12 + attack |
+| Pertahanan | def, minimal satu poin damage masuk |
+| Biaya menahan satu pukulan | 18 dikurangi block, minimal 1 stamina |
+
+Iron Sword memberi +8 dan Wooden Shield menghemat 2 stamina. Nilai awal sama dengan M5.1. hero.refresh_gear menghitung ulang bonus dari gear setiap kali tas berubah. HP dan stamina dipotong ke batas baru bila perlu. Naiknya batas tidak menyembuhkan. Tanpa tameng, blok dinonaktifkan. Tanpa senjata, animasi dasar tetap dipakai dengan serangan 12.
+
+## Visual dan ekstensi
+
+Visual mengacu ke nama dasar file di inventory/art. Pedang dan tameng memakai akhiran _held.png. Pertahankan kanvas 13 × 34 untuk pedang dan 8 sel 24 × 24 untuk tameng. Genggaman, urutan depan-belakang, rotasi dan fase tetap berasal dari combat/grips.gd dan combat/pose.gd. Iron Sword, Iron Shield dan Adventurer Outfit memakai tekstur asli. Senjata disembunyikan selama roll dan death seperti pada 4.2.
+
+Untuk kostum baru buat empat lembar dengan akhiran _walk.png, _strike.png, _east.png dan _roll.png. Samakan ukuran dan urutan frame dengan lembar sumber di village/art serta combat/art. Pose.dress mengganti tekstur termasuk lengan dan bayangan tanpa mengganti timing. Leather Armor dan Iron Armor adalah variasi palet pada siluet lama. Saat Chest kosong, badan dasar petualang tetap terlihat. Enam slot selain tangan senjata, tangan tameng dan dada hanya memberi statistik dan ikon. Pratinjau memakai pose depan tetap. Karakter lain bisa memakai katalog dan Bag terpisah tetapi perlu rig yang kompatibel.
+
+[Perbandingan awal](m6/inventory.png) · [Setelah mengganti pedang dan armor](m6/equipment.png)
+
+---
+
 # Milestone 4.2 · Pedang dan tameng
 
 Buka `AttackAnimationPreview.tscn` lalu tekan F6 di Godot 4.8. Untuk bermain, jalankan `CombatTest.tscn` atau masuk melalui gerbang hutan Rowan seperti biasa. Desa dan scene utama tidak berubah.

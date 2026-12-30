@@ -1,0 +1,18 @@
+extends SceneTree
+func _initialize():
+	var b = preload("res://inventory/bag.gd").new()
+	assert(b.catalog.size()>=26)
+	assert(b.grant({"Gold":7,"apple":23,"bread":1}))
+	assert(b.cells.size()==30 and b.cells[0].qty==20 and b.cells[1].qty==3)
+	assert(b.split(0))
+	b.move(3,1)
+	assert(b.cells[1].qty==13)
+	b.move(0,2)
+	assert(b.cells[0].id=="bread")
+	b.sort_items()
+	assert(b.cells[0].id=="apple" and b.count("apple")==23)
+	assert(b.grant({"iron_sword":27}))
+	assert(not b.grant({"Gold":5,"apple":1,"bread":20}))
+	assert(b.gold==7 and b.count("apple")==23 and b.count("bread")==1)
+	print("PASS inventory")
+	quit()

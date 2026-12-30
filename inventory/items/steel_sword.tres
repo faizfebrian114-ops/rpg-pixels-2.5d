@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "steel_sword"
+title = "Steel Sword"
+description = "Baja tajam dan ringan."
+icon = "res://inventory/art/steel_sword.png"
+category = "Weapon"
+rarity = "Uncommon"
+limit = 1
+buy = 52
+sell = 26
+slot = "Main hand"
+visual = "steel_sword"
+vendor = "Bara"
+mods = {"attack": 15}

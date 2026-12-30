@@ -65,6 +65,8 @@ func _ready():
 	stream.world = self
 	spawner = preload("res://overworld/population.gd").new()
 	spawner.register(self)
+	setup_inventory()
+	restore_session()
 
 func _physics_process(dt):
 	stream.tick(hero.position)
@@ -104,3 +106,72 @@ func _unhandled_key_input(event: InputEvent):
 		opened_at[target_chest.position] = true
 		target_chest.texture = VillageArt.texture("opened")
 		collect({"Gold":30})
+
+var pack = preload("res://inventory/bag.gd").new()
+var menu = preload("res://inventory/menu.gd").new()
+
+func setup_inventory():
+	hero.pack = pack
+	pack.changed.connect(sync_pack)
+	pack.gear = {"Main hand":"iron_sword","Off hand":"wooden_shield","Chest":"adventurer_outfit"}
+	pack.grant({"health_potion":3,"small_health_potion":2,"stamina_potion":2,"apple":4,"bread":2,"leather_armor":1,"ranger_boots":1,"gauntlets":1})
+	var layer = CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	layer.add_child(menu)
+	menu.setup(self)
+	for npc in get_tree().get_nodes_in_group("usable"):
+		if npc.caption in ["Bicara · Bara","Bicara · Sari"]:
+			var shop = npc.caption.get_slice(" · ",1)
+			npc.set_meta("shop",shop)
+			npc.caption = "Berdagang · "+shop
+
+func sync_pack():
+	hero.refresh_gear()
+	bag = {"Gold":pack.gold}
+	for key in pack.LOOT:
+		var n = pack.count(pack.LOOT[key])
+		if n: bag[key] = n
+
+func collect(table: Dictionary):
+	var success = pack.grant(table)
+	var parts := PackedStringArray()
+	if success:
+		for key in table:
+			var label = "Gold" if key=="Gold" else pack.catalog[pack.LOOT.get(key,key)].title
+			parts.append("+%d %s"%[table[key],label])
+	notice = "    ".join(parts) if success else "Tas penuh · Loot tetap di tanah"
+	left = 2.5
+	return success
+
+func pouch(pos,items,locked):
+	var pickup = preload("res://forest/loot.gd").new()
+	$Depth.add_child(pickup)
+	pickup.setup(self,pos,items)
+	pickup.locked = locked
+
+var saves = preload("res://inventory/save.gd").new()
+
+func save_game():
+	return "Permainan disimpan." if saves.write(self) else "Gagal menyimpan permainan."
+
+func resume_game(fresh,backup := false):
+	var tree = get_tree()
+	if not fresh:
+		var d = saves.read(saves.path+".bak",self) if backup else saves.latest(self)
+		if d.is_empty(): return "Simpanan tidak ada, rusak, atau tidak kompatibel."
+		tree.root.set_meta("resume_rowan",[d,backup or saves.recovered])
+	menu.close()
+	if tree.reload_current_scene()!=OK:
+		tree.root.remove_meta("resume_rowan")
+		return "Gagal memuat Rowan."
+	return ""
+
+func restore_session():
+	var root = get_tree().root
+	if not root.has_meta("resume_rowan"): return
+	var pending = root.get_meta("resume_rowan")
+	root.remove_meta("resume_rowan")
+	saves.apply(self,pending[0])
+	notice = "Cadangan dipulihkan." if pending[1] else "Simpanan dimuat."
+	left = 3

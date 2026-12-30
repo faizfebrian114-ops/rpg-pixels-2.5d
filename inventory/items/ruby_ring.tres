@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ruby_ring"
+title = "Ruby Ring"
+description = "Cincin bermata delima."
+icon = "res://inventory/art/ruby_ring.png"
+category = "Accessory"
+rarity = "Rare"
+limit = 1
+buy = 96
+sell = 48
+slot = "Ring"
+visual = ""
+vendor = "Sari"
+mods = {"attack": 4}

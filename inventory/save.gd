@@ -1,0 +1,140 @@
+extends RefCounted
+
+const B = preload("res://combat/balance.gd")
+const VERSION = 1
+var path := "user://rowan.sav"
+var recovered := false
+
+func capture(w):
+	var stats = w.hero.stats
+	var data = {
+		version=VERSION,pos=w.hero.position,hp=stats.hp,sp=stats.stamina,
+		delay=stats.delay,exhausted=stats.exhausted,shake=w.fx.shaking,debug=w.hud.debug_enabled,
+		gold=w.pack.gold,cells=w.pack.cells.duplicate(true),gear=w.pack.gear.duplicate(),
+		chests=w.opened_at.keys(),open=[],loot=[],nests=[]
+	}
+	for obj in w.get_tree().get_nodes_in_group("usable"):
+		if obj.get("opened"): data.open.append(obj.global_position)
+	for obj in w.get_tree().get_nodes_in_group("pouches"):
+		data.loot.append([obj.position,obj.items.duplicate(),obj.locked])
+	for slot in w.spawner.slots:
+		var mob = slot.mob
+		var row = [slot.home,slot.pos,slot.hp,slot.delay,false]
+		if mob:
+			if mob.stats.hp:
+				row = [slot.home,mob.position,mob.stats.hp,0.0,true]
+			else:
+				# Death has already emitted its loot, even before despawn.
+				row = [slot.home,slot.home,mob.spec.hp,mob.spec.respawn,false]
+		data.nests.append(row)
+	return data
+
+func point(p):
+	return p is Vector2 and p.is_finite() and Rect2(0,0,12800,12800).has_point(p)
+
+func number(n):
+	return (n is int or n is float) and is_finite(n)
+
+func valid(d,w):
+	if not d is Dictionary or d.get("version")!=VERSION or not point(d.get("pos")): return false
+	for key in ["cells","chests","open","loot","nests"]:
+		if not d.get(key) is Array: return false
+	for key in ["shake","debug","exhausted"]:
+		if not d.get(key) is bool: return false
+	if not d.get("gear") is Dictionary or not d.get("gold") is int or d.gold<0: return false
+	if d.cells.size()!=w.pack.SIZE or d.nests.size()!=w.spawner.slots.size(): return false
+	var db = w.pack.catalog
+	for c in d.cells:
+		if not c is Dictionary: return false
+		if c.is_empty(): continue
+		if not db.has(c.get("id")) or not c.get("qty") is int or c.qty<1 or c.qty>db[c.id].limit: return false
+	var hp = B.HP
+	var sp = B.MAX_SP
+	for key in d.gear:
+		if key not in w.pack.SLOTS or not db.has(d.gear[key]): return false
+		var item = db[d.gear[key]]
+		if key!=item.slot: return false
+		hp += item.mods.get("hp",0)
+		sp += item.mods.get("sp",0)
+	if not d.get("hp") is int or d.hp<=0 or d.hp>hp or not number(d.get("sp")) or d.sp<0 or d.sp>sp or not number(d.get("delay")): return false
+	for p in d.open+d.chests:
+		if not point(p): return false
+	for drop in d.loot:
+		if not drop is Array or drop.size()!=3 or not point(drop[0]) or not drop[1] is Dictionary or not drop[2] is bool: return false
+		for key in drop[1]:
+			if key!="Gold" and not db.has(w.pack.LOOT.get(key,key)): return false
+			if not drop[1][key] is int or drop[1][key]<=0: return false
+	for i in d.nests.size():
+		var row = d.nests[i]
+		var slot = w.spawner.slots[i]
+		if not row is Array or row.size()!=5 or row[0]!=slot.home or not point(row[1]): return false
+		if not row[2] is int or row[2]<1 or row[2]>slot.zone.species.hp or not number(row[3]) or row[3]<0 or not row[4] is bool: return false
+	return true
+
+func digest(bytes):
+	var hash = HashingContext.new()
+	hash.start(HashingContext.HASH_SHA256)
+	hash.update(bytes)
+	return hash.finish()
+
+func read(file,w):
+	if not FileAccess.file_exists(file): return {}
+	var f = FileAccess.open(file,FileAccess.READ)
+	if not f or f.get_length()<=32 or f.get_length()>16777216: return {}
+	var checksum = f.get_buffer(32)
+	var bytes = f.get_buffer(f.get_length()-32)
+	if checksum!=digest(bytes): return {}
+	var d = bytes_to_var(bytes)
+	return d if valid(d,w) else {}
+
+func latest(w):
+	var d = read(path,w)
+	recovered = d.is_empty()
+	return read(path+".bak",w) if recovered else d
+
+func write(w):
+	var tmp = path+".tmp"
+	var f = FileAccess.open(tmp,FileAccess.WRITE)
+	if not f: return false
+	var bytes = var_to_bytes(capture(w))
+	f.store_buffer(digest(bytes))
+	f.store_buffer(bytes)
+	f.close()
+	if read(tmp,w).is_empty(): return false
+	if not read(path,w).is_empty():
+		if DirAccess.rename_absolute(path,path+".bak")!=OK: return false
+	return DirAccess.rename_absolute(tmp,path)==OK
+
+func apply(w,d):
+	w.pack.cells = d.cells
+	w.pack.gear = d.gear
+	w.pack.gold = d.gold
+	w.pack.changed.emit()
+	w.hero.position = d.pos
+	w.hero.stats.hp = d.hp
+	w.hero.stats.stamina = d.sp
+	w.hero.stats.delay = d.delay
+	w.hero.stats.exhausted = d.exhausted
+	w.fx.shaking = d.shake
+	w.hud.debug_enabled = d.debug
+	for p in d.chests: w.opened_at[p] = true
+	for obj in w.get_tree().get_nodes_in_group("usable"):
+		if obj.global_position in d.open:
+			if obj.get_script()==preload("res://village/interaction/chest.gd"): obj.reveal()
+			elif obj.get_script()==preload("res://village/interaction/door.gd"): obj.use(w.hero)
+	for row in d.loot: w.pouch(row[0],row[1],row[2])
+	w.stream.select(d.pos)
+	while not w.stream.queue.is_empty(): w.stream.tick(d.pos)
+	for i in d.nests.size():
+		var row = d.nests[i]
+		var slot = w.spawner.slots[i]
+		slot.pos = row[1]
+		slot.hp = row[2]
+		slot.delay = row[3]
+		if row[4]:
+			var m = w.spawn_at(slot.zone.species,slot.pos,slot.zone.pack)
+			m.home = slot.home
+			m.stats.adjust(slot.hp-m.spec.hp)
+			m.set_physics_process(m.position.distance_to(d.pos)<w.wake_radius)
+			slot.mob = m
+	w.fx.camera.reset_smoothing()

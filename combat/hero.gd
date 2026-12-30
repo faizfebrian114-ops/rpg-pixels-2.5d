@@ -81,14 +81,17 @@ func _input(event):
 	if event is InputEventMouse:
 		cursor = event.position
 	if event is InputEventMouseButton:
-		if event.button_index==MOUSE_BUTTON_RIGHT: guard = event.pressed
+		if event.button_index==MOUSE_BUTTON_RIGHT: guard = event.pressed and pose.defended
 		if event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 			if state!=State.ATTACK: request("attack")
 			elif combo<2 and elapsed>=B.SWINGS[combo].x:
 				buffered = true
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode==KEY_SPACE: request("roll")
-		if event.keycode==KEY_Q and state==State.MOVE and potions>0 and stats.hp<B.HP:
+		if event.keycode==KEY_Q and state==State.MOVE and potions>0 and stats.hp<stats.maximum:
+			if pack:
+				pack.consume(pack.find("health_potion"),stats)
+				return
 			potions -= 1
 			stats.adjust(B.POTION)
 
@@ -107,11 +110,12 @@ func enter(next: State):
 func receive(amount: int, source: Vector2):
 	if state in [State.DEATH,State.HURT] or invulnerable(): return
 	var away := (position-source).normalized()
-	if protects(-away) and stats.spend(B.GUARD_HIT):
+	if protects(-away) and stats.spend(guard_cost):
 		impact_left = 0.14
 		pose.animate()
 		fx.impact(position+pose.shield.position+Vector2(0,20),0,false,away)
 		return
+	amount = maxi(1,amount-defense)
 	stats.adjust(-amount)
 	fx.impact(position,amount,true,away)
 	flash = 0.10
@@ -159,7 +163,7 @@ func _physics_process(dt):
 				if not active: fx.sound("swing")
 				active = true
 				velocity = face*[95,108,139][combo]*sin(PI*progress)
-				weapon.sample(face,B.REACH,B.BLADE)
+				weapon.sample(face,B.REACH,attack)
 			else: active = false
 		State.DODGE:
 			velocity = face*(travel(elapsed+dt)-travel(elapsed))/dt
@@ -177,6 +181,10 @@ func _physics_process(dt):
 				position = spawn
 				stats = Vitals.new(B.HP)
 				potions = B.CHARGES
+				if pack:
+					refresh_gear()
+					stats.hp = stats.maximum
+					stats.stamina = stats.max_sp
 				$Camera2D.reset_smoothing()
 				enter(State.MOVE)
 	if state not in [State.DODGE,State.BLOCK]: stats.regenerate(dt)
@@ -184,3 +192,23 @@ func _physics_process(dt):
 	move_and_slide()
 	stride += dt*(velocity.length()/12 if velocity.length()>0 else 1.6)
 	pose.animate()
+
+var pack
+var attack := B.BLADE
+var defense := 0
+var guard_cost := B.GUARD_HIT
+
+func refresh_gear():
+	var bonus = pack.bonuses()
+	stats.maximum = B.HP+bonus.hp
+	stats.max_sp = B.MAX_SP+bonus.sp
+	stats.hp = mini(stats.hp,stats.maximum)
+	stats.stamina = minf(stats.stamina,stats.max_sp)
+	attack = B.BLADE-8+bonus.attack
+	defense = bonus.def
+	guard_cost = maxf(1,B.GUARD_HIT+2-bonus.block)
+	potions = pack.count("health_potion")
+	if not pack.gear.has("Off hand"):
+		guard = false
+		if state==State.BLOCK: enter(State.MOVE)
+	pose.dress(pack)

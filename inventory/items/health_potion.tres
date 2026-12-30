@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "health_potion"
+title = "Health Potion"
+description = "Ramuan merah untuk luka."
+icon = "res://inventory/art/health_potion.png"
+category = "Consumable"
+rarity = "Uncommon"
+limit = 20
+buy = 14
+sell = 7
+slot = ""
+visual = ""
+vendor = "Sari"
+restore = {"hp": 40}

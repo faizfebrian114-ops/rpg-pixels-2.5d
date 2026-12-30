@@ -23,6 +23,11 @@ func _physics_process(delta):
 
 func _unhandled_key_input(event: InputEvent):
 	if target and event.pressed and not event.echo and event.keycode == KEY_E:
+		var shop = target.get_meta("shop","")
+		if shop:
+			get_tree().current_scene.menu.open(shop)
+			get_viewport().set_input_as_handled()
+			return
 		var response := target.use(player)
 		timer = 3.5 if response else 0.0
 		$Message.text = response

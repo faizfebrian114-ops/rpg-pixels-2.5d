@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "iron_sword"
+title = "Iron Sword"
+description = "Bilah besi tempa Rowan."
+icon = "res://inventory/art/iron_sword.png"
+category = "Weapon"
+rarity = "Common"
+limit = 1
+buy = 36
+sell = 18
+slot = "Main hand"
+visual = "iron_sword"
+vendor = "Bara"
+mods = {"attack": 8}

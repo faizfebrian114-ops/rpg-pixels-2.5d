@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "skeleton_bone"
+title = "Skeleton Bone"
+description = "Sisa prajurit tulang."
+icon = "res://inventory/art/skeleton_bone.png"
+category = "Material"
+rarity = "Common"
+limit = 20
+buy = 0
+sell = 12
+slot = ""
+visual = ""
+vendor = ""
+restore = {}
