@@ -69,11 +69,20 @@ func _ready():
 	restore_session()
 
 func _physics_process(dt):
+	if interior:
+		left -= dt
+		return
 	stream.tick(hero.position)
 	super(dt)
 
 func _process(dt):
 	var p: Vector2 = hero.position
+	if interior:
+		hud.zone = interior.layout.room(interior.tile(p))
+		var hint = interior.prompt()
+		message.text = notice if left>0 else hint
+		title.modulate.a = 0
+		return
 	var zone := Atlas.region(p)
 	if zone!=region_id:
 		region_id = zone
@@ -89,7 +98,7 @@ func _process(dt):
 	message.text = notice if left>0 else ""
 	for sign_pos in atlas.signs:
 		if p.distance_to(sign_pos)<89: message.text = atlas.signs[sign_pos]
-	if p.distance_to(Atlas.center([372,34])+Vector2(0,-145))<87: message.text = "Gerbang bawah tanah tersegel"
+	if near_crypt(): message.text = "[E] Crypt of the Fallen King"
 	target_chest = null
 	for sector in stream.live.values():
 		for pos in sector.chests:
@@ -99,6 +108,14 @@ func _process(dt):
 
 func _unhandled_key_input(event: InputEvent):
 	if not event.pressed or event.echo: return
+	if hero.stats.hp<=0: return
+	if interior:
+		if event.keycode==KEY_E: interior.use()
+		elif event.keycode==KEY_M: interior.map.visible = not interior.map.visible
+		return
+	if event.keycode==KEY_E and near_crypt():
+		enter_crypt()
+		return
 	if event.keycode==KEY_M:
 		chart.visible = not chart.visible
 		$Focus.visible = not chart.visible
@@ -146,7 +163,9 @@ func collect(table: Dictionary):
 
 func pouch(pos,items,locked):
 	var pickup = preload("res://forest/loot.gd").new()
-	$Depth.add_child(pickup)
+	if interior and pos.x>=interior.BASE.x:
+		interior.get_node("Depth").add_child(pickup)
+	else: $Depth.add_child(pickup)
 	pickup.setup(self,pos,items)
 	pickup.locked = locked
 
@@ -175,3 +194,62 @@ func restore_session():
 	saves.apply(self,pending[0])
 	notice = "Cadangan dipulihkan." if pending[1] else "Simpanan dimuat."
 	left = 3
+
+const Crypt = preload("res://dungeon/crypt.gd")
+var interior
+var crypt_flags := {}
+var return_point: Vector2
+var crypt_loot := []
+
+func near_crypt():
+	var gate = Atlas.center([372,34])+Vector2(0,-145)
+	return hero.position.y>=gate.y and hero.position.distance_to(gate)<78
+
+func enter_crypt(saved = null):
+	if interior: return
+	return_point = hero.position
+	interior = preload("res://dungeon/Interior.tscn").instantiate()
+	add_child(interior)
+	interior.start(self,Crypt.new(),crypt_flags)
+	hero.reparent(interior.get_node("Depth"))
+	$Depth.process_mode = PROCESS_MODE_DISABLED
+	$Depth.hide()
+	$Focus.hide()
+	$Focus.process_mode = PROCESS_MODE_DISABLED
+	chart.hide()
+	light.color = Color("dce2f5")
+	hero.position = saved if saved!=null else interior.pos(52,98)
+	hero.spawn = interior.pos(52,39) if crypt_flags.has("sanctuary") else interior.pos(52,98)
+	fx.camera.limit_left = 16384
+	fx.camera.limit_right = 19904
+	fx.camera.limit_bottom = 3456
+	fx.camera.reset_smoothing()
+	for row in crypt_loot: pouch(row[0],row[1],row[2])
+	crypt_loot.clear()
+	notice = "Crypt of the Fallen King   ·   M  Peta"
+	left = 2
+
+func leave_crypt():
+	crypt_loot = ground_inside()
+	hero.reparent($Depth)
+	$Depth.process_mode = PROCESS_MODE_INHERIT
+	$Depth.show()
+	$Focus.process_mode = PROCESS_MODE_INHERIT
+	$Focus.show()
+	interior.queue_free()
+	interior = null
+	hero.position = return_point
+	hero.spawn = Vector2(1456,1518)
+	fx.camera.limit_left = 0
+	fx.camera.limit_right = MAP_SIZE
+	fx.camera.limit_bottom = MAP_SIZE
+	fx.camera.reset_smoothing()
+	region_id = -1
+	left = 0
+
+func ground_inside():
+	if not interior: return crypt_loot.duplicate(true)
+	var drops = []
+	for node in get_tree().get_nodes_in_group("pouches"):
+		if interior.is_ancestor_of(node): drops.append([node.position,node.items.duplicate(),node.locked])
+	return drops

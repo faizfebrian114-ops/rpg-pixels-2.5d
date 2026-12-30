@@ -35,7 +35,7 @@ const POSTS = {
 	Vector2i(318,226):"↑ Reruntuhan    → Orc    ← Rimba",
 	Vector2i(230,329):"← Jembatan selatan    → Benteng orc",
 	Vector2i(113,231):"↑ Rowan    → Jembatan    ↓ Menara selatan",
-	Vector2i(353,51):"↗ Gerbang tersegel    ← Menara    ↓ Barak"}
+	Vector2i(353,51):"↗ Crypt of the Fallen King    ← Menara    ↓ Barak"}
 const HABITATS = {
 	"slime":[[111,36],[121,63],[54,117],[83,137],[115,91],[134,46],[117,24],[40,141]],
 	"wolf":[[149,39],[156,112],[132,155],[122,185],[66,187],[38,156],[28,236],[113,231],[151,278],[72,292],[110,335],[64,370],[145,357],[20,274],[46,303]],

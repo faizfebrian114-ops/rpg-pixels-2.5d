@@ -1,7 +1,7 @@
 extends RefCounted
 
 const B = preload("res://combat/balance.gd")
-const VERSION = 1
+const VERSION = 2
 var path := "user://rowan.sav"
 var recovered := false
 
@@ -13,9 +13,14 @@ func capture(w):
 		gold=w.pack.gold,cells=w.pack.cells.duplicate(true),gear=w.pack.gear.duplicate(),
 		chests=w.opened_at.keys(),open=[],loot=[],nests=[]
 	}
+	data.crypt = {flags=w.crypt_flags.duplicate(),spot=null,ground=w.ground_inside()}
+	if w.interior:
+		data.pos = w.return_point
+		data.crypt.spot = w.hero.position
 	for obj in w.get_tree().get_nodes_in_group("usable"):
 		if obj.get("opened"): data.open.append(obj.global_position)
 	for obj in w.get_tree().get_nodes_in_group("pouches"):
+		if w.interior and w.interior.is_ancestor_of(obj): continue
 		data.loot.append([obj.position,obj.items.duplicate(),obj.locked])
 	for slot in w.spawner.slots:
 		var mob = slot.mob
@@ -44,6 +49,14 @@ func valid(d,w):
 	if not d.get("gear") is Dictionary or not d.get("gold") is int or d.gold<0: return false
 	if d.cells.size()!=w.pack.SIZE or d.nests.size()!=w.spawner.slots.size(): return false
 	var db = w.pack.catalog
+	if not d.get("crypt") is Dictionary: return false
+	var crypt = d.crypt
+	if not crypt.get("flags") is Dictionary or not crypt.get("ground") is Array or not crypt.has("spot"): return false
+	var layout = preload("res://dungeon/crypt.gd").new()
+	for id in crypt.flags:
+		if id not in layout.DOORS and id not in layout.CHESTS and id not in layout.HOST and id!="sanctuary": return false
+		if not crypt.flags[id] is bool or not crypt.flags[id]: return false
+	if crypt.spot!=null and not interior_point(crypt.spot,layout): return false
 	for c in d.cells:
 		if not c is Dictionary: return false
 		if c.is_empty(): continue
@@ -59,17 +72,24 @@ func valid(d,w):
 	if not d.get("hp") is int or d.hp<=0 or d.hp>hp or not number(d.get("sp")) or d.sp<0 or d.sp>sp or not number(d.get("delay")): return false
 	for p in d.open+d.chests:
 		if not point(p): return false
-	for drop in d.loot:
-		if not drop is Array or drop.size()!=3 or not point(drop[0]) or not drop[1] is Dictionary or not drop[2] is bool: return false
-		for key in drop[1]:
-			if key!="Gold" and not db.has(w.pack.LOOT.get(key,key)): return false
-			if not drop[1][key] is int or drop[1][key]<=0: return false
+	for ground in [false,true]:
+		for drop in (crypt.ground if ground else d.loot):
+			if not drop is Array or drop.size()!=3 or not drop[1] is Dictionary or not drop[2] is bool: return false
+			if ground:
+				if not interior_point(drop[0],layout): return false
+			elif not point(drop[0]): return false
+			for key in drop[1]:
+				if key!="Gold" and not db.has(w.pack.LOOT.get(key,key)): return false
+				if not drop[1][key] is int or drop[1][key]<=0: return false
 	for i in d.nests.size():
 		var row = d.nests[i]
 		var slot = w.spawner.slots[i]
 		if not row is Array or row.size()!=5 or row[0]!=slot.home or not point(row[1]): return false
 		if not row[2] is int or row[2]<1 or row[2]>slot.zone.species.hp or not number(row[3]) or row[3]<0 or not row[4] is bool: return false
 	return true
+
+func interior_point(p,layout):
+	return p is Vector2 and p.is_finite() and Vector2i((p-Vector2(16384,0))/32) in layout.tiles
 
 func digest(bytes):
 	var hash = HashingContext.new()
@@ -85,6 +105,9 @@ func read(file,w):
 	var bytes = f.get_buffer(f.get_length()-32)
 	if checksum!=digest(bytes): return {}
 	var d = bytes_to_var(bytes)
+	if d is Dictionary and d.get("version")==1:
+		d.crypt = {flags={},spot=null,ground=[]}
+		d.version = VERSION
 	return d if valid(d,w) else {}
 
 func latest(w):
@@ -138,3 +161,6 @@ func apply(w,d):
 			m.set_physics_process(m.position.distance_to(d.pos)<w.wake_radius)
 			slot.mob = m
 	w.fx.camera.reset_smoothing()
+	w.crypt_flags = d.crypt.flags
+	w.crypt_loot = d.crypt.ground
+	if d.crypt.spot!=null: w.enter_crypt(d.crypt.spot)
