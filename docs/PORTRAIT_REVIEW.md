@@ -1,4 +1,5 @@
 # Rowan · Tinjauan visual 8.2
+> Arsip persetujuan kedua. Untuk 27 ekspresi dan konfigurasi terbaru lihat [sistem portrait](PORTRAIT_SYSTEM.md). Perintah uji di bawah merujuk commit 29fd2ae.
 
 Dasar ilustrasi adalah revisi 2 pada 8df41c4. Buka PortraitPreview.tscn dengan Godot 4.8 lalu tekan F6. F5 tetap membuka dunia. Prototipe berdiri sendiri dan tidak mengakses save permainan.
 

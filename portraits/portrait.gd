@@ -1,6 +1,8 @@
 extends Sprite2D
 
 const IDS = ["elysia", "scarlett", "selene"]
+# Slots 1–4 use the approved atlas, 5–8 the second, 9–10 combine layers.
+const SLOTS = [[0,1,2,9,4,5,6,7,8], [0,1,2,3,4,5,6,7,8], [0,10,2,3,4,5,6,7,8]]
 const BRIDGE = [Vector2(517,247), Vector2(512,276), Vector2(501,314)]
 const ANCHOR = [Vector2(320,241), Vector2(322,210), Vector2(322,210)]
 const FACTOR = [Vector2(2.38,2.48), Vector2(2.42,2.68), Vector2(2.31,2.43)]
@@ -25,14 +27,15 @@ func present(id:int, mood:int):
 		old = mood
 		var path := "res://portraits/art/" + str(IDS[id])
 		texture = load(path + ".png")
+		ink.set_shader_parameter("extra", load(path + "_extra.png"))
 		ink.set_shader_parameter("faces", load(path + "_faces.png"))
 		ink.set_shader_parameter("bridge", BRIDGE[id])
 		ink.set_shader_parameter("tile_anchor", ANCHOR[id])
 		ink.set_shader_parameter("tile_scale", FACTOR[id])
 	emotion = mood
 	elapsed = 0
-	ink.set_shader_parameter("previous", old)
-	ink.set_shader_parameter("current", emotion)
+	ink.set_shader_parameter("previous", SLOTS[id][old])
+	ink.set_shader_parameter("current", SLOTS[id][emotion])
 	_process(0)
 
 func _process(delta):

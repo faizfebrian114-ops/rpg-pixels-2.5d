@@ -6,11 +6,15 @@ const GOLD = Color("f3d399")
 const IVORY = Color("fff4e0")
 const PANEL = Color("101326f5")
 const TITLES = ["PENDETA ROWAN", "KAPTEN PENJAGA", "ALKEMIS"]
-const MOODS = ["Normal", "Malu", "Senang", "Serius", "Romantis"]
+const MOODS = [
+	["Normal","Malu","Senang","Merona","Romantis","Terkejut","Gugup","Panik","Sedih"],
+	["Normal","Malu","Senang","Marah","Romantis","Serius","Kesal","Percaya diri","Cemburu"],
+	["Normal","Menggoda","Senyum","Serius","Romantis","Terkejut","Kedip","Percaya diri","Sedih"]
+]
 const LINES = [
-	["Duduklah sebentar. Aku perlu memeriksa tanganmu.", "Jangan menatapku begitu… Aku jadi lupa di mana kutaruh perbannya.", "Sudah bisa ditekuk lagi? Syukurlah!", "Lukanya belum menutup. Malam ini kau harus istirahat.", "Besok, mampirlah lagi. Kau tak perlu terluka dulu untuk menemuiku."],
-	["Patroli terakhir sudah kembali. Bagaimana jalan di utara?", "Aku menunggu laporanmu. Siapa bilang aku menunggumu?", "Ha! Kau masih ingat sandi lama kita!", "Ada jejak baru di gerbang. Jangan tinggalkan posmu.", "Kalau kau mau berjalan bersamaku, giliran jagaku berakhir saat lonceng berbunyi."],
-	["Coba lihat botol ini di bawah cahaya lentera.", "Kau memperhatikan mataku? Kukira kau melihat ramuannya.", "Ternyata kau juga bisa membuatku kehilangan kata-kata!", "Jangan cabut sumbatnya. Satu tetes saja bisa membekukan seluruh ruangan.", "Bintang pertama sudah muncul. Temani aku di balkon, ya?"]
+	["Duduklah sebentar. Aku perlu memeriksa tanganmu.", "Jangan menatapku begitu… Aku jadi lupa di mana kutaruh perbannya.", "Sudah bisa ditekuk lagi? Syukurlah!", "Kau… menyimpan bunga yang kuselipkan di perban itu?", "Besok, mampirlah lagi. Kau tak perlu terluka dulu untuk menemuiku.", "Kau sudah bisa berdiri?", "Tunggu, aku tadi menakar tiga tetes… atau empat?", "Jangan diminum! Itu cairan pembersih luka!", "Aku masih menyiapkan dua cangkir teh setiap pagi. Padahal dia sudah pergi."],
+	["Patroli terakhir sudah kembali. Bagaimana jalan di utara?", "Aku menunggu laporanmu. Siapa bilang aku menunggumu?", "Ha! Kau masih ingat sandi lama kita!", "Ada jejak baru di gerbang. Jangan tinggalkan posmu.", "Kalau kau mau berjalan bersamaku, giliran jagaku berakhir saat lonceng berbunyi.", "Periksa jejak di sebelah barat. Aku akan menjaga gerbang.", "Sudah berapa kali kubilang, ketuk dulu sebelum masuk!", "Tiga anak panah. Tiga sasaran. Sekarang giliranmu.", "Rupanya kau juga mengajak dia melihat matahari terbenam."],
+	["Coba lihat botol ini di bawah cahaya lentera.", "Kau terus menatapku. Perlu kubuatkan ramuan keberanian?", "Ternyata kau juga bisa membuatku kehilangan kata-kata!", "Jangan cabut sumbatnya. Satu tetes saja bisa membekukan seluruh ruangan.", "Bintang pertama sudah muncul. Temani aku di balkon, ya?", "Segelnya terbuka sendiri?", "Satu rahasia kecil. Kau bisa menjaganya, kan?", "Beri aku satu malam. Besok kau akan tahu nama penulisnya.", "Tulisan tangan ini… aku tak menyangka akan melihatnya lagi."]
 ]
 var portrait := Portrait.new()
 var frame := Node2D.new()
@@ -43,10 +47,10 @@ func _ready():
 
 func select(slot:int):
 	clock = 0
-	pending = posmod(slot,15)
+	pending = posmod(slot,27)
 	if fade:
 		fade.kill()
-	var changed := portrait.actor != pending / 5
+	var changed := portrait.actor != pending / 9
 	if not portrait.animated:
 		_show_pending()
 		frame.modulate = Color.WHITE
@@ -66,8 +70,8 @@ func select(slot:int):
 
 func _show_pending():
 	index = pending
-	var id := index / 5
-	portrait.present(id,index%5)
+	var id := index / 9
+	portrait.present(id,index%9)
 	_layout()
 
 func _layout():
@@ -96,8 +100,8 @@ func _button(action:String,title:String,x:int,y:int,width:int,on:bool):
 	hud.draw_string(ThemeDB.fallback_font,Vector2(x,y+24),title,HORIZONTAL_ALIGNMENT_CENTER,width,16,GOLD if on else IVORY)
 
 func _paint():
-	var id := index / 5
-	var mood := index % 5
+	var id := index / 9
+	var mood := index % 9
 	for i in 3:
 		_button(str(i),Portrait.IDS[i].capitalize(),32+116*i,26,110,id==i)
 	_button("motion","Animasi " + ("aktif" if portrait.animated else "mati"),1000,26,138,portrait.animated)
@@ -108,7 +112,7 @@ func _paint():
 	hud.draw_rect(panel.grow(-6),Color("836541"),false,1)
 	_label(Portrait.IDS[id].capitalize(),114,552,32,GOLD,SERIF)
 	_label(TITLES[id],287,550,15,Color("c6b697"))
-	_label("%02d  /  15" % (index+1),1080,549,16,GOLD)
+	_label("%02d  /  27" % (index+1),1080,549,16,GOLD)
 	hud.draw_line(Vector2(115,566),Vector2(1165,566),Color("836541"))
 	for x in [85,1195]:
 		for y in [515,683]:
@@ -118,10 +122,10 @@ func _paint():
 			hud.draw_polyline(PackedVector2Array([c+u*64,c+u*23,c+v*23,c+v*43]),GOLD,1.2,true)
 			hud.draw_colored_polygon(PackedVector2Array([c+u*6,c+v*6,c-u*6,c-v*6]),GOLD)
 	_label(LINES[id][mood],114,605,23,IVORY)
-	for i in 5:
-		_button("m"+str(i),MOODS[i],114+123*i,632,116,i==mood)
-	_button("hide","Sembunyi  [H]",844,632,150,false)
-	_button("next","Lanjut   ›",1006,632,158,true)
+	for i in 9:
+		_button("m"+str(i),MOODS[id][i],102+116*i,632,110,i==mood)
+	_button("hide","Sembunyi  [H]",822,521,132,false)
+	_button("next","Lanjut   ›",960,521,100,true)
 
 func _action(key:String):
 	match key:
@@ -139,9 +143,9 @@ func _action(key:String):
 		"back": select(pending-1)
 		_:
 			if key.begins_with("m"):
-				select(pending/5*5 + key.right(1).to_int())
+				select(pending/9*9 + key.right(1).to_int())
 			else:
-				select(key.to_int()*5)
+				select(key.to_int()*9)
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
