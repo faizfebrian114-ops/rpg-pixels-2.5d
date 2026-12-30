@@ -1,6 +1,6 @@
 # Rowan · Milestone 8.1
 
-**Revisi 2 · Menunggu persetujuan visual tahap 8.1.** [Lineup](m8/lineup.png) · [Profil](HEROINE_PROFILES.md) · [Panduan visual](CHARACTER_ART_DIRECTION.md)
+**Revisi 2 · Disetujui sebagai acuan [prototipe 8.2](PORTRAIT_REVIEW.md).** [Lineup](m8/lineup.png) · [Profil](HEROINE_PROFILES.md) · [Panduan visual](CHARACTER_ART_DIRECTION.md)
 
 ![Ketiga heroine dalam kostum utama](m8/lineup.png)
 
@@ -10,7 +10,7 @@
 | [02 · Scarlett](m8/scarlett.png) | Zirah pendek beraksen sayap, pinggang terbuka, paha atletis dan bot berlapis baja | Dagu terangkat, alis mengerut saat tersipu |
 | [03 · Selene](m8/selene.png) | Topi lebar, gaun berkerah halter dengan punggung terbuka, rantai bulan sabit dan belahan tinggi | Mata menyipit geli sebelum perhatiannya beralih ke relik |
 
-Tinjau wajah, kostum utama, perbedaan siluet, dan kelayakan proporsi masing-masing. Perubahan pada lembar ini didahulukan sebelum masuk 8.2. Tidak ada perubahan pada permainan atau file save. Semua tokoh tetap warga Rowan dan protagonis tetap bertarung sendiri.
+Desain 8.1 mengikuti commit 8df41c4. Tidak ada perubahan pada permainan atau file save. Semua tokoh tetap warga Rowan dan protagonis tetap bertarung sendiri.
 
 ## Audit awal
 
