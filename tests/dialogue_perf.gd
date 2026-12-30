@@ -38,7 +38,7 @@ func _initialize():
 		var img = root.get_texture().get_image()
 		print("window ",size," visible ",root.get_visible_rect()," image ",img.get_size())
 		assert(root.size==size and img.get_height()==size.y)
-		assert(img.get_width()==roundi(size.y*640.0/384) and d.ui.buttons.size()==10)
+		assert(img.get_width()==roundi(size.y*640.0/384) and d.ui.buttons.size()==9)
 		assert(img.save_png("user://vnscale%d.png"%size.x)==OK)
 	d.animated=false
 	d.close()

@@ -5,7 +5,6 @@ var switching := false
 
 func _enter_tree():
 	session = get_parent().dialogue
-	session.panel_script = preload("res://dialogue/review/layout.gd")
 
 func _ready():
 	set_process_input(false)
@@ -37,14 +36,6 @@ func visit(which:int):
 
 func _input(event):
 	if not event is InputEventKey or not event.pressed or event.echo: return
-	if session.active and not session.hidden and not session.log_open and (event.keycode==KEY_G or (session.ui.settings and event.keycode==KEY_ESCAPE)):
-		session.ui.settings = not session.ui.settings
-		session.ui.refresh()
-		get_viewport().set_input_as_handled()
-		return
-	if session.ui.settings and event.keycode not in [KEY_T,KEY_B]:
-		get_viewport().set_input_as_handled()
-		return
 	if event.keycode in [KEY_F1,KEY_F2,KEY_F3]:
 		session.ui.variant = event.keycode-KEY_F1
 		if session.active: session.ui.refresh()

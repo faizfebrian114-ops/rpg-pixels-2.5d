@@ -30,7 +30,7 @@ const PEOPLE = {
 	"heroine_selene":{
 		name="Selene", age=27, race="Manusia", role="Alkemis", personality="Penasaran dan suka menggoda",
 		bio="Meneliti prasasti kerajaan dan reaksi mineral.", lot=6, place="Toko Alkemis", art=2,
-		room=[[6,-57,-63,55,22],[7,69,-89,40,12],[8,74,-39,25,13]], work=[4,5],
+		room=[[6,-57,-63,55,22],[7,69,-89,40,12],[8,74,-39,25,13]], work=[4,5,6],
 		first="Selene. Kalau mencari obat batuk, rak kedua. Kalau mencari jawaban, duduklah.",
 		before="Ada tinta yang hanya terlihat di bawah cahaya bulan. Kau pernah menjumpainya?",
 		after="Sejak Sang Raja tumbang, tulisan di buku ini mulai berubah. Apa yang kau lihat di makam?",

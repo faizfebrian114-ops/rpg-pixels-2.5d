@@ -1,6 +1,6 @@
 # Milestone 8.1 · Gate 1
 
-Checkpoint M8 di 0c85887. Buka DialogueReview.tscn dan tekan F6. F1, F2 dan F3 mengganti komposisi pada kalimat yang sama. F4 berganti lokasi dan tokoh, serta mengulang perkenalan dalam sesi uji. G untuk pengaturan, T untuk kecepatan teks, B untuk animasi, L untuk riwayat, A untuk otomatis, S untuk melewati kalimat terbaca, H untuk melihat seluruh gambar yang tersedia. E atau klik melanjutkan. Gunakan angka 1–3 atau panah dan Enter untuk memilih. F8 menampilkan afeksi. F5 tetap memakai panel M8.
+Checkpoint M8 di 0c85887. Buka DialogueReview.tscn dan tekan F6. F1, F2 dan F3 mengganti komposisi pada kalimat yang sama. F4 berganti lokasi dan tokoh, serta mengulang perkenalan dalam sesi uji. G untuk pengaturan, T untuk kecepatan teks, B untuk animasi, L untuk riwayat, A untuk otomatis, S untuk melewati kalimat terbaca, H untuk melihat seluruh gambar yang tersedia. E atau klik melanjutkan. Gunakan angka 1–3 atau panah dan Enter untuk memilih. F8 menampilkan afeksi. Pembaruan Gate 2 memilih A untuk F5. Lihat [hasil Gate 2](sprites/README.md).
 
 ## Audit
 

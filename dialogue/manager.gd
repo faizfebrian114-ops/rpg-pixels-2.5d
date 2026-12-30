@@ -3,7 +3,7 @@ const Catalog = preload("res://dialogue/catalog.gd")
 const Events = preload("res://dialogue/events.gd")
 const Portrait = preload("res://portraits/portrait.gd")
 var world
-var panel_script = preload("res://dialogue/panel.gd")
+const PANEL = preload("res://dialogue/review/layout.gd")
 var ui
 var portrait = Portrait.new()
 var frame := Node2D.new()
@@ -38,7 +38,7 @@ var active := false
 
 func setup(w):
 	world = w
-	ui = panel_script.new()
+	ui = PANEL.new()
 	layer = 30
 	for id in Catalog.PEOPLE:
 		var place = preload("res://dialogue/workplace.gd").new()
@@ -58,6 +58,7 @@ func setup(w):
 func begin(id:String, event_background:=false):
 	if active or get_tree().paused or world.chart.visible or world.interior: return
 	if world.hero.stats.hp<=0 or world.hero.state!=world.hero.State.MOVE: return
+	ui.settings = false
 	speaker = id
 	person = Catalog.PEOPLE[id]
 	record = world.bonds.records[id]
@@ -187,6 +188,7 @@ func _process(dt):
 
 func command(cmd:String):
 	if closing: return
+	if ui.settings and cmd not in ["speed","motion","none","settings","close"]: return
 	if hidden:
 		hidden = false
 	elif log_open:
@@ -217,7 +219,11 @@ func command(cmd:String):
 				animated = not animated
 				portrait.animated = animated
 			"debug": debug = not debug
-			"close": close()
+			"settings":
+				ui.settings = not ui.settings
+			"close":
+				if ui.settings: ui.settings = false
+				else: close()
 	ui.refresh()
 
 func _input(e):
@@ -230,7 +236,7 @@ func _input(e):
 		elif log_open: command("up" if e.button_index==MOUSE_BUTTON_WHEEL_UP else "down")
 	elif e is InputEventKey and e.pressed and not e.echo:
 		var keys = {KEY_E:"next",KEY_ENTER:"next",KEY_SPACE:"next",KEY_ESCAPE:"close",
-			KEY_H:"hide",KEY_L:"log",KEY_A:"auto",KEY_S:"skip",KEY_T:"speed",
+			KEY_G:"settings",KEY_H:"hide",KEY_L:"log",KEY_A:"auto",KEY_S:"skip",KEY_T:"speed",
 			KEY_B:"motion",KEY_UP:"up",KEY_DOWN:"down",KEY_F8:"debug"}
 		if keys.has(e.keycode): command(keys[e.keycode])
 		elif choices and e.keycode>=KEY_1 and e.keycode<=KEY_3:

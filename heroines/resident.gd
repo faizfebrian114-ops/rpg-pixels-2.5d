@@ -7,6 +7,8 @@ const WORK = [
 	["Berjaga","Melipat tangan","Memeriksa pedang","Memberi aba-aba"],
 	["Membaca","Memeriksa ramuan","Meneliti relik","Menggoda"]
 ]
+const SIGNATURE = [4,6,6]
+const SEQUENCE = [0,64,65,66,67,67,66,65,64,0]
 const SPEED := 42.0
 var actor:int
 var home:Vector2
@@ -22,6 +24,18 @@ func _ready():
 	home = position
 	body.texture = load("res://heroines/art/"+NAMES[actor].to_lower()+".png")
 	shade = VillageArt.cast(body)
+	shade.modulate = Color(0.05,0.04,0.12,0.36)
+	var contact = Sprite2D.new()
+	var patch = GradientTexture2D.new()
+	patch.fill = GradientTexture2D.FILL_RADIAL
+	patch.fill_from = Vector2(0.5,0.5)
+	patch.fill_to = Vector2(1,0.5)
+	patch.gradient = Gradient.new()
+	patch.gradient.colors = PackedColorArray([Color("110c1ec0"),Color("110c1e00")])
+	contact.texture = patch
+	contact.scale = Vector2(0.39,0.13)
+	contact.z_index = -1
+	add_child(contact)
 	phase = actor * 0.28
 
 func title() -> String:
@@ -57,12 +71,18 @@ func tick(delta:float, target:Vector2):
 		busy = moving
 	phase += delta
 	if action >= 0 and direction == 0:
-		var beat := int(phase*3.4)%6
-		body.frame = 48 + action*2 + int(beat>=2 and beat<=4)
+		if action==SIGNATURE[actor]:
+			body.frame = SEQUENCE[mini(int(phase*3.65),SEQUENCE.size()-1)]
+		else:
+			var beat := int(phase*3.4)%6
+			body.frame = 48 + action*2 + int(beat>=2 and beat<=4)
 	elif moving:
 		body.frame = 16 + 8*(int(phase*7.5)%4) + direction
 	else:
-		body.frame = 8*(int(phase*1.55)%2) + direction
+		var cycle := fmod(phase,2.9+actor*0.18)
+		body.frame = direction + (8 if cycle>1.38 else 0)
+		if direction==0 and cycle>1.2 and cycle<1.36:
+			body.frame = 68
 	shade.frame = body.frame
 
 # Focus ignores the speaker's own collision body when checking line of sight.

@@ -43,9 +43,12 @@ func _process(delta):
 		return
 	age += delta
 	elapsed += delta
-	var phase := fmod(age, 3.65)
-	var blink := 1.0 - smoothstep(0.025, 0.095, absf(phase - 1.34))
+	var phase := fmod(age, 12.7)
+	var blink := 0.0
+	for when in [1.34, 5.72, 6.04, 9.42]:
+		var t:float = phase - when
+		blink = maxf(blink,smoothstep(-0.08,-0.016,t)*(1.0-smoothstep(0.025,0.134,t)))
 	ink.set_shader_parameter("blink", blink if animated else 0.0)
-	ink.set_shader_parameter("blend", smoothstep(0, 0.115, elapsed) if animated else 1.0)
-	var rise := 1.6 * sin(age * 1.87) - 4.0 * sin(PI * minf(elapsed / 0.32, 1.0))
+	ink.set_shader_parameter("blend", smoothstep(0, 0.17, elapsed) if animated else 1.0)
+	var rise := 1.5 * sin(age * (1.66+0.09*actor)) - (2.0 if emotion==0 else 4.0) * sin(PI * minf(elapsed / 0.32, 1.0))
 	position.y = rise if animated else 0.0
