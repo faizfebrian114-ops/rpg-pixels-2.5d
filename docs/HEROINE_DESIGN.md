@@ -1,14 +1,14 @@
 # Rowan · Milestone 8.1
 
-**Menunggu persetujuan visual pertama.** [Lineup](m8/lineup.png) · [Profil](HEROINE_PROFILES.md) · [Panduan visual](CHARACTER_ART_DIRECTION.md)
+**Revisi 2 · Menunggu persetujuan visual tahap 8.1.** [Lineup](m8/lineup.png) · [Profil](HEROINE_PROFILES.md) · [Panduan visual](CHARACTER_ART_DIRECTION.md)
 
 ![Ketiga heroine dalam kostum utama](m8/lineup.png)
 
 | Lembar referensi | Siluet utama | Isyarat ekspresi |
 |---|---|---|
-| [01 · Elysia](m8/elysia.png) | Lengan lonceng, rambut bergelombang, panel gaun panjang | Pipinya memerah, tetapi kedua tangan memegang ramuan dengan mantap |
-| [02 · Scarlett](m8/scarlett.png) | Ekor kuda tinggi, satu pelindung bahu, jubah pendek dan sepatu zirah | Dagu terangkat, alis mengerut saat tersipu |
-| [03 · Selene](m8/selene.png) | Topi bertepi lebar, pinggang ramping, ekor gaun bertingkat | Mata menyipit geli sebelum perhatiannya beralih ke relik |
+| [01 · Elysia](m8/elysia.png) | Satin gading berleher rendah, korset kobalt, panel tengah panjang dengan belahan tinggi di kedua sisi | Pipinya memerah, tetapi kedua tangan memegang ramuan dengan mantap |
+| [02 · Scarlett](m8/scarlett.png) | Zirah pendek beraksen sayap, pinggang terbuka, paha atletis dan bot berlapis baja | Dagu terangkat, alis mengerut saat tersipu |
+| [03 · Selene](m8/selene.png) | Topi lebar, gaun berkerah halter dengan punggung terbuka, rantai bulan sabit dan belahan tinggi | Mata menyipit geli sebelum perhatiannya beralih ke relik |
 
 Tinjau wajah, kostum utama, perbedaan siluet, dan kelayakan proporsi masing-masing. Perubahan pada lembar ini didahulukan sebelum masuk 8.2. Tidak ada perubahan pada permainan atau file save. Semua tokoh tetap warga Rowan dan protagonis tetap bertarung sendiri.
 
