@@ -1,0 +1,82 @@
+variant,number,location_id,name,width_tiles,depth_tiles,entry_tile_x,entry_tile_y,gate_steps,plaza_steps,planned_use
+A,1,church,Gereja Rowan,14,21,88,74,189,89,Ibadah dan pelayanan Elysia
+A,2,elysia,Rumah Elysia,8,7,110,75,166,66,Tempat tinggal Elysia
+A,3,watch,Markas penjaga,16,11,169,73,189,89,Patroli Scarlett dan latihan
+A,4,scarlett,Rumah Scarlett,8,7,196,76,213,113,Tempat tinggal Scarlett
+A,5,lab,Toko alkemis,12,9,181,108,166,66,Ramuan Selene dan riset
+A,6,selene,Rumah Selene,8,7,201,109,185,85,Tempat tinggal Selene
+A,7,forge,Pandai besi,12,9,80,138,131,75,Peralatan dan perdagangan
+A,8,store,Toko umum,12,9,174,139,128,70,Persediaan ekspedisi
+A,9,inn,Tavern,14,10,197,139,151,93,Penginapan dan makan
+A,10,market,Pasar,12,7,154,140,107,49,Kios pedagang
+A,11,player,Rumah pemain,11,9,102,173,74,86,Hunian dan halaman pribadi
+A,12,hall,Balai desa,10,7,117,140,92,34,Papan informasi dan acara
+A,13,depot,Gudang,10,8,148,95,146,46,Distribusi barang
+A,14,clinic,Klinik,9,7,138,140,91,33,Pemulihan warga
+A,15,stable,Kandang,12,8,68,169,112,124,Perawatan hewan
+A,16,pier,Dermaga,9,4,205,159,149,115,Titik temu tepi danau
+A,17,farm,Ladang,10,7,46,167,136,148,Hasil pertanian
+A,18,guild,Guild Raid,18,11,104,97,148,48,Penerimaan dan papan guild
+A,19,gazebo,Gazebo,8,7,170,172,91,103,Pertemuan di taman
+A,20,post,Pos gerbang,6,6,119,184,46,78,Penjagaan akses selatan
+A,21,workshop,Bengkel,10,8,60,139,150,94,Produksi pengrajin
+A,22,house1,Hunian 1,8,7,54,94,201,101,Warga
+A,23,house2,Hunian 2,8,7,69,94,186,86,Warga
+A,24,house3,Hunian 3,8,7,85,95,169,69,Warga
+A,25,house4,Hunian 4,8,7,56,110,183,83,Warga
+A,26,house5,Hunian 5,8,7,74,110,165,65,Warga
+A,27,house6,Hunian 6,8,7,90,109,150,50,Warga
+B,1,church,Gereja Rowan,14,21,78,65,208,108,Ibadah dan pelayanan Elysia
+B,2,elysia,Rumah Elysia,8,7,106,66,179,79,Tempat tinggal Elysia
+B,3,watch,Markas penjaga,16,11,179,64,212,112,Patroli Scarlett dan latihan
+B,4,scarlett,Rumah Scarlett,8,7,213,68,242,142,Tempat tinggal Scarlett
+B,5,lab,Toko alkemis,12,9,194,107,180,80,Ramuan Selene dan riset
+B,6,selene,Rumah Selene,8,7,219,108,204,104,Tempat tinggal Selene
+B,7,forge,Pandai besi,12,9,68,143,138,94,Peralatan dan perdagangan
+B,8,store,Toko umum,12,9,185,144,134,88,Persediaan ekspedisi
+B,9,inn,Tavern,14,10,214,144,163,117,Penginapan dan makan
+B,10,market,Pasar,12,7,161,146,108,62,Kios pedagang
+B,11,player,Rumah pemain,11,9,96,186,67,107,Hunian dan halaman pribadi
+B,12,hall,Balai desa,10,7,114,146,89,43,Papan informasi dan acara
+B,13,depot,Gudang,10,8,153,91,155,55,Distribusi barang
+B,14,clinic,Klinik,9,7,141,146,88,42,Pemulihan warga
+B,15,stable,Kandang,12,8,53,181,115,153,Perawatan hewan
+B,16,pier,Dermaga,9,4,224,169,162,144,Titik temu tepi danau
+B,17,farm,Ladang,10,7,25,179,145,185,Hasil pertanian
+B,18,guild,Guild Raid,18,11,98,93,158,58,Penerimaan dan papan guild
+B,19,gazebo,Gazebo,8,7,181,185,89,135,Pertemuan di taman
+B,20,post,Pos gerbang,6,6,117,199,33,97,Penjagaan akses selatan
+B,21,workshop,Bengkel,10,8,43,144,162,118,Produksi pengrajin
+B,22,house1,Hunian 1,8,7,35,90,224,124,Warga
+B,23,house2,Hunian 2,8,7,54,90,205,105,Warga
+B,24,house3,Hunian 3,8,7,74,91,184,84,Warga
+B,25,house4,Hunian 4,8,7,38,109,202,102,Warga
+B,26,house5,Hunian 5,8,7,60,109,180,80,Warga
+B,27,house6,Hunian 6,8,7,80,108,161,61,Warga
+C,1,church,Gereja Rowan,14,21,78,65,208,108,Ibadah dan pelayanan Elysia
+C,2,elysia,Rumah Elysia,8,7,106,66,179,79,Tempat tinggal Elysia
+C,3,watch,Markas penjaga,16,11,182,64,213,113,Patroli Scarlett dan latihan
+C,4,scarlett,Rumah Scarlett,8,7,221,68,248,148,Tempat tinggal Scarlett
+C,5,lab,Toko alkemis,12,9,199,107,185,85,Ramuan Selene dan riset
+C,6,selene,Rumah Selene,8,7,227,108,212,112,Tempat tinggal Selene
+C,7,forge,Pandai besi,12,9,68,147,134,102,Peralatan dan perdagangan
+C,8,store,Toko umum,16,11,189,148,134,100,Persediaan ekspedisi
+C,9,inn,Tavern,18,12,222,148,167,133,Penginapan dan makan
+C,10,market,Pasar,16,9,162,151,104,70,Kios pedagang
+C,11,player,Rumah pemain,11,9,96,194,59,115,Hunian dan halaman pribadi
+C,12,hall,Balai desa,10,7,114,151,84,50,Papan informasi dan acara
+C,13,depot,Gudang,14,10,153,91,155,55,Distribusi barang
+C,14,clinic,Klinik,9,7,141,151,83,49,Pemulihan warga
+C,15,stable,Kandang,12,8,53,189,107,163,Perawatan hewan
+C,16,pier,Dermaga,9,4,232,177,162,160,Titik temu tepi danau
+C,17,farm,Ladang,10,7,25,187,137,193,Hasil pertanian
+C,18,guild,Guild Raid,18,11,98,93,158,58,Penerimaan dan papan guild
+C,19,gazebo,Gazebo,8,7,185,193,85,141,Pertemuan di taman
+C,20,post,Pos gerbang,6,6,117,207,25,105,Penjagaan akses selatan
+C,21,workshop,Bengkel,10,8,43,148,158,126,Produksi pengrajin
+C,22,house1,Hunian 1,8,7,35,90,224,124,Warga
+C,23,house2,Hunian 2,8,7,54,90,205,105,Warga
+C,24,house3,Hunian 3,8,7,74,91,184,84,Warga
+C,25,house4,Hunian 4,8,7,38,109,202,102,Warga
+C,26,house5,Hunian 5,8,7,60,109,180,80,Warga
+C,27,house6,Hunian 6,8,7,80,108,161,61,Warga
