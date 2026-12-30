@@ -26,7 +26,7 @@ func install(world,id:String,definition:Dictionary):
 	VillageArt.light(home,Vector2(-55,-103),0.5)
 	actor = Resident.instantiate()
 	actor.actor = person.art
-	actor.position = Vector2(0,-72)
+	actor.position = person.get("station",Vector2(0,-72))
 	actor.set_meta("speaker",id)
 	actor.collision_mask = 3
 	home.add_child(actor)
@@ -34,7 +34,7 @@ func install(world,id:String,definition:Dictionary):
 	world.mark(actor.global_position,Vector2(12,12))
 
 func _physics_process(delta):
-	warm(home.player.global_position.distance_squared_to(home.global_position)<220*220)
+	warm(home.player.global_position.distance_squared_to(actor.global_position)<220*220)
 	if not home.inside: return
 	time += delta
 	var beat := int(time/3.5)
@@ -61,3 +61,10 @@ func warm(nearby:bool):
 	if not nearby and loading.is_empty():
 		cached.clear()
 		warming = false
+
+func _exit_tree():
+	# Pair every successful request with a get, including fast reloads.
+	for path in loading:
+		ResourceLoader.load_threaded_get(path)
+	loading.clear()
+	cached.clear()

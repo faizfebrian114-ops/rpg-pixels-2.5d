@@ -84,9 +84,9 @@ func _initialize():
 		await wait(3)
 		assert(place.home.door.opened)
 		Input.action_press("ui_up")
-		for j in 90:
+		for j in 170:
 			await wait(1)
-			if w.hero.position.y<door.y-44: break
+			if w.hero.position.y<place.actor.global_position.y+28: break
 		Input.action_release("ui_up")
 		await wait(16)
 		print("Inside ",id," ",w.hero.position," ",w.get_node("Focus").target)
@@ -141,7 +141,10 @@ func _initialize():
 		await wait(9)
 		assert(not paused and not d.active and not w.hero.queued)
 		Input.action_press("ui_down")
-		await wait(19 if movie else 8)
+		for j in 170:
+			await wait(1)
+			if w.hero.position.y>door.y+24: break
+		assert(not place.home.inside)
 		Input.action_release("ui_down")
 		assert(w.hero.position.y>p.y+4)
 		await wait(4)

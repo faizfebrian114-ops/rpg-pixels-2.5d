@@ -4,7 +4,7 @@ const PEOPLE = {
 	"heroine_elysia":{
 		name="Elysia", age=22, race="Manusia", role="Pendeta", personality="Pemalu dan peduli",
 		bio="Merawat pelintas yang terluka di jalan barat.", lot=4, place="Gereja Rowan", art=0,
-		concern=6, room=[[0,-52,-84,49,14],[1,-60,-40,37,12],[2,60,-73,55,20]], work=[4,5,6], heal=20,
+		concern=6, room=[], station=Vector2(0,-413), work=[4,5,6], heal=20,
 		first="Aku Elysia. Letakkan tasmu dulu. Boleh kulihat tanganmu?",
 		before="Banyak yang pulang dari hutan dengan luka kecil yang mereka abaikan.",
 		after="Kau pulang dari makam Sang Raja… Tanganmu masih gemetar. Sejak kapan?",

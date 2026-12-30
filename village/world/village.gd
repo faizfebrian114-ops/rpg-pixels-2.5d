@@ -13,6 +13,7 @@ const LOTS = [
 	[35,63,"home","Rumah Tani"],[59,70,"home","Rumah Rami"],[76,33,"home","Pondok Rimba"]]
 var reserved: Array[Rect2] = []
 var homes := []
+var exclusions: Array[Rect2] = []
 var rng := RandomNumberGenerator.new()
 @onready var depth := $Depth
 
@@ -38,6 +39,7 @@ func plant(species: String, p: Vector2):
 	tree.position = p
 	tree.plant(species)
 	reserved.append(Rect2(p-Vector2(38,37),Vector2(76,74)))
+	return tree
 
 func lots():
 	return LOTS
@@ -45,11 +47,13 @@ func lots():
 func village():
 	for lot in lots():
 		var p := Vector2(lot[0]*32+16,lot[1]*32)
-		var house = HOUSE.instantiate()
+		var house = preload("res://village/buildings/hall.gd").new() if lot[2] in ["church","raid"] else HOUSE.instantiate()
 		house.position = p
 		depth.add_child(house)
 		house.build(lot[2],lot[3])
 		homes.append(house)
+		if lot[2]=="church": exclusions.append(Rect2(p+Vector2(-285,-630),Vector2(480,680)))
+		if lot[2]=="raid": exclusions.append(Rect2(p+Vector2(-298,-423),Vector2(596,470)))
 		reserved.append(Rect2(p-Vector2(154,185),Vector2(308,265)))
 		for side in [-1,1]:
 			for j in 3:
@@ -79,9 +83,11 @@ func village():
 	for p in [Vector2(1344,1435),Vector2(1616,1618),Vector2(1762,1330),Vector2(1580,1784),Vector2(1001,1624)]:
 		prop("lamp",p,10,9)
 		VillageArt.light(self,p-Vector2(0,42),0.38)
-	plant("maple",Vector2(1220,1448))
+	var maple = plant("maple",Vector2(1220,1448))
+	if not exclusions.is_empty(): maple.position = Vector2(1094,1448)
 	plant("orchard",Vector2(1515,1639))
-	plant("birch",Vector2(1557,1373))
+	var birch = plant("birch",Vector2(1557,1373))
+	if not exclusions.is_empty(): birch.position = Vector2(1711,1404)
 	for i in 3:
 		prop(PROP+"fence",Vector2(1220+62*i,1655),61,8)
 	# Forest gateway and a narrow, unpaved spur to the old cache.
@@ -122,6 +128,13 @@ func free_spot(p: Vector2) -> bool:
 			return false
 	return true
 
+# Preserve the seed sequence and the original reservations even for culled
+# props. Otherwise enlarging a building moves trees across the entire village.
+func excluded(p:Vector2) -> bool:
+	for box in exclusions:
+		if box.has_point(p): return true
+	return false
+
 func scatter():
 	for i in 1950:
 		var p := Vector2(rng.randi()%3200,rng.randi()%3200)
@@ -130,18 +143,26 @@ func scatter():
 			continue
 		if free_spot(p):
 			var trees := ["spruce","oak","spruce","birch","willow"] if forest else ["oak","orchard","birch","willow","maple"]
-			plant(trees[rng.randi()%trees.size()],p)
+			var species = trees[rng.randi()%trees.size()]
+			if excluded(p):
+				reserved.append(Rect2(p-Vector2(38,37),Vector2(76,74)))
+			else:
+				plant(species,p)
 	for i in 215:
 		var p := Vector2(rng.randi()%3200,rng.randi()%3200)
 		if free_spot(p):
-			prop(["flora/stump",PROP+"log",PROP+"rocks"][i%3],p,28 if i%3==0 else 42)
+			var width = 28 if i%3==0 else 42
+			if excluded(p):
+				reserved.append(Rect2(p-Vector2(width/2.0+22,50),Vector2(width+44,85)))
+			else:
+				prop(["flora/stump",PROP+"log",PROP+"rocks"][i%3],p,width)
 	for i in 2550:
 		var p := Vector2(rng.randi()%3200,rng.randi()%3200)
 		if free_spot(p):
 			var key = [HERB+"poppies",HERB+"flowers","flora/fern",HERB+"tall_grass",HERB+"bush","flora/fern"][i%6]
 			for j in rng.randi_range(1,3):
 				var foot := p+Vector2(j*12,j*4)
-				if not $Terrain.paths.has(Vector2i(foot/32)):
+				if not excluded(foot) and not $Terrain.paths.has(Vector2i(foot/32)):
 					VillageArt.draw_at(depth,key,foot).material = VillageArt.WIND
 
 func _ready():

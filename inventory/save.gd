@@ -142,6 +142,8 @@ func apply(w,d):
 	w.pack.gold = d.gold
 	w.pack.changed.emit()
 	w.hero.position = d.pos
+	if not d.has("relationships") and d.crypt.spot==null:
+		w.hero.position = w.get_node("Depth/Rowan").legacy_spawn(d.pos)
 	w.hero.stats.hp = d.hp
 	w.hero.stats.stamina = d.sp
 	w.hero.stats.delay = d.delay

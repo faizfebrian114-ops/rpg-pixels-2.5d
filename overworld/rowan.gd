@@ -14,4 +14,19 @@ func lots():
 	for person in preload("res://dialogue/catalog.gd").PEOPLE.values():
 		result[person.lot][2] = "workplace"
 		result[person.lot][3] = person.place
+	result[0][2] = "raid"
+	result[0][3] = "Guild Raid"
+	result[4][2] = "church"
 	return result
+
+# A pre-M8 save may be standing in what is now a pew, wall or workbench.
+func legacy_spawn(saved:Vector2) -> Vector2:
+	for i in [0,4,5,6]:
+		var home = homes[i]
+		var p = saved-home.position
+		if i in [0,4]:
+			for room in home.rooms:
+				if room.grow(14).has_point(p): return home.position+Vector2.DOWN*32
+		elif Rect2(-115,-161,230,166).has_point(p):
+			return home.position+Vector2.DOWN*32
+	return saved
