@@ -1,6 +1,6 @@
 extends RefCounted
 # Same blob mask order as v2/build_tiles.gd. Resolve neighbors globally.
-static func paint(layer: TileMapLayer, roads: Dictionary, village: Dictionary):
+static func paint(layer: TileMapLayer, roads: Dictionary, village: Dictionary, source := 0):
 	var masks := {}
 	for mask in 256:
 		var valid := true
@@ -15,4 +15,4 @@ static func paint(layer: TileMapLayer, roads: Dictionary, village: Dictionary):
 		for i in range(1,8,2):
 			if not bits & (1<<(i-1)) or not bits & (1<<((i+1)%8)): bits &= ~(1<<i)
 		var n: int = masks[bits]+posmod(hash(tile),4)
-		layer.set_cell(tile,0,Vector2i(n%16,n>>4))
+		layer.set_cell(tile,source,Vector2i(n%16,n>>4))

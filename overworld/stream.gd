@@ -14,7 +14,7 @@ func select(p: Vector2):
 	var cell := Vector2i(p/128)
 	if last==cell: return
 	last = cell
-	world.get_node("Depth/Rowan/Depth").visible = p.x<3900 and p.y<3900
+	world.get_node("Depth/Rowan/Depth").visible = p.x<3900 and (p.y<3900 or world.west_limit()<0)
 	queue.clear()
 	var center := Vector2i(p/1024)
 	for id in live.keys():
@@ -37,6 +37,7 @@ func in_view(id: Vector2i,p: Vector2) -> bool:
 	return Rect2(Vector2(id*1024),Vector2(1024,1024)).grow(622).has_point(p)
 
 func ready_at(id: Vector2i) -> bool:
+	if id.x<0 and world and world.has_method("west_limit") and world.west_limit()<0: return true
 	return (id.x<3 and id.y<3) or (live.has(id) and live[id].row==32)
 
 func tick(p: Vector2):

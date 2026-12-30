@@ -43,6 +43,9 @@ func _draw():
 	draw_circle(pin,9,Color.WHITE,false,1)
 	label(Vector2(395,322),"●  Kamu   ·   %d, %d"%[pos.x,pos.y],Color("60ffee"))
 	label(Vector2(395,348),"M   Tutup peta",Color.WHITE)
+	if world.west_limit()<0:
+		label(Vector2(395,264),"Rowan V3 · seberangi sungai ke barat",GOLD,11)
+		return
 	for person in preload("res://dialogue/catalog.gd").PEOPLE.values():
 		var lot = world.get_node("Depth/Rowan").LOTS[person.lot]
 		var marker = ORIGIN + Vector2(lot[0],lot[1])*SCALE

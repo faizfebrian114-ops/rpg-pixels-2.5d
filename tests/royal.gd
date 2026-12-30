@@ -29,7 +29,7 @@ func begin():
 	assert(b.state=="seek" and b.weapon.hurt.collision_layer==8)
 
 func _initialize():
-	change_scene_to_file("res://OpenWorld.tscn")
+	change_scene_to_file("res://RowanV3.tscn" if "--v3" in OS.get_cmdline_user_args() else "res://OpenWorld.tscn")
 	await scene_changed
 	await frames(8)
 	w = current_scene
@@ -134,14 +134,14 @@ func _initialize():
 	h.stats.stamina = 42
 	await frames(5)
 	assert(w.interior)
-	var obstacle = VillageArt.block(w,Vector2(1456,1518),Vector2(36,36))
+	var obstacle = VillageArt.block(w,w.town_spawn(),Vector2(36,36))
 	await frames(2)
 	z.use()
 	assert(w.interior and w.notice.contains("terhalang"))
 	obstacle.queue_free()
 	await frames(3)
 	z.use()
-	assert(not w.interior and h.position==Vector2(1456,1518) and h.stats.stamina==42)
+	assert(not w.interior and h.position==w.town_spawn() and h.stats.stamina==42)
 	await load_game()
 	assert(not z and h.stats.stamina==42 and w.crypt_flags.has("claimed"))
 	assert(w.crypt_loot.size()==1 and w.crypt_loot[0][1].Gold==9)

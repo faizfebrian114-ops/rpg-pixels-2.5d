@@ -1,0 +1,38 @@
+extends "res://overworld/world.gd"
+const Land = preload("land.gd")
+
+func west_limit() -> int:
+	return -8192
+
+func town_spawn() -> Vector2:
+	return Land.center(Vector2i(128,119))
+
+func safe(p:Vector2) -> bool:
+	return p.x<0 or super(p)
+
+func _ready():
+	saves = preload("save.gd").new()
+	chart.free()
+	chart = preload("map.gd").new()
+	hero.position = town_spawn()
+	hero.spawn = hero.position
+	fx.camera = hero.get_node("Camera2D")
+	fx.camera.limit_left = west_limit()
+	# The east bridge exits into the old meadow. Reserve the second forest trail.
+	for tile in $Depth/Rowan/Terrain.paths: atlas.roads[tile]=true
+	super()
+	fx.camera.reset_smoothing()
+	for pair in [[Vector2(-8192,3584),Vector2(32,7168)],[Vector2(-4096,0),Vector2(8192,32)],[Vector2(-4096,7168),Vector2(8192,32)],[Vector2(0,9984),Vector2(32,5632)]]:
+		VillageArt.block(self,pair[0],pair[1])
+
+func _process(dt):
+	super(dt)
+	if interior: return
+	if hero.position.x<0:
+		var district = $Depth/Rowan.district(hero.position)
+		hud.zone = district
+		title.text = district
+		light.color = Color.WHITE
+	elif region_id==0:
+		hud.zone = "Padang Timur"
+		title.text = hud.zone

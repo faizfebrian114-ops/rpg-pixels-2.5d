@@ -56,7 +56,7 @@ func _ready():
 	nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
 	for x in [0,MAP_SIZE]:
-		VillageArt.block(self,Vector2(x,6400),Vector2(48,12800))
+		if x!=0 or west_limit()==0: VillageArt.block(self,Vector2(x,6400),Vector2(48,12800))
 		VillageArt.block(self,Vector2(6400,x),Vector2(12800,48))
 	for key in ["bridge","cliff","tower","cart","rune","lodge","tent","fire","flag","column","gate"]:
 		var folder := "overworld" if key in ["bridge","cliff","tower","cart","rune"] else "forest"
@@ -243,8 +243,8 @@ func leave_crypt():
 	interior.queue_free()
 	interior = null
 	hero.position = return_point
-	hero.spawn = Vector2(1456,1518)
-	fx.camera.limit_left = 0
+	hero.spawn = town_spawn()
+	fx.camera.limit_left = west_limit()
 	fx.camera.limit_right = MAP_SIZE
 	fx.camera.limit_bottom = MAP_SIZE
 	fx.camera.reset_smoothing()
@@ -257,3 +257,10 @@ func ground_inside():
 	for node in get_tree().get_nodes_in_group("pouches"):
 		if interior.is_ancestor_of(node): drops.append([node.position,node.items.duplicate(),node.locked])
 	return drops
+
+
+func town_spawn() -> Vector2:
+	return Vector2(1456,1518)
+
+func west_limit() -> int:
+	return 0

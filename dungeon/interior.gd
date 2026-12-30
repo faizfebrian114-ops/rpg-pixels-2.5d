@@ -462,7 +462,7 @@ func reward():
 
 func return_rowan():
 	if not flags.has("portal") or seal: return
-	var dest = Vector2(1456,1518)
+	var dest = world.town_spawn()
 	world.stream.select(dest)
 	while world.stream.queue: world.stream.tick(dest)
 	var query = PhysicsShapeQueryParameters2D.new()
