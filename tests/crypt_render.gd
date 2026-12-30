@@ -25,4 +25,7 @@ func _initialize():
 		await RenderingServer.frame_post_draw
 		var saved = root.get_texture().get_image().save_png("res://docs/m7/"+key.replace(" ","_")+".png")
 		assert(saved==OK)
+	z.score.stop()
+	OS.delay_msec(350)
+	for j in 5: await process_frame
 	quit()

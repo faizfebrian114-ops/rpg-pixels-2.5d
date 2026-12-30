@@ -42,6 +42,7 @@ func _initialize():
 	change_scene_to_file("res://OpenWorld.tscn")
 	await hold(8)
 	arena=current_scene
+	arena.saves.path = "user://expedition_test.sav"
 	h=arena.hero
 	if "--gate" in OS.get_cmdline_user_args():
 		h.position=Vector2(11920,1000)
@@ -73,7 +74,13 @@ func _initialize():
 			await press(KEY_E)
 			print("flags ",arena.crypt_flags)
 			await hold(16)
+	await finish_route()
+
+func finish_route():
 	await hold(45)
 	print("End ",arena.crypt_flags)
+	z.score.stop()
+	z.sfx.stop()
 	OS.delay_msec(650)
+	await hold(6)
 	quit(1 if failed or not arena.crypt_flags.has("crown") else 0)

@@ -22,6 +22,11 @@ func block(p: Vector2,size: Vector2):
 	world.mark(p,size)
 
 func place(key: String,p: Vector2,width: int,height: int):
+	if key=="gate":
+		var ruins = preload("res://dungeon/ruins.gd").new()
+		add_child(ruins)
+		ruins.install(world,p)
+		return
 	var sprite := Sprite2D.new()
 	if key=="chest":
 		chests[p] = sprite

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fallen_blade"
+title = "Fallen King's Blade"
+description = "Bilah berukir sumpah raja."
+icon = "res://inventory/art/fallen_blade.png"
+category = "Weapon"
+rarity = "Legendary"
+slot = "Main hand"
+visual = "fallen_blade"
+mods = {"attack": 30}

@@ -1,5 +1,7 @@
 # Milestone 7.1 · Review visual Crypt of the Fallen King
 
+> Integrasi Tahap E–H sudah tersedia lewat [OpenWorld F5](../DUNGEON.md). Dokumen ini mengarsipkan tahap persetujuan F6.
+
 Tahap A–C. Checkpoint lokal `checkpoint-m7` menunjuk ke `c917299`. Jalankan **CryptReview.tscn dengan F6** di Godot 4.8. F5 tetap memuat OpenWorld M7. Kelima studi ini terpisah dari save dan progres dungeon.
 
 [Perbandingan 1×](compare_1.png) · [Perbandingan 2×](compare_2.png) · [Video raja](king.mp4) · [Video portal](portal.mp4)

@@ -107,10 +107,12 @@ func enter(next: State):
 		face = aim()
 	if state==State.DODGE: fx.sound("roll")
 
-func receive(amount: int, source: Vector2):
+var retry_wait := false
+
+func receive(amount: int, source: Vector2, unblockable := false):
 	if state in [State.DEATH,State.HURT] or invulnerable(): return
 	var away := (position-source).normalized()
-	if protects(-away) and stats.spend(guard_cost):
+	if not unblockable and protects(-away) and stats.spend(guard_cost):
 		impact_left = 0.14
 		pose.animate()
 		fx.impact(position+pose.shield.position+Vector2(0,20),0,false,away)
@@ -177,7 +179,7 @@ func _physics_process(dt):
 			velocity = impulse
 			impulse *= exp(-14*dt)
 		State.DEATH:
-			if elapsed>B.RESPAWN:
+			if elapsed>B.RESPAWN and not retry_wait:
 				position = spawn
 				stats = Vitals.new(B.HP)
 				potions = B.CHARGES

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "royal_shield"
+title = "Royal Guardian Shield"
+description = "Matahari penjaga takhta."
+icon = "res://inventory/art/royal_shield.png"
+category = "Shield"
+rarity = "Epic"
+slot = "Off hand"
+visual = "royal_shield"
+mods = {"block": 12, "def": 6}

@@ -122,11 +122,15 @@ func _init():
 	for t in RUINS:
 		var p := center(t)
 		reserve(p,9)
+		if t==[372,34]:
+			reserve(p+Vector2(0,-145),11)
+			place("gate",p+Vector2(0,-145),100,42)
+			continue
 		for x in [-1,1]:
 			for y in [-1,1]:
 				place("column",p+Vector2(136*x,99*y),33,17)
 				place("legacy/props/rocks",p+Vector2(153*x,99*y+8),38,12)
-		place("gate" if t==[372,34] else "tower",p+Vector2(0,-145),100,42)
+		place("tower",p+Vector2(0,-145),100,42)
 	for t in [[151,89],[15,193],[32,346],[142,357],[240,92],[263,178],[212,182],[295,346],[356,115],[384,97],[132,155],[19,274],[118,71]]:
 		place("rune",center(t)+Vector2(62,40),33,20)
 	for t in [[144,42],[78,236],[205,85],[325,333],[260,31],[40,157],[59,367],[222,218],[270,262]]:

@@ -1,8 +1,8 @@
 # Simpanan lokal Rowan
 
-Tekan I dalam OpenWorld. **Simpan** menulis satu slot manual. **Lanjut** membaca slot terakhir dengan pemulihan otomatis. **Muat** juga menawarkan Cadangan untuk kembali satu penyimpanan. **Baru** meminta konfirmasi dan memulai sesi awal tanpa menghapus berkas. Simpan secara manual untuk menggantinya. Saat membuka proyek lagi, tekan I lalu Lanjut. Tidak ada autosave.
+Tekan I dalam OpenWorld. **Simpan** menulis satu slot manual. **Lanjut** membaca slot terakhir dengan pemulihan otomatis. **Muat** juga menawarkan Cadangan untuk kembali satu penyimpanan. **Baru** meminta konfirmasi dan memulai sesi awal tanpa menghapus berkas. Simpan secara manual untuk menggantinya. Saat membuka proyek lagi, tekan I lalu Lanjut. Dungeon 7.1 menulis slot yang sama saat memakai Sanctuary, memicu intro, mengalahkan raja, membuka peti kerajaan dan menggunakan portal. Di luar momen tersebut gunakan Simpan. Lihat [aturan pemulihan](DUNGEON_COMPLETION.md).
 
-## Format versi 1
+## Format dasar versi 1 dan ekstensi versi 2
 
 inventory/save.gd menyimpan user://rowan.sav, berkas sementara .tmp dan cadangan .bak. Pada Windows, buka folder data pengguna lewat menu Project di Godot. Lokasi default adalah %APPDATA%/Godot/app_userdata/rpg_pixels. Salin .sav beserta .bak jika berpindah komputer.
 

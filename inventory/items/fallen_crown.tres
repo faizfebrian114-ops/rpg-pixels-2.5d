@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fallen_crown"
+title = "Crown of the Fallen"
+description = "Mahkota dinasti terakhir."
+icon = "res://inventory/art/fallen_crown.png"
+category = "Armor"
+rarity = "Epic"
+slot = "Head"
+visual = "fallen_crown"
+mods = {"hp": 25}

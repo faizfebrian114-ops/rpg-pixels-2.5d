@@ -65,7 +65,7 @@ func _draw():
 		if active: draw_rect(Rect2(x+1,y+1,80,21),Color("774720"))
 		label(actions[i],x+9,y+16)
 	if near_gate: label("[E]  Kembali ke Rowan",90,y+17)
-	if hero.stats.hp==0: label("Gugur · Kembali ke gerbang…",211,161,15)
+	if hero.stats.hp==0 and not hero.retry_wait: label("Gugur · Kembali ke gerbang…",211,161,15)
 	if paused:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0,0,0,0.55))
 		panel(Rect2(180,113,280,151))

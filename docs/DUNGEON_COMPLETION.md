@@ -1,12 +1,30 @@
-# Penyelesaian Crypt of the Fallen King
+# Crypt of the Fallen King · Penyelesaian 7.1
 
-**Status 7.1 tahap D**. [Review portal dan takhta](m71/README.md). Dalam CryptReview.tscn, tombol 5 lalu E hanya menguji kondisi visual. Di OpenWorld M7 pemain masih keluar melalui Entrance. Tidak ada perubahan skema save atau hadiah.
+[F5 dan rute](DUNGEON.md) · [AI dan batas animasi](BOSS_AI.md) · [Rekaman](royal/expedition.mp4)
 
-## Rencana setelah persetujuan
+## Checkpoint dan retry
 
-- Tahap E menghubungkan ulang set dengan peta dunia dan jalur keluar fisik. Tahap F menghubungkan pengenalan, kontrol arena, tiga fase dan kematian boss. Uji ulang checkpoint aman dan retry dengan keadaan pemain yang sebenarnya.
-- Tahap G memisahkan status kemenangan dan pengambilan hadiah. Setelah kemenangan, buka jalan keluar, aktifkan peti dan portal. Bila tas penuh, sisakan hadiah yang belum diterima. Interaksi berulang tidak boleh menggandakan hadiah.
-- Portal menunggu input E yang disengaja. Siapkan chunk Rowan, validasi posisi bebas hambatan dan pulihkan kamera. Bila tujuan belum aman, pertahankan pemain di dungeon.
-- Tahap H menguji penyimpanan dan pemuatan sebelum pertarungan, selama pertarungan, setelah menang, sebelum dan sesudah membuka peti serta setelah perjalanan pulang. Uji juga save lama dan keluarnya pemain melalui Entrance.
+Aktifkan Sanctuary dengan E sebelum membuka pintu mahkota. Saat intro dimulai, pintu arena menutup dan posisi di save menunjuk Sanctuary. Menyimpan manual saat arena terkunci juga memulihkan sesi di Sanctuary, dengan HP dan stamina saat disimpan serta boss baru. Jika pemain gugur di arena, klik Retry atau tekan R. Pemain pulih di Sanctuary. Raja kembali duduk dengan 1.200 HP, summon hilang dan pintu terbuka. Tas, gear dan emas dipertahankan. Ramuan yang telah dipakai tetap terpakai. Di luar arena respawn lama tetap otomatis.
 
-Semua perilaku di atas masih memerlukan implementasi dan pengujian. Rekaman kontinu Rowan hingga kemenangan dan perjalanan pulang baru dapat dibuat sesudah integrasi.
+## Kemenangan
+
+Pada HP nol, hitbox raja dinonaktifkan dan summon memudar tanpa loot. Setelah animasi kematian 1,8 detik, pintu terbuka, musik kemenangan diputar, pesan DUNGEON COMPLETED muncul, portal menyala, dan peti di kiri dapat digunakan. Pemain tetap di arena.
+
+| ID | Hadiah | Efek |
+|---|---|---|
+| fallen_blade | Fallen King's Blade · Legendary | +30 serang |
+| royal_shield | Royal Guardian Shield · Epic | +6 pertahanan dan biaya blok turun 12 |
+| fallen_crown | Crown of the Fallen · Epic | +25 HP maksimum |
+| undead_heart | Undead King's Heart · Epic | +20 stamina maksimum, slot kalung |
+
+Peti juga berisi 350 emas. Sediakan empat slot kosong. Bag.grant menguji seluruh transaksi pada salinan tas sebelum memberikan hadiah. Jika gagal, seluruh isi termasuk emas tetap di peti. Klaim tidak diulang saat kembali, bahkan jika barang kemudian dibuang. Pedang dan perisai memakai titik genggaman M4 dengan tekstur held khusus. Mahkota dan jantung memberi statistik dan ikon tas.
+
+## Perjalanan pulang dan save
+
+Portal di kanan hanya merespons E setelah kemenangan. Pemain boleh mengabaikannya atau keluar lewat Entrance. Sebelum perjalanan, stream memilih Rowan, menyiapkan sektor dan memeriksa titik (1456, 1518) dengan bentuk kaki pemain. Jika terhalang, pemain tetap di dungeon. Perjalanan sukses mengembalikan kamera, tas, statistik dan simulasi luar.
+
+Slot lokal dan .bak mengikuti [save system](SAVE_SYSTEM.md). Format 2 tetap membaca M7 tanpa crypt.id. M6 versi 1 dimigrasikan saat dibaca. Penanda boolean yang tidak hadir dianggap belum tercapai.
+
+- crypt.id bernilai fallen_king. crypt.flags memuat gerbang, key, elite, sanctuary dan ID peti serta musuh yang sudah kalah.
+- king.throne, completed dan portal disetel bersamaan setelah kematian. Ketiganya harus konsisten saat dibaca. claimed hanya sah setelah selesai. Isi yang belum diambil berasal dari konstanta PRIZE selama completed ada tetapi claimed belum ada.
+- Autosave menggunakan slot yang sama dengan Simpan di tas. Pemicu meliputi Sanctuary, awal intro, kemenangan, klaim dan perjalanan portal. Jika penyimpanan gagal, pesan muncul dan progres masih di memori. Gunakan Simpan sebelum menutup game. Di luar pemicu tersebut progres setelah save terakhir bisa hilang saat keluar. Tidak ada autosave berkala.

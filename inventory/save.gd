@@ -13,14 +13,15 @@ func capture(w):
 		gold=w.pack.gold,cells=w.pack.cells.duplicate(true),gear=w.pack.gear.duplicate(),
 		chests=w.opened_at.keys(),open=[],loot=[],nests=[]
 	}
-	data.crypt = {flags=w.crypt_flags.duplicate(),spot=null,ground=w.ground_inside()}
+	data.crypt = {id=w.Crypt.ID,flags=w.crypt_flags.duplicate(),spot=null,ground=w.ground_inside()}
 	if w.interior:
 		data.pos = w.return_point
-		data.crypt.spot = w.hero.position
+		data.crypt.spot = w.hero.spawn if w.interior.seal else w.hero.position
 	for obj in w.get_tree().get_nodes_in_group("usable"):
 		if obj.get("opened"): data.open.append(obj.global_position)
 	for obj in w.get_tree().get_nodes_in_group("pouches"):
-		if w.interior and w.interior.is_ancestor_of(obj): continue
+		# The old interior can still be queued for deletion during portal autosave.
+		if not w.get_node("Depth").is_ancestor_of(obj): continue
 		data.loot.append([obj.position,obj.items.duplicate(),obj.locked])
 	for slot in w.spawner.slots:
 		var mob = slot.mob
@@ -53,8 +54,12 @@ func valid(d,w):
 	var crypt = d.crypt
 	if not crypt.get("flags") is Dictionary or not crypt.get("ground") is Array or not crypt.has("spot"): return false
 	var layout = preload("res://dungeon/crypt.gd").new()
+	if crypt.get("id",layout.ID)!=layout.ID: return false
+	for key in ["king.throne","portal"]:
+		if crypt.flags.has(key)!=crypt.flags.has("completed"): return false
+	if crypt.flags.has("claimed") and not crypt.flags.has("completed"): return false
 	for id in crypt.flags:
-		if id not in layout.DOORS and id not in layout.CHESTS and id not in layout.HOST and id!="sanctuary": return false
+		if id not in layout.DOORS and id not in layout.CHESTS and id not in layout.HOST and id not in ["sanctuary","king.throne","completed","portal","claimed"]: return false
 		if not crypt.flags[id] is bool or not crypt.flags[id]: return false
 	if crypt.spot!=null and not interior_point(crypt.spot,layout): return false
 	for c in d.cells:

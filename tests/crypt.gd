@@ -79,4 +79,7 @@ func _initialize():
 	check(arena.interior!=null and arena.ground_inside().size()==1,"reentry")
 	DirAccess.remove_absolute(FILE)
 	print("Crypt ",count," checks, ",failures," failed")
+	arena.interior.score.stop()
+	OS.delay_msec(350)
+	await wait(5)
 	quit(1 if failures else 0)

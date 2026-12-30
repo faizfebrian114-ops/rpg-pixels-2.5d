@@ -2,6 +2,7 @@ extends Node2D
 const BASE = Vector2(16384,0)
 const Masonry = preload("res://dungeon/masonry.gd")
 const Plan = preload("res://dungeon/plan.gd")
+var design = preload("res://dungeon/architecture.gd").new()
 var layout
 var world
 var hero
@@ -27,7 +28,7 @@ func tile(p):
 	return Vector2i((p-BASE)/32)
 
 func safe(p):
-	return layout.room(tile(p)) in ["Sanctuary","Entrance","Throne Room"]
+	return layout.room(tile(p)) in ["Sanctuary","Entrance"] or (not seal and layout.room(tile(p))=="Throne Room")
 
 func nearest(p):
 	var c = Vector2i((p-BASE)/16)
@@ -56,7 +57,9 @@ func prop(key,x,y,width=0):
 	var p = pos(x,y)
 	var s = art(key,p)
 	VillageArt.cast(s)
-	if width: block(p-Vector2(0,8),Vector2(width,17))
+	if width:
+		block(p-Vector2(0,8),Vector2(width,17))
+		if key in ["statue","pillar","books","roots","knight"]: design.veils.append(s)
 	if key in ["torch","font","fire","altar"]:
 		VillageArt.light(self,p-Vector2(0,32),1)
 		var lamp = get_child(-1)
@@ -76,10 +79,21 @@ func stonework():
 			piece.position = BASE+Vector2(id*512)
 			piece.z_index = -6
 			chunks[id] = piece
-		chunks[id].cells.append([t-id*16,not layout.tiles.has(t+Vector2i.UP),not layout.tiles.has(t+Vector2i.DOWN)])
+		chunks[id].cells.append([t-id*16,not layout.tiles.has(t+Vector2i.UP),not layout.tiles.has(t+Vector2i.DOWN),layout.room(t),not layout.tiles.has(t+Vector2i.LEFT),not layout.tiles.has(t+Vector2i.RIGHT)])
 		for step in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 			if not layout.tiles.has(t+step): bounds[t+step] = true
-	for t in bounds: VillageArt.block(self,pos(t.x,t.y),Vector2(32,32))
+	# Join contiguous walls while keeping every original solid cell.
+	for t in bounds.keys():
+		if not bounds.has(t): continue
+		var axis = Vector2i.RIGHT if bounds.has(t+Vector2i.RIGHT) else Vector2i.DOWN
+		var first = t
+		var last = t
+		while bounds.has(first-axis): first -= axis
+		while bounds.has(last+axis): last += axis
+		var size = Vector2(last-first+Vector2i.ONE)*32
+		VillageArt.block(self,(pos(first.x,first.y)+pos(last.x,last.y))*.5,size)
+		for i in 1+absi(last.x-first.x)+absi(last.y-first.y):
+			bounds.erase(first+axis*i)
 	for room in layout.ROOMS:
 		var r = layout.ROOMS[room]
 		var c = r.get_center()
@@ -90,37 +104,37 @@ func stonework():
 			prop("banner",c.x+side*5,y).z_index = -2
 			prop("pillar",x,y+3,34)
 			prop("rubble",x,r.end.y-2,44)
-			if room in ["Throne Room","Forgotten Hall","Guardian Chamber","Entrance"]:
+			if room in ["Guardian Chamber","Entrance"]:
 				prop("statue",c.x+side*5,c.y-2,42)
 				prop("torch",c.x+side*5,c.y+2)
 				prop("pillar",x,r.end.y-5,35)
-		if room in ["Sanctuary","Chapel of Keys","Watch Gallery"]:
+		if room in ["Watch Gallery"]:
 			art("rug",pos(c.x,c.y)+Vector2(0,70),-4)
 		elif room in ["Entrance","Throne Room"]:
 			art("sun",pos(c.x,c.y)+Vector2(0,56),-4).modulate = Color("978c81")
 		elif room=="Guardian Chamber":
 			art("runner",pos(87,78),-4)
-	for y in [13,21,26]: art("runner",pos(52,y),-5)
+	for y in [13,21,26]: art("runner",pos(52,y),-4)
 	for a in [[48,71],[57,72],[47,78],[56,79],[19,71],[24,76],[13,93],[87,70],[90,76],[51,91],[65,75],[14,49]]:
 		art("bones",pos(a[0],a[1]),-3)
-	for a in [[42,71],[59,70],[49,92],[20,80],[17,70],[25,47],[96,76],[78,50],[11,98]]:
+	for a in [[59,70],[49,92],[20,80],[17,70],[25,47],[96,76],[78,50],[11,98]]:
 		prop("roots",a[0],a[1],55)
 	for a in [[19,46],[23,46],[29,46],[82,45],[88,45]]:
 		prop("books",a[0],a[1],90)
-	for a in [[48,37],[56,37],[21,47],[55,69]]:
+	for a in [[48,37],[56,37],[21,47],[56,69]]:
 		prop("altar",a[0],a[1],68)
-	for a in [[84,72],[91,72],[49,10],[55,10],[47,18],[57,18],[45,96],[59,96]]:
+	for a in [[84,72],[91,72],[47,18],[57,18],[45,96],[59,96]]:
 		prop("fire",a[0],a[1],24)
-	for a in [[84,70],[90,70],[48,9],[56,9],[47,35],[57,35]]:
+	for a in [[84,70],[90,70],[47,35],[57,35]]:
 		prop("knight",a[0],a[1],40)
 	for a in [[8,94],[14,94],[12,92]]: prop("treasure",a[0],a[1],35)
 	for a in [[16,68],[22,68],[26,72],[17,78],[25,80],[30,47],[80,53],[94,72],[41,77],[61,79]]:
 		prop("coffin",a[0],a[1],70)
 	for a in [[15,71],[19,68],[23,69],[19,79],[7,96],[17,96],[29,54],[87,47],[55,93],[82,79]]:
 		prop("grave",a[0],a[1],36)
-	for a in [[51,90],[43,74],[59,75],[21,75],[26,51],[83,76],[88,53],[52,41],[53,21],[52,10],[12,64],[28,58],[68,40],[51,57],[101,69]]:
+	for a in [[51,90],[43,74],[59,75],[21,75],[26,51],[83,76],[88,53],[52,41],[12,64],[28,58],[68,40],[51,57],[101,69]]:
 		prop("torch",a[0]-2,a[1])
-	prop("throne",52,9,85)
+	design.build(self)
 	prop("font",52,37,46)
 	prop("gate",52,103,96)
 	for side in [-1,1]:
@@ -177,6 +191,7 @@ func start(scene,definition,state):
 	darkness.z_index = -8
 	add_child(darkness)
 	stonework()
+	royal()
 	rebuild()
 	for id in layout.HOST:
 		if flags.has(id): continue
@@ -187,6 +202,9 @@ func start(scene,definition,state):
 		var spec = load("res://forest/species/"+("archer" if "bow" in id else "bone")+".tres").duplicate()
 		if id=="elite":
 			spec.hp = 180
+			spec.trigger = 44
+			spec.drive = 105
+			spec.cooldown = 1.95
 			spec.damage = 24
 			spec.reach = 52
 			spec.timing = Vector3(0.7,0.2,0.9)
@@ -207,12 +225,20 @@ func shoot(m):
 	arrow.launch(self,m)
 
 func drop(m):
+	if m in minions: return
 	flags[m.get_meta("id")] = true
 	world.pouch(m.position,m.spec.loot,false)
 
 func prompt():
 	target = ""
 	var p = hero.position
+	if seal: return ""
+	if flags.has("portal") and p.distance_to(portal.position)<70:
+		target = "portal"
+		return "[E] Kembali ke Desa Rowan"
+	if flags.has("completed") and not flags.has("claimed") and p.distance_to(treasure.position)<58:
+		target = "royal"
+		return "[E] Royal Treasure Chest"
 	if p.distance_to(pos(52,101))<57:
 		target = "exit"
 		return "[E] Kembali ke Ancient Ruins"
@@ -232,6 +258,8 @@ func prompt():
 func use():
 	prompt()
 	if not target: return
+	if target=="portal": return return_rowan()
+	if target=="royal": return reward()
 	if target=="exit":
 		world.leave_crypt()
 		return
@@ -241,8 +269,10 @@ func use():
 		hero.stats.adjust(hero.stats.maximum)
 		hero.stats.stamina = hero.stats.max_sp
 		hero.stats.exhausted = false
-		return say("Sanctuary aktif · HP dan stamina pulih")
+		say("Sanctuary aktif · HP dan stamina pulih")
+		return checkpoint()
 	if target in boxes:
+		if target=="tithe" and not flags.has("elite"): return say("Kalahkan penjaga emas dahulu")
 		if not world.collect(layout.CHESTS[target][2]): return say("Tas penuh · Peti tetap tertutup")
 		flags[target] = true
 		boxes[target].texture = VillageArt.texture("opened")
@@ -266,7 +296,13 @@ func say(message):
 	world.left = 2.4
 
 func _physics_process(dt):
+	victory -= dt
+	portal.advance(dt)
+	if seal and not hero.stats.hp:
+		hero.retry_wait = true
+		return
 	clock += dt
+	design.tick(dt)
 	gap = maxf(0,gap-dt)
 	ambient -= dt
 	if ambient<=0:
@@ -292,3 +328,152 @@ func refresh_nearby():
 	for lamp in lamps:
 		lamp.enabled = hero.position.distance_squared_to(lamp.position)<450*450
 		if lamp.enabled: lamp.energy = 0.88+0.09*sin(clock*7+lamp.position.x)
+
+const PRIZE = {"fallen_blade":1,"royal_shield":1,"fallen_crown":1,"undead_heart":1,"Gold":350}
+const AMBIENCE = preload("res://review71/crypt.ogg")
+var score = AudioStreamPlayer.new()
+var sfx = AudioStreamPlayer.new()
+var boss
+var seal
+var barrier
+var portal
+var treasure
+var minions = []
+var victory = 0.
+
+func music(track):
+	score.stream = track
+	score.play()
+
+func royal():
+	add_child(score)
+	score.volume_db = -8
+	add_child(sfx)
+	sfx.stream = preload("res://review71/awaken.ogg")
+	music(AMBIENCE)
+	portal = preload("res://review71/portal.gd").new()
+	portal.position = pos(52,7)+Vector2(209,19)
+	$Depth.add_child(portal)
+	block(portal.position-Vector2(0,10),Vector2(90,20))
+	treasure = prop("chest",46,8,36)
+	treasure.modulate = Color(1.4,1.19,.8) if flags.has("completed") else Color("826e75")
+	if flags.has("claimed"): treasure.texture = VillageArt.texture("opened")
+	if flags.has("completed"):
+		portal.activate(true)
+		portal.audio.stop()
+	else:
+		boss = preload("res://dungeon/sovereign.gd").new()
+		$Depth.add_child(boss)
+		boss.setup(self)
+	var overlay = CanvasLayer.new()
+	overlay.layer = 4
+	add_child(overlay)
+	var hud = preload("res://dungeon/crown_ui.gd").new()
+	hud.zone = self
+	overlay.add_child(hud)
+
+func checkpoint():
+	if not world.saves.write(world): say("Simpan otomatis gagal · Coba simpan dari tas")
+
+func lock_arena():
+	seal = design.decor("portcullis",pos(52,27),0)
+	seal.scale.x = 1.36
+	barrier = block(pos(52,27),Vector2(164,23))
+	rebuild()
+	checkpoint()
+
+func unlock():
+	if not seal: return
+	barrier.collision_layer = 0
+	obstacles.erase(barrier)
+	barrier.queue_free()
+	seal.queue_free()
+	seal = null
+	rebuild()
+
+func summon(p):
+	if minions.size()>=2: return
+	for side in [-1,1]:
+		var dest = nav.get_point_position(nearest(p+Vector2(84*side,32)))
+		if tile(dest).y>25 or dest.distance_to(hero.position)<40: continue
+		var m = preload("res://forest/Monster.tscn").instantiate()
+		$Depth.add_child(m)
+		m.position = dest
+		m.set_meta("id","summon")
+		var spec = preload("res://forest/species/bone.tres").duplicate()
+		spec.hp = 32
+		spec.damage = 11
+		spec.detection = 450
+		m.setup(self,spec,99)
+		m.enter(m.State.ALERT)
+		foes.append(m)
+		minions.append(m)
+		if minions.size()>=2: break
+
+func clear_minions():
+	for m in minions:
+		foes.erase(m)
+		m.set_physics_process(false)
+		m.collision_layer = 0
+		m.weapon.hurt.collision_layer = 0
+		var fade = m.create_tween()
+		fade.tween_property(m,"modulate:a",0.,.35)
+		fade.tween_callback(m.queue_free)
+	minions.clear()
+
+func complete():
+	unlock()
+	flags["completed"] = true
+	flags["portal"] = true
+	flags["king.throne"] = true
+	portal.activate(true)
+	treasure.modulate = Color(1.4,1.19,.8)
+	music(preload("res://dungeon/dawn.ogg"))
+	score.finished.connect(func(): music(AMBIENCE),CONNECT_ONE_SHOT)
+	victory = 5
+	say("Peti kerajaan di kiri · Portal Rowan di kanan")
+	checkpoint()
+
+func retry():
+	if not hero.retry_wait: return
+	clear_minions()
+	unlock()
+	boss.reset()
+	fx.camera.zoom = Vector2.ONE
+	fx.camera.position = Vector2.ZERO
+	hero.retry_wait = false
+	hero.elapsed = 2.
+	hero.guard = false
+	hero.queued = ""
+	music(AMBIENCE)
+
+func _unhandled_key_input(e):
+	if not e.pressed or e.echo: return
+	if e.keycode==KEY_R: retry()
+	if e.keycode==KEY_ENTER and boss and boss.state=="intro": boss.engage()
+
+func reward():
+	if flags.has("claimed") or not flags.has("completed"): return
+	if not world.pack.grant(PRIZE): return say("Tas penuh · Kosongkan 4 slot. Hadiah aman di peti.")
+	flags["claimed"] = true
+	treasure.texture = VillageArt.texture("opened")
+	say("Pedang, perisai, mahkota, jantung raja dan 350 emas")
+	checkpoint()
+
+func return_rowan():
+	if not flags.has("portal") or seal: return
+	var dest = Vector2(1456,1518)
+	world.stream.select(dest)
+	while world.stream.queue: world.stream.tick(dest)
+	var query = PhysicsShapeQueryParameters2D.new()
+	query.shape = hero.get_node("Feet").shape
+	query.collision_mask = 3
+	query.transform = Transform2D(0,dest)
+	if not world.stream.ready_at(Vector2i(dest/1024)) or not get_world_2d().direct_space_state.intersect_shape(query).is_empty():
+		world.stream.select(world.return_point)
+		return say("Alun-alun terhalang · Coba lagi")
+	world.return_point = dest
+	world.leave_crypt()
+	world.notice = "Selamat datang kembali di Rowan"
+	world.left = 3
+	if not world.saves.write(world): world.notice = "Simpan otomatis gagal"

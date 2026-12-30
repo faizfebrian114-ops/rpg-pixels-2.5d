@@ -91,7 +91,7 @@ func outside():
 	depth.add_child(mouth)
 	sprite("sanctum",0,-13,-2)
 	sprite("v2/ground/shade",0,234,3).modulate.a = .46
-	VillageArt.block(self,Vector2(0,-25),Vector2(875,30))
+	VillageArt.block(self,Vector2(0,-25),Vector2(543,30))
 	for x in [-81,81]: VillageArt.block(self,Vector2(x,26),Vector2(18,74))
 
 func arcade():
@@ -209,6 +209,6 @@ func _process(dt):
 	for pair in lamps:
 		pair[0].energy = pair[1]*(1+.08*sin(clock*7+pair[0].position.x))
 	for obj in veils:
-		var d = hero.position-obj.position
+		var d = hero.global_position-obj.global_position
 		var behind = d.y<0 and -d.y<obj.texture.get_height() and abs(d.x)<obj.texture.get_width()*.45
 		obj.modulate.a = move_toward(obj.modulate.a,.32 if behind else 1.,dt*5)
