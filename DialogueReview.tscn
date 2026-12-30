@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://OpenWorld.tscn" id="1"]
+[ext_resource type="Script" path="res://dialogue/review/review.gd" id="2"]
+
+[node name="DialogueReview" instance=ExtResource("1")]
+
+[node name="Review" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2")

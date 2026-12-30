@@ -3,7 +3,8 @@ const Catalog = preload("res://dialogue/catalog.gd")
 const Events = preload("res://dialogue/events.gd")
 const Portrait = preload("res://portraits/portrait.gd")
 var world
-var ui = preload("res://dialogue/panel.gd").new()
+var panel_script = preload("res://dialogue/panel.gd")
+var ui
 var portrait = Portrait.new()
 var frame := Node2D.new()
 var places := {}
@@ -37,6 +38,7 @@ var active := false
 
 func setup(w):
 	world = w
+	ui = panel_script.new()
 	layer = 30
 	for id in Catalog.PEOPLE:
 		var place = preload("res://dialogue/workplace.gd").new()
