@@ -31,3 +31,9 @@ F5 menjalankan OpenWorld. Tekan M untuk koordinat, lalu E di depan pintu. Dekati
 Atlas `village/art/halls.png`, `hall_items.png` dan `dialogue/furnishings.png` dibuat dengan OpenAI Image Generation untuk proyek ini. Dua denah pengguna memandu tata ruang. Potongan atlas, skala, tabrakan dan pencahayaan disusun di Godot dengan tekstur desa dan dungeon proyek. Ketentuan penggunaan OpenAI berlaku untuk hasil generasi. Tidak ada lisensi aset pihak ketiga baru. Lihat juga [arah visual](CHARACTER_ART_DIRECTION.md).
 
 Pintu utama memakai satu interaksi untuk kedua daun. Ambang kedua gereja selalu terbuka. Papan memberi informasi, tanpa sistem misi atau raid baru. Tokoh berjalan antartitik kerja saat pemain berada di dalam. Pasangkan setiap gestur dengan satu tujuan pada indeks yang sama. Lihat [interior Gate 3](m81/interiors/README.md). Belum ada jadwal harian, rute dinamis, kendali gamepad khusus dialog atau sulih suara.
+
+## Umpan balik Gate 4
+
+Pada baris balasan, perubahan afeksi positif memicu satu bunyi dan hati selama 2,25 detik, selama dialog masih terbuka. F8 menampilkan nilai. B menonaktifkan gerakan dan transisi ikon. H, pengaturan dan riwayat menahan waktu notifikasi. Poin tetap dicatat saat pilihan dikonfirmasi, termasuk jika pengguna segera menutup dialog.
+
+`dialogue/sound.gd` mengatur efek dan suasana pada ID lokasi yang sama dengan katalog. Suasana mengikuti status interior, mengecil selama dialog dan memudar saat keluar. Setelan gain ada di CUES dan target volume bed. Semua berkas di `dialogue/audio` disintesis untuk proyek ini oleh `build.py` dengan Python dan NumPy, tanpa sampel atau rekaman pihak ketiga. Godot hanya membutuhkan WAV dan data impor. Lihat [hasil Gate 4](m81/final/README.md).

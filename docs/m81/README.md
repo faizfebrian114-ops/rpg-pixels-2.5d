@@ -22,3 +22,7 @@ Godot 4.8 stable Linux, OpenGL Compatibility, Mesa llvmpipe. Jalankan dari akar 
 - `godot --headless --fixed-fps 24 --script tests/dialogue.gd` dan `godot --headless --script tests/dialogue_controls.gd` lulus pada panel default. Cakupan termasuk tiga kunjungan, sembilan pilihan awal, penguncian input, save/load dan hadiah satu kali.
 
 C menyesuaikan lebar dan posisi menurut ambang 61 karakter serta keberadaan pilihan. Dukungan beberapa portrait bersamaan belum diuji atau diterapkan. Gate 1 belum mencakup revisi sprite, interior, efek audio, verifikasi ulang semua ekspresi, regresi penuh atau pengukuran GTX 1650. Pemilihan layout menunggu persetujuan.
+
+## Integrasi
+
+[Gate 3 · Interior](interiors/README.md) dan [Gate 4 · Uji terintegrasi](final/README.md). F5 sekarang memakai komposisi A. B dan C tersedia untuk perbandingan di DialogueReview.

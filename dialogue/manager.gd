@@ -2,6 +2,7 @@ extends CanvasLayer
 const Catalog = preload("res://dialogue/catalog.gd")
 const Events = preload("res://dialogue/events.gd")
 const Portrait = preload("res://portraits/portrait.gd")
+var sound = preload("res://dialogue/sound.gd").new()
 var world
 const PANEL = preload("res://dialogue/review/layout.gd")
 var ui
@@ -47,8 +48,10 @@ func setup(w):
 		places[id] = place
 	process_mode = PROCESS_MODE_ALWAYS
 	scale = Vector2.ONE*0.5
+	add_child(sound)
 	add_child(frame)
 	frame.add_child(portrait)
+	portrait.set_process(false)
 	add_child(ui)
 	ui.bind(self)
 	hide()
@@ -64,6 +67,9 @@ func begin(id:String, event_background:=false):
 	record = world.bonds.records[id]
 	lines = Events.opening(world,person,record)
 	gain = 0
+	ui.toast = 0
+	ui.hovered = ""
+	sound.cue("open")
 	special = event_background
 	choices = false
 	log_open = false
@@ -89,6 +95,7 @@ func begin(id:String, event_background:=false):
 	frame.position = Vector2(430-anchor.x*0.79,13)
 	frame.scale = Vector2.ONE*0.79
 	portrait.animated = animated
+	portrait.set_process(true)
 	portrait.age = 0
 	portrait.actor = -1
 	show()
@@ -104,6 +111,9 @@ func next_line():
 	letters = 0
 	if not seen: skip = false
 	portrait.present(person.art,line[1])
+	if gain>0 and line[0].begins_with("reply"):
+		ui.toast = ui.DURATION
+		sound.cue("bond")
 	player_turn = line[0].begins_with("answer")
 	frame.modulate = Color("918aaa") if player_turn else Color.WHITE
 	history.append(("Kamu" if player_turn else person.name)+"   ·   "+line[2])
@@ -121,6 +131,7 @@ func reveal():
 
 func advance():
 	if not active or closing or choices: return
+	if not skip: sound.cue("advance")
 	if not waiting:
 		reveal()
 	elif not lines.is_empty():
@@ -136,6 +147,7 @@ func advance():
 func choose(index:int):
 	if not choices or closing: return
 	choices = false
+	sound.cue("choose")
 	var option = person.options[index]
 	lines.append(["answer"+str(index),portrait.emotion,option[0]])
 	gain = world.bonds.meet(speaker,index)
@@ -161,6 +173,7 @@ func close():
 func finish():
 	hide()
 	active = false
+	portrait.set_process(false)
 	portrait.texture = null
 	portrait.ink.set_shader_parameter("faces",null)
 	portrait.ink.set_shader_parameter("extra",null)
@@ -200,6 +213,9 @@ func command(cmd:String):
 	else:
 		match cmd:
 			"up","down":
+				if not choices: return
+				ui.hovered = ""
+				sound.cue("hover")
 				cursor = posmod(cursor+(1 if cmd=="down" else -1),person.options.size())
 			"next":
 				if choices: choose(cursor)

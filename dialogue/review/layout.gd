@@ -13,6 +13,8 @@ var settings := false:
 var body := Rect2()
 var options := Rect2()
 var hover_time := 0.0
+const DURATION = 2.25
+var toast := 0.0
 var hovered := ""
 var accent: Color
 var shade := GradientTexture2D.new()
@@ -69,6 +71,9 @@ func refresh():
 
 func _process(dt):
 	if not manager.active: return
+	if toast>0 and not (manager.log_open or settings or manager.hidden):
+		toast = maxf(0,toast-dt)
+		queue_redraw()
 	if hover_time<0.48:
 		hover_time += dt
 		queue_redraw()
@@ -77,6 +82,7 @@ func hover(p:Vector2):
 	pointer = p
 	var cmd = command_at(p)
 	if cmd!=hovered:
+		if cmd!="": manager.sound.cue("hover")
 		hovered = cmd
 		hover_time = 0
 		queue_redraw()
@@ -228,3 +234,19 @@ func _draw():
 	controls()
 	if m.debug:
 		label("Afeksi %d   ·   %s"%[m.record.affection,m.line[0]],480,48,18)
+
+	if toast>0: draw_bond()
+
+func draw_bond():
+	var age := DURATION-toast
+	var alpha := smoothstep(0,0.19,age)*smoothstep(0,0.35,toast) if manager.animated else 1.0
+	var rise := 9*(1-smoothstep(0,0.32,age)) if manager.animated else 0.0
+	draw_set_transform(Vector2(760,468+rise))
+	frame_box(Rect2(0,0,320,54),Color(DARK,alpha*0.94),Color(GOLD,alpha))
+	label("Makin dekat dengan "+manager.person.name,57,34,18,Color(PAPER,alpha))
+	var size := 1+0.18*sin(PI*minf(age/0.5,1)) if manager.animated else 1.0
+	draw_set_transform(Vector2(790,495+rise),0,Vector2.ONE*size)
+	var rose := Color(Color("ff869a"),alpha)
+	for x in [-5,5]: draw_circle(Vector2(x,-4),6,rose,true,-1,true)
+	draw_colored_polygon(PackedVector2Array([Vector2(-10,-1),Vector2(0,-5),Vector2(10,-1),Vector2(0,10)]),rose)
+	draw_set_transform(Vector2.ZERO)

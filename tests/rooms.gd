@@ -7,6 +7,7 @@ var cam
 var quick := "--photos" in OS.get_cmdline_user_args()
 var visual := DisplayServer.get_name()!="headless"
 
+var final_review := "--final" in OS.get_cmdline_user_args()
 var film := "--film" in OS.get_cmdline_user_args()
 var frame := 0
 
@@ -21,7 +22,7 @@ func wait(n):
 			frame += 1
 
 func shot(id):
-	if visual:
+	if visual and not final_review:
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(OUT+id+".png")==OK)
 
@@ -95,10 +96,13 @@ func _initialize():
 		assert(place.state==place.State.GREET)
 		await wait(8)
 		tap()
-		await wait(12)
 		assert(w.dialogue.active and paused)
-		w.dialogue.reveal()
-		await wait(27)
+		if final_review:
+			await conversation(name)
+		else:
+			await wait(12)
+			w.dialogue.reveal()
+			await wait(27)
 		w.dialogue.close()
 		await wait(9)
 		assert(not paused)
@@ -112,3 +116,28 @@ func _initialize():
 		print("PASS ",name," entry, work, interaction, exit")
 	print("PASS rooms ",frame)
 	quit()
+
+func conversation(id):
+	var d = w.dialogue
+	for index in 2:
+		while not d.waiting: await wait(1)
+		await wait(15)
+		tap()
+	assert(d.choices)
+	await wait(20)
+	var option := 1 if id=="elysia" else 0
+	if visual: d.ui.hover(d.ui.buttons["option"+str(option)].get_center())
+	d.cursor = option
+	await wait(18)
+	tap()
+	assert(d.player_turn and d.gain==3)
+	await wait(33)
+	if not d.waiting: tap()
+	tap()
+	await wait(26)
+	assert(d.ui.toast>0 and d.record.affection==3 and not d.player_turn)
+	if visual:
+		await RenderingServer.frame_post_draw
+		assert(root.get_texture().get_image().save_png("res://docs/m81/final/"+id+".png")==OK)
+	await wait(34)
+	assert(d.ui.toast==0)

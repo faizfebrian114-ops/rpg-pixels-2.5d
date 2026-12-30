@@ -11,7 +11,7 @@ func sample(label):
 	var active := 0
 	for node in root.find_children("*","Node",true,false):
 		if node.can_process() and (node.is_processing() or node.is_physics_processing()): active += 1
-	print("%s fps %.2f ms %.2f static MiB %.2f video MiB %.2f active %d/%d draw %.1f"%[label,1000/ms,ms,OS.get_static_memory_usage()/1048576.0,Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.0,active,get_node_count(),calls/90.0])
+	print("%s fps %.2f ms %.2f static MiB %.2f video MiB %.2f texture MiB %.2f active %d/%d draw %.1f"%[label,1000/ms,ms,OS.get_static_memory_usage()/1048576.0,Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.0,Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)/1048576.0,active,get_node_count(),calls/90.0])
 
 func _initialize():
 	change_scene_to_file("res://OpenWorld.tscn")
@@ -19,7 +19,16 @@ func _initialize():
 	var w = current_scene
 	await sample("Village")
 	var d = w.dialogue
-	w.hero.position = d.places.heroine_elysia.actor.global_position+Vector2.DOWN*24
+	var place = d.places.heroine_elysia
+	w.hero.position = place.home.global_position+Vector2.DOWN*30
+	w.fx.camera.reset_smoothing()
+	for j in 15: await process_frame
+	var opened := Time.get_ticks_usec()
+	place.home.door.use(w.hero)
+	while not place.home.interior.visible: await process_frame
+	await RenderingServer.frame_post_draw
+	print("door to first visible draw us ",Time.get_ticks_usec()-opened)
+	w.hero.position = place.actor.global_position+Vector2.DOWN*24
 	w.fx.camera.reset_smoothing()
 	for i in 30: await process_frame
 	var start := Time.get_ticks_usec()
@@ -27,7 +36,11 @@ func _initialize():
 	var cpu := Time.get_ticks_usec()-start
 	await RenderingServer.frame_post_draw
 	print("open us ",cpu," through first draw us ",Time.get_ticks_usec()-start)
+	d.reveal()
 	await sample("Portrait")
+	d.command("motion")
+	await sample("Static")
+	d.command("motion")
 	d.reveal()
 	d.advance()
 	d.reveal()
@@ -43,4 +56,9 @@ func _initialize():
 	d.animated=false
 	d.close()
 	assert(not paused and root.content_scale_mode==Window.CONTENT_SCALE_MODE_VIEWPORT)
+	# Fixed FPS may finish before the audio thread has mixed the last voice.
+	d.sound.set_process(false)
+	for player in d.sound.get_children(): player.stop()
+	await process_frame
+	OS.delay_msec(120)
 	quit()

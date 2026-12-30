@@ -55,4 +55,9 @@ func _initialize():
 	d.close()
 	assert(not paused)
 	print("PASS ",cases," first choices, auto, skip, once, healing, speed, flags and equipped relic")
+	# Fixed FPS may finish before the audio thread has mixed the last voice.
+	d.sound.set_process(false)
+	for player in d.sound.get_children(): player.stop()
+	await process_frame
+	OS.delay_msec(120)
 	quit()
