@@ -1,5 +1,7 @@
 # Crypt of the Fallen King • Tahap A dan B
 
+> [Review 7.1 dan rekaman Godot](m71/README.md) memakai CryptReview.tscn lewat F6. Dokumentasi di bawah menjelaskan M7.
+
 Buka OpenWorld.tscn lewat F5. Dari Rowan ikuti jalan timur, lintasi jembatan utara, lalu ikuti petunjuk ke Ancient Ruins. Gerbang ada di ujung timur laut dekat tile (372, 30). Berdiri di sisi selatan dan tekan **E**. Tekan **M** untuk melihat peta. Untuk keluar, kembali ke pintu paling selatan Entrance dan tekan E.
 
 [Peta](m7/map.png) · [Perjalanan kontinu dari Rowan](m7/expedition.mp4) · [Prototipe terpisah](BOSS_AI.md)

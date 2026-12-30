@@ -1,5 +1,7 @@
 # The Fallen King • Review satu arah
 
+> [Review 7.1 dan rekaman Godot](m71/README.md) memakai CryptReview.tscn lewat F6. Dokumentasi di bawah menjelaskan M7.
+
 [Video normal dan ¼×](m7/king.mp4) · [Pose berdiri](m7/King.png) · [Atlas](../dungeon/art/king.png)
 
 Buka FallenKingPreview.tscn lalu F6. Scene ini terpisah dari OpenWorld agar pengujian animasi tidak memengaruhi save. Desain orisinal dibuat dari tiga lembar pose baru. Tidak ditemukan aset boss pengguna yang sesuai di checkout Milestone 6.
