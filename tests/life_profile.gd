@@ -44,6 +44,7 @@ func _initialize():
 			" calls ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			" tex ",Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)/1048576.0,
 			" static ",Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0)
+	var failed="--check-lunch" in OS.get_cmdline_user_args() and not sim.social.cooldown.has("lunch")
 	w.queue_free()
 	await wait(4)
-	quit()
+	quit(1 if failed else 0)

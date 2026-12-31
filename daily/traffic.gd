@@ -65,7 +65,13 @@ func pass_around(sim,r,obstacle:Vector2):
 	var start:Vector2=r.actor.global_position
 	if start.distance_to(obstacle)<30:
 		obstacle=start+start.direction_to(obstacle)*32
-	var route=sim.routes.path(r.actor.global_position,r.goal,obstacle)
+	var obstacles=[obstacle]
+	for other in sim.active:
+		if other!=r and not other.walking and other.actor.global_position.distance_to(start)<96 and other.actor.global_position.distance_to(obstacle)>24:
+			obstacles.append(other.actor.global_position)
+	var hero=sim.world.hero.global_position
+	if start.distance_to(hero)<96 and hero.distance_to(obstacle)>24: obstacles.append(hero)
+	var route=sim.routes.path(start,r.goal,obstacles)
 	if route.size()<2: return
 	# Avoid reversing to the centre of the current grid square.
 	if route[0].distance_to(r.actor.global_position)<8.1: route.remove_at(0)

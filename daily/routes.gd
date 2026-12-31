@@ -90,10 +90,10 @@ func path(start:Vector2,goal:Vector2,avoid=null)->PackedVector2Array:
 	var first=nearest(start)
 	var end=nearest(goal)
 	var temp=[]
-	if avoid!=null:
+	for obstacle in (avoid if avoid is Array else ([] if avoid==null else [avoid])):
 		for x in range(-1,2):
 			for y in range(-1,2):
-				var p=cell(avoid)+Vector2i(x,y)
+				var p=cell(obstacle)+Vector2i(x,y)
 				if grid.is_in_boundsv(p) and p!=first and p!=end and not grid.is_point_solid(p):
 					temp.append(p)
 					grid.set_point_solid(p)
