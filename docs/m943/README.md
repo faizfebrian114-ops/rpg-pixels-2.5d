@@ -1,33 +1,57 @@
-# Rowan 9.4.3 · Peta yang menyala
+# Rowan 9.4.3 · Aktivitas dan percakapan heroine
 
-Prototipe lokal untuk penilaian pemilik. Branch `milestone-9-living-world`, basis 9.4.2 `d0a5c5e`, kode uji `c38f329`. F5 tetap menjalankan 9.4.2.
+Integrasi gameplay pada `milestone-9-living-world` di commit `726b47b`. Basis 9.4.2 `d0a5c5e`, [prototipe](PROTOTYPE.md) `ca47801`. Menunggu tinjauan pemilik sebelum 9.4.4.
 
-[Rekaman Godot](rowan.mp4) · [Markas](scarlett.png) · [Laboratorium](selene.png) · [Alun-alun](lunch.png) · [Gereja](elysia.png)
+[Rekaman integrasi](live/rowan.mp4) · [Scarlett](live/scarlett.png) · [Selene](live/selene.png) · [Makan siang](live/lunch.png) · [Elysia](live/elysia.png)
 
-## Temuan dan usulan
+## Mencoba di desa
 
-Jadwal 9.4.2 sudah membedakan tiga karakter. Namun, Scarlett melipat tangan ketika memeriksa laporan, Selene memeriksa botol ketika meracik, dan Elysia hanya memiliki dua frame untuk membaca. Percakapan siang di daily/lunch.json membahas bekal tanpa merujuk ke pekerjaan mereka.
+Buka proyek di Godot 4.8 dan tekan F5. Untuk melihat cerita tinta, gunakan hari pertama yang cerah sebelum mengalahkan Fallen King. Beri waktu sampai masing-masing tiba. Jam di bawah adalah waktu kunjungan yang disarankan.
 
-Contoh ini menguji satu kisah pendek dengan empat bagian. Scarlett memeriksa rute timur di peta, Selene bereksperimen dengan tinta, ketiganya membahas hasilnya saat makan siang, lalu Elysia menemukan pesan di buku doa. Gerakan masing-masing memakai enam pose dan waktu tahan yang berbeda. Urutan ini menonjolkan perhatian Scarlett pada patroli, humor Selene, serta kecemasan Elysia terhadap keselamatan warga.
+| Waktu | Lokasi | Yang bisa dilihat |
+|---|---|---|
+| 08.00 | Markas penjaga | Scarlett membuka laporan dan menunjuk peta. |
+| 10.00 | Toko alkemis | Selene menuang dan mengamati larutan. |
+| 12.00–13.15 | Selatan air mancur alun-alun | Tunggu ketiganya tiba. Selene berdiri sedikit lebih jauh ke utara. |
+| 13.30 | Gereja | Elysia membalik halaman buku doa dan memeluk bukunya. |
 
-Jika disetujui, usul integrasi adalah mengikat aktivitas ke jadwal saat warga tiba, memprioritaskan dialog pemain, dan menyediakan respons alternatif jika cuaca atau perjalanan mencegah pertemuan. Cerita di sini ditulis khusus untuk pratinjau. Belum ada memori kejadian, cabang cuaca, poin hubungan, quest, atau data save baru.
+Masuk dan dekati sampai sekitar 116 px untuk membaca komentar kerja. Panel tidak menghentikan permainan. Dua kalimat lengkap ditampilkan sekali per karakter per hari. Menjauh sebelum selesai memungkinkan komentar dimulai lagi. E memberi prioritas ke percakapan visual novel. Pertemuan kelompok yang sudah dimulai memiliki jeda 180 menit sekalipun terputus.
 
-## Reproduksi
+## Variasi
 
-Dari direktori proyek dengan Godot 4.8 di PATH. Mode grafis memperbarui PNG di folder ini.
+- Hari cerah bergantian antara tinta dan bekal. Pada hari ganjil kelipatan tiga, percakapan makan siang lama tentang roti dan selai tetap tersedia.
+- Hujan dan badai membatalkan pertemuan luar ruang. Di dalam, Scarlett menandai jalur bukit, Selene menyaring air dan Elysia menyiapkan doa. Saat berkabut Selene meneliti relik di dalam alih-alih pergi mencari bahan jika raja masih hidup.
+- Seusai kemenangan atas Fallen King, pekerjaan dan percakapan cuaca cerah beralih ke peta, serbuk dan nama di makam. Cuaca buruk lebih diprioritaskan. Elysia mengunjungi klinik Rabu dan Sabtu pukul 16.00–17.30. Scarlett memimpin pemanasan Selasa pukul 14.00–14.45.
+- Cerita dipilih menurut kondisi saat adegan dimulai. Game tidak mensyaratkan pemain melihat semua adegan sebelumnya. Kalimat merupakan variasi tertulis. Tidak ada perubahan poin hubungan atau quest.
+
+## Arsitektur dan berkas
+
+- Baru di `daily/heroines/` — `moments.gd`, `ambient.gd`, `stories.gd`, tiga UID serta `tasks.png` dan berkas impor. Atlas enam kolom, tiga baris memakai 18 pose dari prototipe. Animasi pekerjaan menghadap satu arah. Variasi pekerjaan yang menggunakan alat serupa berbagi pose. Selene diberi sedikit tambahan kecerahan agar lebih terbaca di atas karpet ungu.
+- Diubah di `daily/` — `schedule.gd` memilih tugas, `routes.gd` mengatur formasi, `motion.gd` mengatur pose, `social.gd` memilih dialog dan `life.gd` mengatur panel serta penyimpanan. Field opsional `daily.heard` memetakan ID ke hari terakhir komentar lengkap diputar. Save lama boleh tidak memiliki field ini. `dialogue/manager.gd` menyela aktivitas sebelum dialog utama.
+- Baru di `tests/heroine_preview/` — `review.gd` dan UID. Di `docs/m943/` ada laporan ini, PROTOTYPE.md, empat PNG (scarlett, selene, lunch, elysia) dan rowan.mp4 dari prototipe. Subfolder live berisi empat PNG dan video dengan nama yang sama dari integrasi.
+
+## Uji lokal
+
+Jalankan dari root proyek dengan Godot 4.8 di PATH. Mode grafis menimpa empat PNG. Buat folder docs/m943/live bila memakai ZIP tanpa dokumentasi.
 
 ```powershell
 godot --headless --import
 godot --headless --fixed-fps 24 --script tests/heroine_preview/review.gd
 godot --fixed-fps 24 --script tests/heroine_preview/review.gd
+godot --headless --fixed-fps 60 --script tests/meeting.gd
+godot --disable-vsync --script tests/life_profile.gd -- --bench --crowd
 ```
 
-Berkas baru di `tests/heroine_preview/` mencakup `moments.gd`, `review.gd`, dua UID, `tasks.png` dan berkas impornya. Atlas 6 × 3 dengan sel 48 × 48 dibuat menggunakan generasi gambar dengan referensi sprite proyek, lalu dipotong dan dinormalisasi. Komponen sementara menyembunyikan sprite asli dan bayangannya saat tugas cocok dan memulihkan keduanya saat interupsi. Tidak ada berkas gameplay lama yang diubah. Bukti di `docs/m943/` mencakup laporan ini, empat PNG dan MP4 di atas.
-
-Scene RowanV3 dijalankan dengan waktu yang ditetapkan per cuplikan. Skrip menyegarkan posisi warga berdasarkan jadwal, memindahkan pemain dan kamera 3×, serta memasang panel teks pratinjau. Percakapan makan siang diatur oleh skrip uji. Perjalanan antarcuplikan dan pemicu cerita otomatis belum diuji. Semua pose kerja baru menghadap satu arah.
+Skrip grafis memakai RowanV3 dengan kamera uji 2,5×, cuaca cerah dan waktu pagi sampai siang yang diatur per cuplikan. Posisi pemain dan NPC disiapkan ulang antarcuplikan. Panel, pemilihan kalimat dan animasi berasal dari gameplay. Perjalanan menuju pertemuan diuji terpisah oleh meeting.gd. Rekaman dimulai sebelum penyempurnaan pergantian kondisi di tengah kalimat dan jadwal mingguan.
 
 ## Hasil
 
-Godot 4.8 stable Linux, llvmpipe. Uji headless dan rekaman grafis lulus untuk enam pose per tokoh, interupsi simulasi dan pemulihan tubuh serta bayangan, lebar teks dan posisi ketiganya saat makan siang. Regresi life.gd (267 pemeriksaan), meeting.gd dan dialogue_controls.gd lulus. Tidak ada kegagalan pada uji yang dijalankan. Belum diuji dengan interupsi input E langsung dalam prototipe, pada Windows atau selama sesi panjang.
+Godot 4.8 stable Linux. Rekaman H.264 tanpa suara 640 × 384, 827 frame pada 24 FPS, durasi 34,46 detik, dekode FFmpeg lulus. Impor pertama gagal karena nama variabel owner berbenturan dengan properti Panel. Nama diubah. Uji pergantian badai ke keadaan setelah Fallen King sempat menampilkan kalimat lama. Panel kini memeriksa ulang tema dan tes ulang lulus.
 
-Movie Maker menghasilkan 843 frame pada 24 FPS, 640 × 384, MP4 tanpa suara 35,125 detik. Dekode FFmpeg lulus. Waktu perekaman 147 detik dengan rata-rata waktu render CPU 102,54 ms per frame. Driver tidak mendukung perubahan VSync. Ini bukan pengukuran FPS bermain normal. Jubah Selene kurang kontras dengan karpet ungu dan ketiganya masih berdiri sejajar saat makan siang. Tinjau keterbacaan pose dan nada dialog sebelum integrasi.
+Uji integrasi review.gd lulus untuk 18 pose, dua komentar per tokoh, empat giliran makan siang hari pertama, interupsi tombol E dan kembalinya pose Elysia, penyimpanan serta pemulihan penanda komentar, data lama tanpa heard, kondisi kabut, hujan, badai, hari kedua, jadwal mingguan, status raja dan jarak pemain. Perubahan dunia dan cuaca disimulasikan. ZIP tanpa folder docs lulus pemeriksaan arsip, impor bersih, review.gd dan 267 pemeriksaan life.gd.
+
+Sebanyak 17 skrip regresi lulus selama integrasi, termasuk meeting, life, life_profile pada 15 FPS, daily_events, weather, day_routes, traffic_live, rowan_live, rowan_links, calendar, dialogue_controls, work_preview/review, royal, combat, fluidity, inventory dan save. Sebagian berjalan sebelum perbaikan pergantian tema terakhir. Belum diuji di Windows, semua kombinasi hari dan cuaca, atau sesi bermain panjang. Tidak ada kegagalan yang diketahui tersisa dari kasus uji tersebut.
+
+## Profil
+
+Linux llvmpipe, driver tanpa pengaturan VSync, startup 14,19 detik. Pagi 6,10 FPS, kedatangan 4,77, makan siang 6,33, badai 10,72 dan simulasi 23 warga aktif 12,95 FPS (77,22 ms per frame, 145 draw call). CPU proses rata-rata 195%, RSS puncak 550 MiB, tekstur 118,52 MiB, 87 pencarian rute selama total 212,32 ms. Biaya partikel tidak diukur terpisah. Profil kerumunan 9.4.2 mencatat 10,72 FPS dan baseline pra-V3 86,90 ms per frame di kondisi berbeda. Variasi besar pada renderer software tidak membuktikan peningkatan maupun pencapaian target FPS laptop.
