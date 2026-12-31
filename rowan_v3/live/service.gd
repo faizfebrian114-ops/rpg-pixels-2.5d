@@ -11,6 +11,8 @@ func use(player:Node2D) -> String:
 			player.stats.stamina = player.stats.max_sp
 			player.stats.exhausted = false
 			return "Beristirahat sejenak. Stamina pulih."
+		"sleep":
+			get_tree().current_scene.dial.request(true)
 		"ledger":
 			return get_tree().current_scene.save_game()
 		"route":

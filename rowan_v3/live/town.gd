@@ -66,7 +66,13 @@ func building(id:String):
 		"selene": fitting(house,9,49,-70,32,34)
 		"workshop": fitting(house,7,68,-35,35,42)
 		"house4","house5","house6": fitting(house,6,38,-105,41,34)
-		"player": service(p+Vector2(40,-41),"Catat perjalanan","ledger","")
+		"player":
+			service(p+Vector2(40,-41),"Catat perjalanan","ledger","")
+			# Use the existing bed artwork and collider.
+			var bed = service(p+Vector2(-48,-67),"Tidur sampai pagi","sleep","")
+			bed.sprite.hide()
+			bed.shade.hide()
+			bed.blocker.collision_layer = 0
 		"hall": interact("board",p+Vector2(49,-53),"Kabar desa","Pasar di timur. Rute perdagangan melewati dua jembatan.")
 		"lab":
 			for j in 8: prop(HERB+"flowers",p+Vector2(-155-j%4*16,40+j/4*22),0)

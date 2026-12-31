@@ -17,6 +17,7 @@ func latest(w):
 func capture(w):
 	var data = super(w)
 	data.rowan_layout = 3
+	data.clock = w.clock.capture()
 	data.doors = []
 	var town = w.get_node("Depth/Rowan")
 	for id in town.buildings:
@@ -28,6 +29,7 @@ func capture(w):
 
 func valid(d,w):
 	if not super(d,w): return false
+	if d.has("clock") and not w.clock.valid(d.clock): return false
 	if not d.has("rowan_layout"): return true
 	if d.rowan_layout!=3 or not d.get("doors") is Array: return false
 	for id in d.doors:
@@ -51,4 +53,5 @@ func apply(w,source):
 		d.studio_revision = 1
 	else:
 		for id in d.doors: d.open.append(town.buildings[id].door.global_position)
+	w.clock.restore(d.get("clock",{}))
 	super(w,d)

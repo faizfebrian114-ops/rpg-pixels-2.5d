@@ -1,6 +1,10 @@
 extends "res://overworld/world.gd"
 const Land = preload("land.gd")
 
+var clock = preload("res://world_time/clock.gd").new()
+var sky = preload("res://world_time/sky.gd").new()
+var dial = preload("res://world_time/dial.gd").new()
+
 func west_limit() -> int:
 	return -8192
 
@@ -11,6 +15,7 @@ func safe(p:Vector2) -> bool:
 	return p.x<0 or super(p)
 
 func _ready():
+	add_child(clock)
 	saves = preload("save.gd").new()
 	chart.free()
 	chart = preload("map.gd").new()
@@ -21,6 +26,10 @@ func _ready():
 	# The east bridge exits into the old meadow. Reserve the second forest trail.
 	for tile in $Depth/Rowan/Terrain.paths: atlas.roads[tile]=true
 	super()
+	add_child(sky)
+	sky.setup(self)
+	$UI.add_child(dial)
+	dial.setup(self)
 	fx.camera.reset_smoothing()
 	for pair in [[Vector2(-8192,3584),Vector2(32,7168)],[Vector2(-4096,0),Vector2(8192,32)],[Vector2(-4096,7168),Vector2(8192,32)],[Vector2(0,9984),Vector2(32,5632)]]:
 		VillageArt.block(self,pair[0],pair[1])
@@ -32,7 +41,6 @@ func _process(dt):
 		var district = $Depth/Rowan.district(hero.position)
 		hud.zone = district
 		title.text = district
-		light.color = Color.WHITE
 	elif region_id==0:
 		hud.zone = "Padang Timur"
 		title.text = hud.zone
