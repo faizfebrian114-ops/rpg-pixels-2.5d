@@ -14,6 +14,7 @@ func setup(w):
 	world=w
 	clock=w.clock
 	process_mode = PROCESS_MODE_ALWAYS
+	world.weather.changed.connect(func(_id): queue_redraw())
 	clock.minute_changed.connect(func(_day,_minute): queue_redraw())
 	queue_redraw()
 
@@ -86,7 +87,7 @@ func _draw():
 	text(clock.time_text(clock.elapsed_minutes),Vector2(272,29),15)
 	draw_line(Vector2(297,13),Vector2(297,35),Color("826342"))
 	text("%s · Hari %d"%[clock.weekday(clock.elapsed_minutes),clock.day],Vector2(360,21),11)
-	text(clock.calendar.phases[clock.phase]+"   /   T Tunggu",Vector2(360,34),10,GOLD)
+	text(clock.calendar.phases[clock.phase]+" · "+world.weather.RULES.data[world.weather.current].label+" · [T]",Vector2(360,34),10,GOLD)
 	if not opened: return
 	draw_rect(Rect2(0,0,640,384),Color("070a1199"))
 	panel(Rect2(164,109,312,166))

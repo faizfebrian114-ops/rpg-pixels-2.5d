@@ -1,0 +1,6 @@
+{
+  "clear": {"label":"Cerah","minutes":[100,260],"next":[0,6,3,1]},
+  "rain":  {"label":"Hujan","minutes":[50,140],"next":[5,0,2,3]},
+  "fog":   {"label":"Kabut","minutes":[45,115],"next":[7,3,0,0]},
+  "storm": {"label":"Badai","minutes":[25,65],"next":[2,7,1,0]}
+}

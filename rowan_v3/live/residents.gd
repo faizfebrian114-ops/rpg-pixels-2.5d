@@ -24,6 +24,8 @@ static func populate(town):
 		if row[0]=="pier": p+=Vector2(-105,0)
 		var actor = town.interact("host",p,"Bicara · "+row[1],row[2])
 		actor.name = row[1]
+		actor.set_meta("site",row[0])
+		actor.add_to_group("weather_resident")
 		var cut := AtlasTexture.new()
 		cut.atlas = preload("people.png")
 		cut.region = Rect2(313*(i%4),313*(i/4),313,310)

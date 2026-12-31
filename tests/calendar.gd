@@ -107,6 +107,7 @@ func _initialize():
 	check(w.saves.write(w),"write")
 	var data=w.saves.read(w.saves.path,w)
 	check(data.clock.minutes==saved,"stored fractional time")
+	data.erase("weather")
 	data.erase("clock")
 	check(w.saves.valid(data,w),"legacy save")
 	data.clock={"version":1,"minutes":-1}

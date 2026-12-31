@@ -98,7 +98,9 @@ func _initialize():
 		check(b.inside and b.roof.modulate.a==0,id+" inside")
 		await shot("inside_"+id)
 		Input.action_press("ui_down")
-		await wait(34)
+		# Keep the original 34 frames at 24 FPS worth of movement across render rates.
+		for tick in roundi(Engine.physics_ticks_per_second * 34.0 / 24.0):
+			await physics_frame
 		Input.action_release("ui_down")
 		await wait(10)
 		check(not b.inside and b.roof.modulate.a==1,id+" exit")

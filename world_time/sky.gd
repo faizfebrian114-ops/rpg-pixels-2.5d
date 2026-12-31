@@ -1,6 +1,7 @@
 extends Node
 
-const TRACKS = [preload("birds.wav"),preload("crickets.wav")]
+const TRACKS = [preload("birds.wav"),preload("crickets.wav"),preload("res://weather/rain.wav"),
+	preload("res://weather/mist.wav"),preload("res://weather/storm.wav")]
 var world
 var clock
 var lamps := {}
@@ -51,15 +52,22 @@ func apply(dt):
 			inside = true
 			break
 	indoor_mix = move_toward(indoor_mix,1 if inside else 0,dt*4)
+	world.weather.fade(dt)
+	var weights:Vector4=world.weather.weights
+	var outside := 0.0 if world.interior else 1.0-indoor_mix
+	var filter_color:Color=world.atmosphere.veil.update_view(weights,outside,darkness,dt)
 	if not world.interior:
 		var base := Color("adbdce") if world.region_id==3 and world.hero.position.x>=0 else Color.WHITE
-		world.light.color = (base*tint).lerp(Color("ffedcf"),indoor_mix*0.76)
+		world.light.color = (base*tint*filter_color).lerp(Color("ffedcf"),indoor_mix*0.76)
 	for lamp in lamps:
-		lamp.energy = lamps[lamp]*lerpf(0.16,1.45,darkness)
+		lamp.energy = lamps[lamp]*lerpf(0.16,1.45,maxf(darkness,weights.w*0.62+weights.z*0.35))
 	var volume := 0.0 if world.interior else 0.085*(1.0-indoor_mix*0.94)
-	for i in 2:
+	var wildlife := volume*(0.18+0.82*weights.x+0.38*weights.z)
+	var targets := [wildlife*(1.0-darkness),wildlife*darkness,
+		volume*1.8*(weights.y+weights.w),volume*weights.z,volume*2.5*weights.w]
+	for i in channels.size():
 		var player:AudioStreamPlayer = channels[i]
-		var target := volume*(darkness if i else 1.0-darkness)
+		var target:float = targets[i]
 		var level := move_toward(player.volume_linear,target,dt*0.14)
 		if level>0 and not player.playing: player.play()
 		player.volume_linear = level

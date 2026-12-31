@@ -1,6 +1,8 @@
 extends "res://overworld/world.gd"
 const Land = preload("land.gd")
 
+var weather = preload("res://weather/forecast.gd").new()
+var atmosphere = preload("res://weather/atmosphere.gd").new()
 var clock = preload("res://world_time/clock.gd").new()
 var sky = preload("res://world_time/sky.gd").new()
 var dial = preload("res://world_time/dial.gd").new()
@@ -16,6 +18,7 @@ func safe(p:Vector2) -> bool:
 
 func _ready():
 	add_child(clock)
+	weather.setup(clock)
 	saves = preload("save.gd").new()
 	chart.free()
 	chart = preload("map.gd").new()
@@ -26,6 +29,8 @@ func _ready():
 	# The east bridge exits into the old meadow. Reserve the second forest trail.
 	for tile in $Depth/Rowan/Terrain.paths: atlas.roads[tile]=true
 	super()
+	add_child(atmosphere)
+	atmosphere.setup(self)
 	add_child(sky)
 	sky.setup(self)
 	$UI.add_child(dial)
