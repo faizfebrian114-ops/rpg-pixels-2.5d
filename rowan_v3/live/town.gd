@@ -42,6 +42,7 @@ func building(id:String):
 	house.name = id
 	house.position = p
 	depth.add_child(house)
+	if id=="forge": house.active_forge=true
 	house.build(kind,grid.sites[id].title)
 	buildings[id]=house
 	var desk=preload("res://daily/counter.gd")
@@ -91,10 +92,8 @@ func building(id:String):
 			fitting(house,8,61,-101,62,52)
 			staff.sari=interact("merchant",p+Vector2(-56,46),"Bicara · Sari","Selamat datang.")
 		"forge":
-			staff.bara=interact("smith",p+Vector2(-56,46),"Bicara · Bara","Tungku masih panas.")
-			prop("kiln",p+Vector2(-173,32),62,32)
+			staff.bara=interact("smith",p+house.SMITH_POST,"Bicara · Bara","Tungku masih panas.")
 			prop("weapons",p+Vector2(141,22),45)
-			VillageArt.light(self,p+Vector2(-175,4))
 		"depot":
 			var chest = CHEST.instantiate()
 			chest.name = "Cache"

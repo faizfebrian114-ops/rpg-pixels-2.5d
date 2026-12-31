@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjqx53so14frv"
-path="res://.godot/imported/jobs.png-1cb56cc398e84a6ffa2c252a7337c1b6.ctex"
+uid="uid://gu0l0wqweg7j"
+path="res://.godot/imported/crafts.png-1ff15b34c592b564cee9d40d46c61255.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/work_preview/jobs.png"
-dest_files=["res://.godot/imported/jobs.png-1cb56cc398e84a6ffa2c252a7337c1b6.ctex"]
+source_file="res://daily/work/crafts.png"
+dest_files=["res://.godot/imported/crafts.png-1ff15b34c592b564cee9d40d46c61255.ctex"]
 
 [params]
 

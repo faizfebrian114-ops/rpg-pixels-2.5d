@@ -21,6 +21,7 @@ static func populate(town):
 	for i in PEOPLE.size():
 		var row = PEOPLE[i]
 		var p = town.entry(row[0])+Vector2(69,48)
+		if row[0]=="farm": p=town.entry("farm")+Vector2(-67,114)
 		if row[0]=="pier": p+=Vector2(-105,0)
 		var actor = town.interact("host",p,"Bicara · "+row[1],row[2])
 		actor.name = row[1]

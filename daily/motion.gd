@@ -16,13 +16,14 @@ var path:=PackedVector2Array()
 var stalled:=0.0
 var phase:=0.0
 var prop:Sprite2D
+var work
 var gait
 var speed:=0.0
 var base:Vector2
 var default_layer:int
 var attempts:=0
 var retry_after:=0.0
-const ITEMS={"Menempa":"iron_sword","Latihan penjaga":"iron_sword","Latihan pedang":"iron_sword","Berbelanja":"apple","Makan bersama":"bread","Makan siang":"bread","Membantu warga":"health_potion"}
+const ITEMS={"Latihan penjaga":"iron_sword","Latihan pedang":"iron_sword","Berbelanja":"apple","Makan bersama":"bread","Makan siang":"bread","Membantu warga":"health_potion"}
 
 func setup(key,a,info,index):
 	id=key
@@ -41,8 +42,13 @@ func setup(key,a,info,index):
 		prop.scale=Vector2.ONE*0.45
 		a.add_child(prop)
 		prop.hide()
+		var action=preload("work/action.gd")
+		if action.TASKS.has(id) or action.CRAFTS.has(id):
+			work=action.new()
+			work.setup(self)
 
 func assign(sim,next,target,initial):
+	if work: work.stop()
 	sim.traffic.cancel(self)
 	job=next
 	goal=target
@@ -59,6 +65,7 @@ func assign(sim,next,target,initial):
 	else: travel(sim)
 
 func travel(sim,avoid=null):
+	if work: work.stop()
 	stalled=0
 	if actor.global_position.distance_to(goal)<1:
 		arrive(sim)
@@ -102,8 +109,6 @@ func arrive(sim):
 		prop.position=Vector2(9,-19)
 		gait.idle(actor)
 		var item=ITEMS.get(job[1],"")
-		if job[1]=="Bekerja":
-			item={"mira":"health_potion","ratih":"small_health_potion","danu":"iron_sword","ayu":"bread","nara":"apple","rami":"apple"}.get(id,"")
 		prop.visible=item!=""
 		if prop.visible: prop.texture=load("res://inventory/art/"+item+".png")
 	if id in ["bara","sari","laras","ina"] and sim.started: sim.Hours.refresh(sim.world,sim.town,sim.people)
@@ -115,6 +120,7 @@ func hold():
 
 func step(sim,dt):
 	phase+=dt
+	if work and not walking: work.tick(dt)
 	if actor.get_meta("talk_until",0)>Time.get_ticks_msec():
 		if walking: hold()
 		return
@@ -129,7 +135,7 @@ func step(sim,dt):
 			actor.tick(dt,actor.position)
 		elif prop.visible:
 			prop.position=Vector2(9,-19+sin(phase*4)*3)
-			prop.rotation=sin(phase*5)*(0.8 if job[1]=="Menempa" else 0.25)
+			prop.rotation=sin(phase*5)*0.25
 		return
 	while not path.is_empty() and actor.global_position.distance_to(path[0])<1:
 		path.remove_at(0)

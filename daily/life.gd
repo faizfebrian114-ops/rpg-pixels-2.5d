@@ -72,6 +72,7 @@ func rebuild_active():
 	for r in people.values():
 		var close=near(r.actor.global_position,460)
 		r.tier=0 if close else (1 if near(r.actor.global_position,820) else 2)
+		if not close and r.work: r.work.stop()
 		if r.featured:
 			world.dialogue.places[r.id].warm(close)
 		if r.walking or r.tier<2: active.append(r)

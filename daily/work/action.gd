@@ -6,33 +6,38 @@ const TASKS={
 	"rami":[1,"Bekerja",[[0,.36],[1,.25],[2,.2],[3,.48],[4,.29],[5,.78],[4,.21],[3,.18],[2,.16],[1,.18]]],
 	"laras":[2,"Berdagang",[[0,.48],[1,.35],[2,.32],[3,.38],[4,.87],[3,.23],[2,.24],[1,.19],[0,.25],[5,.65]]]
 }
+# Four-pose rows share a gesture, with an individual hold time at the apex.
+const CRAFTS={
+	"danu":[0,"Bekerja",.72], "mira":[1,"Bekerja",.64], "arno":[2,"Bekerja",1.1],
+	"bram":[3,"Bekerja",.46], "giri":[4,"Bekerja",.32], "nara":[5,"Bekerja",.74],
+	"lila":[6,"Bekerja",.85], "karsa":[7,"Bekerja",.53], "tegar":[8,"Berjaga",1.3],
+	"ayu":[9,"Bekerja",.24], "jati":[10,"Bekerja",1.2], "bayu":[11,"Bekerja",.5],
+	"ratih":[12,"Bekerja",.27], "wira":[13,"Berjaga",1.5], "sari":[14,"Berdagang",.68],
+	"ina":[15,"Melayani tamu",.58], "jaga":[16,"Berjaga",1.05]
+}
+var config:Array
 var resident
 var body=Sprite2D.new()
 var shadow
-var anvil
 var sequence:Array
 var index:=0
 var remaining:=0.0
-var seen:={}
-var cycles:=0
 var running:=false
-var old_prop:=false
 
 func setup(r):
 	resident=r
 	r.actor.add_child(self)
-	var config=TASKS[r.id]
-	sequence=config[2]
+	var detailed=TASKS.has(r.id)
+	config=TASKS[r.id] if detailed else CRAFTS[r.id]
+	sequence=config[2] if detailed else [[0,.65],[1,.38],[2,.21],[3,config[2]],[2,.24]]
 	body.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
-	body.texture=preload("jobs.png")
-	body.hframes=6
-	body.vframes=3
+	body.texture=preload("jobs.png") if detailed else preload("crafts.png")
+	body.hframes=6 if detailed else 4
+	body.vframes=3 if detailed else 17
 	body.offset=Vector2(-2,-25)
 	add_child(body)
 	shadow=VillageArt.cast(body)
 	if r.id=="bara":
-		anvil=VillageArt.draw_at(self,"anvil",Vector2(19,18))
-		move_child(anvil,0)
 		body.draw.connect(sparks)
 	hide()
 
@@ -43,11 +48,13 @@ func stop():
 	if not resident.walking:
 		resident.actor.sprite.show()
 		resident.actor.shade.show()
-		resident.prop.visible=old_prop
 
-func _process(dt):
+func tick(dt):
 	var r=resident
-	if r.walking or r.tier!=0 or r.job[0]!="work" or r.job[1]!=TASKS[r.id][1] or r.actor.get_meta("talk_until",0)>Time.get_ticks_msec():
+	var closed=r.job[1]=="Berdagang" and r.actor.get_meta("service_hours","")!=""
+	var busy=r.actor.get_meta("talk_until",0)>Time.get_ticks_msec()
+	var at_post=r.tier==0 and r.actor.global_position.distance_to(r.post)<1.1
+	if closed or busy or not at_post or r.walking or r.job[0]!="work" or r.job[1]!=config[1]:
 		stop()
 		return
 	if not running:
@@ -56,19 +63,16 @@ func _process(dt):
 		running=true
 		r.actor.sprite.hide()
 		r.actor.shade.hide()
-		old_prop=r.prop.visible
 		r.prop.hide()
 		show()
 	remaining-=dt
 	while remaining<=0:
 		index=(index+1)%sequence.size()
-		if index==0: cycles+=1
 		remaining+=sequence[index][1]
 	var pose=sequence[index][0]
-	body.frame=TASKS[r.id][0]*6+pose
+	body.frame=config[0]*body.hframes+pose
 	shadow.frame=body.frame
-	if anvil: body.queue_redraw()
-	seen[pose]=true
+	if r.id=="bara": body.queue_redraw()
 
 func sparks():
 	if index not in [4,5]: return
