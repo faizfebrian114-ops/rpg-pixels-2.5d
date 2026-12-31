@@ -23,7 +23,7 @@ func use(player:Node2D)->String:
 	var w=get_tree().current_scene
 	match site:
 		"lab": w.menu.open("Sari",["health_potion","small_health_potion"])
-		"inn": w.menu.open("Sari",["apple","bread"])
+		"inn": w.menu.open("Sari",["apple","bread","soup","steak","tea"])
 		"store": w.menu.open("Sari")
 		"forge": w.menu.open("Bara")
 		"church":

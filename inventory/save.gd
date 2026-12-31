@@ -43,6 +43,9 @@ func point(p):
 func number(n):
 	return (n is int or n is float) and is_finite(n)
 
+func meal_limits(_data):
+	return {}
+
 func valid(d,w):
 	if not d is Dictionary or d.get("version")!=VERSION or not point(d.get("pos")): return false
 	if not preload("res://dialogue/bonds.gd").valid(d.get("relationships",{})): return false
@@ -77,6 +80,9 @@ func valid(d,w):
 		if key!=item.slot: return false
 		hp += item.mods.get("hp",0)
 		sp += item.mods.get("sp",0)
+	var effects=meal_limits(d)
+	if effects.has("soup"): hp=roundi(hp*1.1)
+	if effects.has("bread"): sp=roundf(sp*1.1)
 	if not d.get("hp") is int or d.hp<=0 or d.hp>hp or not number(d.get("sp")) or d.sp<0 or d.sp>sp or not number(d.get("delay")): return false
 	for p in d.open+d.chests:
 		if not point(p): return false

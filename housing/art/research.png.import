@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g45x5tcvp11d"
-path="res://.godot/imported/command.png-4390a25254ec0178b7a11d1a3d5fbd1d.ctex"
+uid="uid://dm7pm20yvb4mv"
+path="res://.godot/imported/research.png-3188589a57fc9e8cc905e9e56badd986.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/command.png"
-dest_files=["res://.godot/imported/command.png-4390a25254ec0178b7a11d1a3d5fbd1d.ctex"]
+source_file="res://housing/art/research.png"
+dest_files=["res://.godot/imported/research.png-3188589a57fc9e8cc905e9e56badd986.ctex"]
 
 [params]
 

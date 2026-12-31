@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://birtv04wvcwp0"
-path="res://.godot/imported/ivory.png-ef665a0a67d180811b6d6681c12ae2e2.ctex"
+uid="uid://7yu7vxqdn8qw"
+path="res://.godot/imported/scarlet.png-8d9e92e513242b437d5fc3b7f5902dd7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/ivory.png"
-dest_files=["res://.godot/imported/ivory.png-ef665a0a67d180811b6d6681c12ae2e2.ctex"]
+source_file="res://housing/art/scarlet.png"
+dest_files=["res://.godot/imported/scarlet.png-8d9e92e513242b437d5fc3b7f5902dd7.ctex"]
 
 [params]
 

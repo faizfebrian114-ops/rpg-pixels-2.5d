@@ -40,7 +40,9 @@ func amount() -> float:
 	return clock.until_morning() if sleeping else TIMES[index]*60.0
 
 func finish(confirmed:bool):
-	if confirmed: clock.jump(amount())
+	if confirmed:
+		if sleeping: world.housing.use("rest")
+		else: clock.jump(amount())
 	opened=false
 	get_tree().paused=false
 	queue_redraw()
@@ -92,7 +94,7 @@ func _draw():
 	draw_rect(Rect2(0,0,640,384),Color("070a1199"))
 	panel(Rect2(164,109,312,166))
 	text("Tidur sampai pagi" if sleeping else "Tunggu di Rowan",Vector2(320,140),18,GOLD)
-	text("Bangun saat fajar" if sleeping else "‹       %d jam       ›"%TIMES[index],Vector2(320,177),16)
+	text("Regen stamina +15% · 8 jam" if sleeping else "‹       %d jam       ›"%TIMES[index],Vector2(320,177),16)
 	var end:float=clock.elapsed_minutes+amount()
 	text("%s   •   Hari %d   •   %s"%[clock.weekday(end),floori(end/1440)+1,clock.time_text(end)],Vector2(320,203),13)
 	draw_line(Vector2(190,220),Vector2(450,220),Color("826342"))

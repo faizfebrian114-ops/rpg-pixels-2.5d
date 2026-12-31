@@ -17,6 +17,7 @@ func latest(w):
 func capture(w):
 	var data = super(w)
 	data.rowan_layout = 3
+	data.housing = w.housing.snapshot()
 	data.clock = w.clock.capture()
 	data.weather = w.weather.capture()
 	data.daily = w.life.capture()
@@ -29,7 +30,11 @@ func capture(w):
 			data.open.erase(door.global_position)
 	return data
 
+func meal_limits(data):
+	return data.get("housing",{}).get("remaining",{})
+
 func valid(d,w):
+	if not d is Dictionary or (d.has("housing") and not w.housing.valid(d.housing)): return false
 	if not super(d,w): return false
 	if d.has("clock") and not w.clock.valid(d.clock): return false
 	if d.has("weather") and (not d.has("clock") or not w.weather.valid(d.weather,d.clock.minutes)): return false
@@ -61,5 +66,13 @@ func apply(w,source):
 	var time:Dictionary=d.get("clock",{})
 	w.weather.restore(d.get("weather",{}),time.get("minutes",w.clock.calendar.start_minute))
 	w.clock.restore(time)
+	w.housing.load_snapshot(d.get("housing",{}))
+	# Recheck private visits on every load. Old saves may be inside new furniture.
+	for id in ["player","elysia","scarlett","selene"]:
+		var home=town.buildings[id]
+		if id!="player": d.open.erase(home.position)
+		if Rect2(-97,-130,194,132).has_point(d.pos-home.position):
+			if id!="player": d.pos=home.position+Vector2(0,32)
+			elif not d.has("housing"): d.pos=home.position+Vector2(0,-48)
 	super(w,d)
 	w.life.restore(d.get("daily",{}))

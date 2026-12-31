@@ -33,6 +33,8 @@ func setup(w):
 		place.set_physics_process(false)
 		place.actor.reparent(town.depth)
 		register(id,place.actor)
+		var home=Schedule.PEOPLE.data[id][2]
+		place.actor.add_collision_exception_with(town.buildings[home].door.blocker)
 	var citizens={}
 	for id in Schedule.PEOPLE.data:
 		if not people.has(id) and not town.staff.has(id):
@@ -111,18 +113,22 @@ func open_path(pos:Vector2):
 	for y in [-1,0,1]:
 		var door=doors.get(c+Vector2i(0,y))
 		if door and not door.opened:
-			door.use(world.hero)
+			if door.permission.is_valid():
+				# Only animate the leaf. The guest collider remains locked.
+				door.sprite.hide()
+			else: door.use(world.hero)
 			door.set_meta("opened_by_npc",true)
 
 func release_doors():
 	for door in doors.values():
 		if not door.has_meta("opened_by_npc"): continue
-		if door.global_position.distance_to(world.hero.position)<48: continue
+		if not door.permission.is_valid() and door.global_position.distance_to(world.hero.position)<48: continue
 		var clear=true
 		for r in people.values():
 			if r.actor.global_position.distance_to(door.global_position)<35: clear=false
 		if clear:
-			if door.opened: door.use(world.hero)
+			if door.permission.is_valid(): door.sprite.visible=not door.opened
+			elif door.opened: door.use(world.hero)
 			door.remove_meta("opened_by_npc")
 
 func capture():

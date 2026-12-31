@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0mcniatarppv"
-path="res://.godot/imported/prayer.png-a6e22d142be2a9980ef2a064e5fbf265.ctex"
+uid="uid://3g23hp04pe64"
+path="res://.godot/imported/soup.png-97e0b4c3555ea7e02ef028c83d1444cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/prayer.png"
-dest_files=["res://.godot/imported/prayer.png-a6e22d142be2a9980ef2a064e5fbf265.ctex"]
+source_file="res://housing/art/soup.png"
+dest_files=["res://.godot/imported/soup.png-97e0b4c3555ea7e02ef028c83d1444cf.ctex"]
 
 [params]
 

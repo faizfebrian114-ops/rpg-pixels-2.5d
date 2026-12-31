@@ -24,6 +24,9 @@ static func valid(data) -> bool:
 			if not r.get(key) is int or r[key]<0 or r[key]>100: return false
 		for key in ["read","events","personal","romance","acceptance","outfits"]:
 			if not r.get(key) is Dictionary: return false
+		for key in ["talk_day","talk_count","invitation"]:
+			var n=r.personal.get(key,0)
+			if not n is int or n<0 or (key=="talk_count" and n>3): return false
 	return true
 
 func meet(id:String, choice:int) -> int:

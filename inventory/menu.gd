@@ -72,6 +72,7 @@ func action():
 	if shop: return "Beli" if selected>=30 else ("Jual" if bag.catalog[id].sell else "")
 	if selected>=30: return "Lepas"
 	if bag.catalog[id].slot: return "Pasang"
+	if world.get("housing") and id in world.housing.MEALS: return "Gunakan"
 	return "Gunakan" if bag.catalog[id].restore else ""
 
 func execute(cmd):
@@ -87,7 +88,9 @@ func execute(cmd):
 		"Lepas":
 			if not bag.unequip(bag.SLOTS[selected-30]): note = "Tas penuh."
 		"Gunakan":
-			if not bag.consume(selected,world.hero.stats): note = "Tidak perlu pemulihan."
+			if world.get("housing") and id in world.housing.MEALS:
+				if world.housing.use(id,selected): note="Bonus aktif · "+world.housing.EFFECTS[id][2]
+			elif not bag.consume(selected,world.hero.stats): note = "Tidak perlu pemulihan."
 		"Jual","Beli","Buang","Baru","Muat","Lanjut":
 			confirm = cmd
 			pending = id
@@ -199,6 +202,10 @@ func detail(index):
 	for k in mods:
 		text("+%d  %s"%[mods[k],LABELS[k]],465,y,12,Color("a8d9b0"),144)
 		y += 17
+	if world.get("housing") and id in world.housing.MEALS:
+		var effect=world.housing.EFFECTS[id]
+		text(effect[2],465,232,10,GOLD,144)
+		text("Durasi %d jam"%[effect[1]/60],465,247,10,DIM,144)
 	if item.slot: text(item.slot,465,248,10,DIM,144)
 	text(("Beli   %d"%item.buy if shop and index>=30 else "Jual   %d"%item.sell)+" emas",465,267,11,GOLD,144)
 

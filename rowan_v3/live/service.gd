@@ -13,6 +13,8 @@ func use(player:Node2D) -> String:
 			return "Beristirahat sejenak. Stamina pulih."
 		"sleep":
 			get_tree().current_scene.dial.request(true)
+		"Peti","Meja","Kalender":
+			get_tree().current_scene.household.request(action)
 		"ledger":
 			return get_tree().current_scene.save_game()
 		"route":

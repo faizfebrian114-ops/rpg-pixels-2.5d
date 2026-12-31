@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1clwjgldhjai"
-path="res://.godot/imported/chest.png-47f64beeda79f34d335d15d9ca068da0.ctex"
+uid="uid://uw0td16frvlh"
+path="res://.godot/imported/steak.png-b50a8c2ece4ab6b2ea9c2fe47f8f28ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/chest.png"
-dest_files=["res://.godot/imported/chest.png-47f64beeda79f34d335d15d9ca068da0.ctex"]
+source_file="res://housing/art/steak.png"
+dest_files=["res://.godot/imported/steak.png-b50a8c2ece4ab6b2ea9c2fe47f8f28ce.ctex"]
 
 [params]
 

@@ -33,8 +33,10 @@ func _initialize():
 		await physics_frame
 		if sel.actor.position.distance_to(start)>2: jump=true
 		start=sel.actor.position
-		if t.buildings.selene.door.opened: opened=true
-	check(opened and not t.buildings.selene.door.opened and sel.actor.position.y>t.entry("selene").y+32 and not jump,"exit home, door restores, no jump")
+		if not t.buildings.selene.door.sprite.visible:
+			opened=true
+			if t.buildings.selene.door.blocker.collision_layer!=1: jump=true
+	check(opened and t.buildings.selene.door.sprite.visible and not t.buildings.selene.door.opened and sel.actor.position.y>t.entry("selene").y+32 and not jump,"exit home, door restores, no jump")
 	w.hero.position=t.counters.lab.position+Vector2.DOWN*24
 	await wait(5)
 	tap(KEY_E)

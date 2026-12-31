@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7yu7vxqdn8qw"
-path="res://.godot/imported/scarlet.png-21c8e75a28f8bf1caba876cd7c60ae03.ctex"
+uid="uid://b72gad5g7i20d"
+path="res://.godot/imported/calendar.png-7e28fa65ba9e11789e8a6b4b13c73bff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/scarlet.png"
-dest_files=["res://.godot/imported/scarlet.png-21c8e75a28f8bf1caba876cd7c60ae03.ctex"]
+source_file="res://housing/art/calendar.png"
+dest_files=["res://.godot/imported/calendar.png-7e28fa65ba9e11789e8a6b4b13c73bff.ctex"]
 
 [params]
 

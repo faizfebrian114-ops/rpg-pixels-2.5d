@@ -88,6 +88,9 @@ func _initialize():
 		check(w.get_node("Focus").target==b.door,id+" focus")
 		tap(KEY_E)
 		await wait(2)
+		if id in w.visits.WINDOWS:
+			check(not b.door.opened and b.door.blocker.collision_layer==1,id+" private")
+			continue
 		check(b.door.opened,id+" open")
 		Input.action_press("ui_up")
 		for i in 48:
@@ -134,7 +137,7 @@ func _initialize():
 	check(w.saves.valid(d,w),"validate save")
 	check(w.saves.write(w),"save")
 	var saved = w.saves.read(w.saves.path,w)
-	check(saved.get("pos")==w.town_spawn() and saved.get("doors",[]).size()==town.buildings.size(),"read")
+	check(saved.get("pos")==w.town_spawn() and saved.get("doors",[]).size()==town.buildings.size()-w.visits.WINDOWS.size(),"read")
 	print("Doors ",town.buildings.size()," failures ",errors)
 	quit(errors)
 

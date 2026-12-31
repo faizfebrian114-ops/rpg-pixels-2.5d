@@ -26,9 +26,9 @@ func spend(amount: float) -> bool:
 	changed.emit()
 	return true
 
-func regenerate(dt: float):
+func regenerate(dt: float, multiplier:=1.0):
 	delay -= dt
 	if delay<=0 and stamina<max_sp:
-		stamina = minf(max_sp,stamina+B.REGEN*dt)
+		stamina = minf(max_sp,stamina+B.REGEN*dt*multiplier)
 		if stamina>=25: exhausted = false
 		changed.emit()

@@ -43,6 +43,7 @@ func building(id:String):
 	house.position = p
 	depth.add_child(house)
 	if id=="forge": house.active_forge=true
+	if kind=="home": house.custom_room=id in ["player","elysia","scarlett","selene"]
 	house.build(kind,grid.sites[id].title)
 	buildings[id]=house
 	var desk=preload("res://daily/counter.gd")
@@ -71,18 +72,10 @@ func building(id:String):
 			fitting(house,2,64,-37,38,63)
 			fitting(house,8,-55,-103,62,49)
 			VillageArt.block(house,Vector2(64,-65),Vector2(35,53))
-		"elysia": fitting(house,1,55,-74,18,36)
-		"scarlett": house.furniture("weapons",53,-53,48,14)
-		"selene": fitting(house,9,49,-70,32,34)
+		"elysia","scarlett","selene","player":
+			preload("res://housing/interiors.gd").install(self,house,id)
 		"workshop": fitting(house,7,68,-35,35,42)
 		"house4","house5","house6": fitting(house,6,38,-105,41,34)
-		"player":
-			service(p+Vector2(40,-41),"Catat perjalanan","ledger","")
-			# Use the existing bed artwork and collider.
-			var bed = service(p+Vector2(-48,-67),"Tidur sampai pagi","sleep","")
-			bed.sprite.hide()
-			bed.shade.hide()
-			bed.blocker.collision_layer = 0
 		"hall": interact("board",p+Vector2(49,-53),"Kabar desa","Pasar di timur. Rute perdagangan melewati dua jembatan.")
 		"lab":
 			for j in 8: prop(HERB+"flowers",p+Vector2(-155-j%4*16,40+j/4*22),0)

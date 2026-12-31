@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0a3m8chswpd3"
-path="res://.godot/imported/potions.png-2bf8fab2a7e31445b12f00b51353070a.ctex"
+uid="uid://cdwyc3mudrtbh"
+path="res://.godot/imported/pine.png-65fecfb11e997565c8ba6b5ce089e966.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/potions.png"
-dest_files=["res://.godot/imported/potions.png-2bf8fab2a7e31445b12f00b51353070a.ctex"]
+source_file="res://housing/art/pine.png"
+dest_files=["res://.godot/imported/pine.png-65fecfb11e997565c8ba6b5ce089e966.ctex"]
 
 [params]
 

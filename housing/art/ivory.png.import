@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4hrdjn404cdd"
-path="res://.godot/imported/armor.png-723ab4f79cbf298c3ad115b127a55e0d.ctex"
+uid="uid://birtv04wvcwp0"
+path="res://.godot/imported/ivory.png-b3fc884fe0db502f0773546c2fb8e096.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/armor.png"
-dest_files=["res://.godot/imported/armor.png-723ab4f79cbf298c3ad115b127a55e0d.ctex"]
+source_file="res://housing/art/ivory.png"
+dest_files=["res://.godot/imported/ivory.png-b3fc884fe0db502f0773546c2fb8e096.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5mf4k5gs8t0i"
-path="res://.godot/imported/violet.png-b8698c5fdb406485ac42724fa9d6068c.ctex"
+uid="uid://b7m16v5ydjbtl"
+path="res://.godot/imported/bench.png-a8d8338d9c30b2fdf8e3b3eb29c9dff1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/violet.png"
-dest_files=["res://.godot/imported/violet.png-b8698c5fdb406485ac42724fa9d6068c.ctex"]
+source_file="res://housing/art/bench.png"
+dest_files=["res://.godot/imported/bench.png-a8d8338d9c30b2fdf8e3b3eb29c9dff1.ctex"]
 
 [params]
 

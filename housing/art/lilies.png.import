@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdwyc3mudrtbh"
-path="res://.godot/imported/pine.png-ba0f40d6ad264aac28e68988b2dd23f6.ctex"
+uid="uid://d1heikcpjum4g"
+path="res://.godot/imported/lilies.png-653513a9c17b91f6501cbea5de543979.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/pine.png"
-dest_files=["res://.godot/imported/pine.png-ba0f40d6ad264aac28e68988b2dd23f6.ctex"]
+source_file="res://housing/art/lilies.png"
+dest_files=["res://.godot/imported/lilies.png-653513a9c17b91f6501cbea5de543979.ctex"]
 
 [params]
 

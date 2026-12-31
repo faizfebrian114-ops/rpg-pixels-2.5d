@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7m16v5ydjbtl"
-path="res://.godot/imported/bench.png-9ef0dd194a7bdc20994f43c2b556da86.ctex"
+uid="uid://2s2gsbkoro5b"
+path="res://.godot/imported/banner.png-e38d17b5f8db699d22e37f105f300b5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/bench.png"
-dest_files=["res://.godot/imported/bench.png-9ef0dd194a7bdc20994f43c2b556da86.ctex"]
+source_file="res://housing/art/banner.png"
+dest_files=["res://.godot/imported/banner.png-e38d17b5f8db699d22e37f105f300b5c.ctex"]
 
 [params]
 

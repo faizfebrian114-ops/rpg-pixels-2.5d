@@ -4,6 +4,9 @@ const Land = preload("land.gd")
 var life=preload("res://daily/life.gd").new()
 var weather = preload("res://weather/forecast.gd").new()
 var atmosphere = preload("res://weather/atmosphere.gd").new()
+var housing=preload("res://housing/state.gd").new()
+var household=preload("res://housing/household.gd").new()
+var visits=preload("res://housing/visits.gd").new()
 var clock = preload("res://world_time/clock.gd").new()
 var sky = preload("res://world_time/sky.gd").new()
 var dial = preload("res://world_time/dial.gd").new()
@@ -19,6 +22,8 @@ func safe(p:Vector2) -> bool:
 
 func _ready():
 	add_child(clock)
+	housing.bind(hero,pack,hero.stats,clock)
+	visits.setup(self)
 	weather.setup(clock)
 	saves = preload("save.gd").new()
 	chart.free()
@@ -38,6 +43,8 @@ func _ready():
 	sky.setup(self)
 	$UI.add_child(dial)
 	dial.setup(self)
+	$UI.add_child(household)
+	household.setup(self)
 	fx.camera.reset_smoothing()
 	for pair in [[Vector2(-8192,3584),Vector2(32,7168)],[Vector2(-4096,0),Vector2(8192,32)],[Vector2(-4096,7168),Vector2(8192,32)],[Vector2(0,9984),Vector2(32,5632)]]:
 		VillageArt.block(self,pair[0],pair[1])

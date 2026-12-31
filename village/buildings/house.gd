@@ -13,13 +13,14 @@ func furniture(key: String, x: int, y: int, w: int, h: int):
 
 const SMITH_POST=Vector2(-64,-64)
 
+var custom_room:=false
 var active_forge:=false
 
 func build(kind: String, title: String):
 	y_sort_enabled = true
 	var material_key := "stone" if kind in ["inn","smith"] else "timber"
 	var base := "buildings/"+material_key+"_"
-	if kind in ["inn","home"]:
+	if kind=="inn" or (kind=="home" and not custom_room):
 		VillageArt.draw_at(self,base+"inside",Vector2(0,-25),-2)
 	else:
 		VillageArt.draw_at(self,"planks",Vector2(0,-25),-2)
@@ -55,7 +56,7 @@ func build(kind: String, title: String):
 			else:
 				furniture("anvil",-50,-61,28,18)
 				furniture("legacy/props/barrel",-78,-91,21,16)
-		"home":
+		"home" when not custom_room:
 			VillageArt.block(self,Vector2(-77,-88),Vector2(40,51))
 			VillageArt.block(self,Vector2(-68,-36),Vector2(51,22))
 			VillageArt.block(self,Vector2(76,-105),Vector2(40,24))

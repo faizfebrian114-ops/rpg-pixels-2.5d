@@ -158,6 +158,7 @@ func choose(index:int):
 		var before = stats.hp
 		stats.adjust(person.heal)
 		if stats.hp>before: reply += "  (+%d HP)"%(stats.hp-before)
+	if world.get("visits"): reply+=world.visits.converse(speaker,record)
 	lines.append(["reply"+str(index),option[2],reply])
 	next_line()
 

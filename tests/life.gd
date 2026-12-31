@@ -52,7 +52,11 @@ func _initialize():
 	for site in ["lab","inn","forge","store"]:
 		t.counters[site].use(w.hero)
 		check(paused and w.menu.stock.size()>=2,site+" trade")
-		if site in ["lab","inn"]: check(w.menu.stock.size()==2,site+" filtered")
+		if site=="lab": check(w.menu.stock.size()==2,site+" filtered")
+		if site=="inn":
+			var offerings=w.menu.stock.duplicate()
+			offerings.sort()
+			check(offerings==["apple","bread","soup","steak","tea"],"tavern menu")
 		w.menu.close()
 	w.clock.jump(120)
 	await wait(150)

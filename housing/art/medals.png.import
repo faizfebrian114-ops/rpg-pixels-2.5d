@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b84sc4gp38273"
-path="res://.godot/imported/table.png-cf4f835e4b06834c67c3cfc8e4411c3a.ctex"
+uid="uid://d0t45dx3i5oey"
+path="res://.godot/imported/medals.png-e19d0b1c62425a85ae14bbf9ade00d19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/housing/art/table.png"
-dest_files=["res://.godot/imported/table.png-cf4f835e4b06834c67c3cfc8e4411c3a.ctex"]
+source_file="res://housing/art/medals.png"
+dest_files=["res://.godot/imported/medals.png-e19d0b1c62425a85ae14bbf9ade00d19.ctex"]
 
 [params]
 

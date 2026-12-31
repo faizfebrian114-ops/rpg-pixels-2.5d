@@ -58,6 +58,8 @@ func _initialize():
 		if not node.caption.begins_with("Bicara · ") and not node.has_meta("shop") and not node.get("action"): continue
 		if node.caption.begins_with("Bicara · ") or node.has_meta("shop"): people+=1
 		h.position = node.global_position+Vector2(0,26)
+		if node.get("action") in ["Peti","sleep"]: h.position=node.global_position+Vector2(15,0)
+		if node.get("action")=="ledger": h.position=node.global_position+Vector2(-25,0)
 		await wait(4)
 		check(w.get_node("Focus").target==node,node.caption+" focus")
 		match node.get("action"):

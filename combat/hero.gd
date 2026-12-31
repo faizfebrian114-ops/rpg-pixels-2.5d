@@ -189,13 +189,14 @@ func _physics_process(dt):
 					stats.stamina = stats.max_sp
 				$Camera2D.reset_smoothing()
 				enter(State.MOVE)
-	if state not in [State.DODGE,State.BLOCK]: stats.regenerate(dt)
+	if state not in [State.DODGE,State.BLOCK]: stats.regenerate(dt,1.15 if meal_effects.has("rest") else 1.0)
 	raise = move_toward(raise,1.0 if state==State.BLOCK else 0.0,dt/0.1)
 	move_and_slide()
 	stride += dt*(velocity.length()/12 if velocity.length()>0 else 1.6)
 	pose.animate()
 
 var pack
+var meal_effects := {}
 var attack := B.BLADE
 var defense := 0
 var guard_cost := B.GUARD_HIT
@@ -204,9 +205,12 @@ func refresh_gear():
 	var bonus = pack.bonuses()
 	stats.maximum = B.HP+bonus.hp
 	stats.max_sp = B.MAX_SP+bonus.sp
+	if meal_effects.has("soup"): stats.maximum=roundi(stats.maximum*1.1)
+	if meal_effects.has("bread"): stats.max_sp=roundf(stats.max_sp*1.1)
 	stats.hp = mini(stats.hp,stats.maximum)
 	stats.stamina = minf(stats.stamina,stats.max_sp)
 	attack = B.BLADE-8+bonus.attack
+	if meal_effects.has("steak"): attack=roundi(attack*1.1)
 	defense = bonus.def
 	guard_cost = maxf(1,B.GUARD_HIT+2-bonus.block)
 	potions = pack.count("health_potion")
