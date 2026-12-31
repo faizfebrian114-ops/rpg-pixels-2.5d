@@ -23,7 +23,7 @@ func apply(id:String):
 		var actor=record.actor
 		actor.message=record.message
 		actor.caption=record.caption
-		if site in SHELTER:
+		if site in SHELTER and not actor.has_meta("resident"):
 			var wet := id=="rain" or id=="storm"
 			if wet: actor.message="Aku berteduh di teras sampai hujan reda."
 			var goal:Vector2=record.home+Vector2(-24,-37) if wet else record.home

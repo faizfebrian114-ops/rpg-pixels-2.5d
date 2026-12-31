@@ -29,7 +29,7 @@ func setup(scene):
 	size = Vector2(640,384)
 	hide()
 
-func open(vendor := ""):
+func open(vendor := "", assortment:Array = []):
 	if world.hero.stats.hp<=0 or get_tree().paused: return
 	world.hero.guard = false
 	world.hero.queued = ""
@@ -37,7 +37,7 @@ func open(vendor := ""):
 	stock.clear()
 	if shop:
 		for item in bag.catalog.values():
-			if item.vendor==shop: stock.append(item.id)
+			if item.vendor==shop and (assortment.is_empty() or item.id in assortment): stock.append(item.id)
 		stock.sort_custom(func(a,b): return bag.catalog[a].buy<bag.catalog[b].buy)
 	selected = 30 if shop else maxi(0,bag.cells.find_custom(func(c): return not c.is_empty()))
 	confirm = ""

@@ -1,6 +1,7 @@
 extends "res://overworld/world.gd"
 const Land = preload("land.gd")
 
+var life=preload("res://daily/life.gd").new()
 var weather = preload("res://weather/forecast.gd").new()
 var atmosphere = preload("res://weather/atmosphere.gd").new()
 var clock = preload("res://world_time/clock.gd").new()
@@ -31,6 +32,8 @@ func _ready():
 	super()
 	add_child(atmosphere)
 	atmosphere.setup(self)
+	add_child(life)
+	life.setup.call_deferred(self)
 	add_child(sky)
 	sky.setup(self)
 	$UI.add_child(dial)

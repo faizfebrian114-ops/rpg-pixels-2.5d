@@ -5,6 +5,8 @@ const Service = preload("service.gd")
 const LEGACY = ["guild","inn","forge","store","church","watch","lab","house1","house2"]
 const KINDS = {"guild":"raid","inn":"inn","forge":"smith","store":"shop","church":"church","watch":"guard","lab":"alchemy","hall":"guild","clinic":"clinic","depot":"shop","workshop":"smith","post":"guild","player":"home"}
 const ROOFS = ["f5c1a7","a9bcc7","dbc195","aed3ba","f1dacf","c6a8ad"]
+var counters := {}
+var staff := {}
 var buildings := {}
 @onready var land = $Terrain
 @onready var grid = $Terrain.grid
@@ -42,6 +44,13 @@ func building(id:String):
 	depth.add_child(house)
 	house.build(kind,grid.sites[id].title)
 	buildings[id]=house
+	var desk=preload("res://daily/counter.gd")
+	if desk.LABELS.has(id):
+		var counter=desk.new()
+		depth.add_child(counter)
+		counter.position=p+Vector2(47,28)
+		counter.install(id)
+		counters[id]=counter
 	if kind in ["home","shop","guild","smith","inn","clinic"]:
 		house.roof.self_modulate = Color(ROOFS[grid.sites.keys().find(id)%6])
 		VillageArt.light(house,Vector2(60,-64),0.32)
@@ -76,13 +85,13 @@ func building(id:String):
 		"hall": interact("board",p+Vector2(49,-53),"Kabar desa","Pasar di timur. Rute perdagangan melewati dua jembatan.")
 		"lab":
 			for j in 8: prop(HERB+"flowers",p+Vector2(-155-j%4*16,40+j/4*22),0)
-		"post": interact("guard",p+Vector2(-55,39),"Bicara · Jaga","Di ujung jalan selatan ada penunjuk ke jalur dungeon.")
-		"inn": interact("host",p+Vector2(-52,42),"Bicara · Ina","Ada tempat duduk di dekat perapian.")
+		"post": staff.jaga=interact("guard",p+Vector2(-55,39),"Bicara · Jaga","Di ujung jalan selatan ada penunjuk ke jalur dungeon.")
+		"inn": staff.ina=interact("host",p+Vector2(-52,42),"Bicara · Ina","Ada tempat duduk di dekat perapian.")
 		"store":
 			fitting(house,8,61,-101,62,52)
-			interact("merchant",p+Vector2(-56,46),"Bicara · Sari","Selamat datang.")
+			staff.sari=interact("merchant",p+Vector2(-56,46),"Bicara · Sari","Selamat datang.")
 		"forge":
-			interact("smith",p+Vector2(-56,46),"Bicara · Bara","Tungku masih panas.")
+			staff.bara=interact("smith",p+Vector2(-56,46),"Bicara · Bara","Tungku masih panas.")
 			prop("kiln",p+Vector2(-173,32),62,32)
 			prop("weapons",p+Vector2(141,22),45)
 			VillageArt.light(self,p+Vector2(-175,4))

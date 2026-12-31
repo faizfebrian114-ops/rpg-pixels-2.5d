@@ -1,0 +1,13 @@
+{
+ "faith":[[0,"home","Tidur"],[330,"home","Bangun"],[360,"work","Doa pagi",4],[420,"work","Melayani warga",1],[720,"lunch","Makan bersama",2],[795,"work","Membaca",5],[960,"garden","Jalan sore",0],[1110,"work","Doa malam",4],[1200,"home","Istirahat",5],[1290,"home","Tidur"]],
+ "captain":[[0,"home","Tidur"],[270,"home","Bangun"],[300,"drill","Latihan pedang",6],[375,"gate","Patroli",4],[450,"work","Memeriksa laporan",5],[570,"square","Patroli",4],[720,"lunch","Makan bersama",5],[795,"work","Memeriksa laporan",5],[885,"drill","Melatih penjaga",7],[1050,"inn","Bersantai",2],[1170,"home","Istirahat",5],[1260,"home","Tidur"]],
+ "alchemy":[[0,"home","Tidur"],[480,"home","Bangun"],[540,"work","Membuka toko",1],[585,"work","Meracik ramuan",5],[720,"lunch","Makan bersama",2],[795,"herbs","Mencari bahan",5],[930,"work","Meneliti artefak",6],[1140,"work","Riset malam",6],[1260,"home","Membaca",4],[1380,"home","Tidur"]],
+ "field":[[0,"home","Tidur"],[315,"home","Bangun"],[360,"work","Bekerja"],[645,"market","Berbelanja"],[720,"cafe","Makan bersama"],[810,"work","Bekerja"],[1005,"square","Mengobrol"],[1140,"home","Istirahat"],[1245,"home","Tidur"]],
+ "craft":[[0,"home","Tidur"],[375,"home","Bangun"],[420,"work","Bekerja"],[660,"market","Berbelanja"],[735,"cafe","Makan bersama"],[825,"work","Bekerja"],[1080,"garden","Bersantai"],[1200,"home","Istirahat"],[1320,"home","Tidur"]],
+ "aid":[[0,"home","Tidur"],[360,"home","Bangun"],[420,"work","Bekerja"],[630,"clinic","Membantu warga"],[720,"square","Makan bersama"],[810,"work","Bekerja"],[1020,"market","Berbelanja"],[1170,"home","Istirahat"],[1290,"home","Tidur"]],
+ "watch":[[0,"home","Tidur"],[285,"home","Bangun"],[330,"drill","Latihan pedang"],[420,"work","Berjaga"],[660,"square","Patroli"],[750,"cafe","Makan bersama"],[885,"drill","Latihan penjaga"],[1050,"gate","Patroli"],[1200,"home","Istirahat"],[1260,"home","Tidur"]],
+ "night":[[0,"drill","Jaga malam"],[330,"gate","Serah terima"],[420,"work","Berjaga"],[600,"home","Tidur"],[990,"home","Bangun"],[1050,"cafe","Makan malam"],[1140,"drill","Jaga malam"]],
+ "smith":[[0,"home","Tidur"],[390,"home","Bangun"],[450,"work","Menempa"],[720,"work","Makan siang"],[765,"work","Menempa"],[1080,"cafe","Makan malam"],[1170,"home","Istirahat"],[1290,"home","Tidur"]],
+ "shop":[[0,"home","Tidur"],[390,"home","Bangun"],[450,"work","Berdagang"],[750,"work","Makan siang"],[795,"work","Berdagang"],[1140,"square","Mengobrol"],[1230,"home","Istirahat"],[1320,"home","Tidur"]],
+ "host":[[0,"home","Tidur"],[420,"home","Bangun"],[465,"work","Persiapan"],[510,"market","Berbelanja"],[570,"work","Melayani tamu"],[870,"work","Makan siang"],[915,"work","Melayani tamu"]]
+}

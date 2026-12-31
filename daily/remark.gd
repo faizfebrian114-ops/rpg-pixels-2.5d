@@ -11,8 +11,9 @@ func _ready():
 	set_process(true)
 
 func _process(_delta):
-	var x:float=get_parent().get_global_transform_with_canvas().origin.x
-	position.x=clampf(x,121,519)-x
+	var pos=get_parent().get_global_transform_with_canvas().origin
+	position.x=clampf(pos.x,121,519)-pos.x
+	position.y=48 if pos.y<140 else -56
 
 func _draw():
 	var font=ThemeDB.fallback_font

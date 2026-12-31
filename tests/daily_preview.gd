@@ -14,6 +14,8 @@ func _initialize():
 	change_scene_to_file("res://RowanV3.tscn")
 	await scene_changed
 	var w=current_scene
+	await process_frame
+	w.life.set_physics_process(false)
 	w.clock.elapsed_minutes=720
 	w.weather.begin("clear",840)
 	var town=w.get_node("Depth/Rowan")
@@ -27,7 +29,8 @@ func _initialize():
 		var place=w.dialogue.places[id]
 		place.set_physics_process(false)
 		var a=place.actor
-		a.reparent(town.depth)
+		if a.get_parent()!=town.depth: a.reparent(town.depth)
+		a.gesture(-1)
 		actors[id]=a
 		var first:Vector2i=center+[Vector2i(-5,0),Vector2i(4,0),Vector2i.ZERO][i]
 		var goal:Vector2i=center+[Vector2i(-1,0),Vector2i(1,0),Vector2i.ZERO][i]

@@ -19,6 +19,7 @@ func capture(w):
 	data.rowan_layout = 3
 	data.clock = w.clock.capture()
 	data.weather = w.weather.capture()
+	data.daily = w.life.capture()
 	data.doors = []
 	var town = w.get_node("Depth/Rowan")
 	for id in town.buildings:
@@ -32,6 +33,7 @@ func valid(d,w):
 	if not super(d,w): return false
 	if d.has("clock") and not w.clock.valid(d.clock): return false
 	if d.has("weather") and (not d.has("clock") or not w.weather.valid(d.weather,d.clock.minutes)): return false
+	if d.has("daily") and not w.life.valid(d.daily): return false
 	if not d.has("rowan_layout"): return true
 	if d.rowan_layout!=3 or not d.get("doors") is Array: return false
 	for id in d.doors:
@@ -60,3 +62,4 @@ func apply(w,source):
 	w.weather.restore(d.get("weather",{}),time.get("minutes",w.clock.calendar.start_minute))
 	w.clock.restore(time)
 	super(w,d)
+	w.life.restore(d.get("daily",{}))
