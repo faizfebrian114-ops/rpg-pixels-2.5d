@@ -1,43 +1,43 @@
-# Rowan 9.4.2 · Prototipe animasi pekerjaan
+# Rowan 9.4.2 · Pekerjaan warga dan bengkel Bara
 
-Basis `df73cb2`, branch `milestone-9-living-world`. Menunggu tinjauan visual. F5 tetap menggunakan gameplay 9.4.1.
+Branch `milestone-9-living-world`. Basis `df73cb2`, [prototipe](PROTOTYPE.md) `7890d6a`, integrasi `1ba64e9`. Menunggu penilaian pemilik sebelum 9.4.3. Jalankan proyek seperti biasa dengan F5 atau buka RowanV3.tscn.
 
-[Rekaman dari Godot](work.mp4) · [Bara](bara.png) · [Rami](rami.png) · [Laras](laras.png)
+[Video dari Godot](live/work.mp4) · [Bara](live/bara.png) · [Rami](live/rami.png) · [Laras](live/laras.png) · [Mira](live/mira.png) · [Bram](live/bram.png) · [Sari](live/sari.png)
 
-## Audit dan usulan
+## Mencoba di Rowan
 
-Di 9.4.1, gerak kerja warga biasa mengayunkan ikon lewat `daily/motion.gd`. Bara memegang pedang, Rami mendapat apel dan Laras tidak memiliki pose khusus untuk menawarkan barang. Titik kerja Rami ada di dekat rumah pertanian sehingga tangannya tidak mencapai tanaman.
+1. Datang ke bengkel distrik F pada pagi hari. Buka pintu dengan E, masuk lurus lalu belok kiri setelah melewati landasan. Atap menghilang dan Bara bekerja di depan tungku. Dekati Bara dari sebelah kanan lalu tekan E untuk berdagang. Papan pemesanan di luar tetap tersedia.
+2. Jadwal Senin normal mencakup berangkat pukul 07.30, toko buka pukul 08.00, makan siang pukul 12.00, kembali menempa pukul 12.45 dan tutup pukul 18.00. Beri waktu untuk perjalanan. Bara tetap bisa menempa di dalam saat badai.
+3. Saat cuaca cerah sekitar pukul 09.45, periksa ladang gandum, pasar, klinik, dermaga dan toko. Jika jadwal berubah saat mendekat, tunggu sampai pekerja tiba. Save lama dengan perjalanan aktif dapat membutuhkan waktu untuk menghitung ulang jalur.
 
-Contoh ini menggunakan enam pose tersendiri per warga, dengan waktu tahan yang berbeda pada setiap gerakan.
+## Implementasi dan berkas
 
-- Bara mengangkat palu, memukul landasan dan menarik tangan kembali. Percikan muncul ketika palu menyentuh besi.
-- Rami membungkuk, meraih gandum, berdiri membawa ikatan dan menurunkannya kembali.
-- Laras memilih apel, mengulurkannya, mengembalikan apel dan menyapa dengan tangan terbuka.
+- `daily/work/action.gd` dan UID, `jobs.png`, `crafts.png` serta kedua berkas impor. Setiap warga memiliki baris atlas dan durasi pose. Bara, Rami dan Laras memiliki masing-masing enam pose. Tujuh belas warga lain menggunakan empat pose masing-masing. Total 86 pose kerja pada sel 56 × 52 px. Atlas tambahan dibuat dengan generasi gambar dari referensi sprite proyek lalu dipotong, disesuaikan skalanya dan diperiksa. Animasi tiga heroine tetap seperti 9.4.1.
+- `daily/life.gd` dan `daily/motion.gd` mengatur aktivasi. Hanya pekerja dekat pemain yang sedang berada di posnya dan memiliki tugas cocok yang berganti pose. Komponen mengikuti langkah simulasi yang sudah ada. Perjalanan, percakapan dan perubahan tugas menghentikan pose. Animasi penawaran berhenti saat kios tutup. Ketika menu toko menjeda dunia, animasi juga berhenti.
+- `village/buildings/house.gd` dan `rowan_v3/live/town.gd` mengatur tungku, cahaya, landasan, tabrakan dan posisi kerja Bara di dalam bengkel. Hanya bengkel Bara yang menggunakan susunan ini. Landasan digambar di belakang palu dengan tabrakan tetap pada kaki landasan. `rowan_v3/live/residents.gd` memindahkan pos Rami ke barisan gandum.
+- `tests/work_preview/review.gd` dan UID menjalankan pemeriksaan pada scene utama. `docs/m942/live/` berisi MP4 dan enam PNG di atas. Folder induk menyimpan laporan serta arsip prototipe berupa PROTOTYPE.md, work.mp4, bara.png, rami.png, laras.png. Untuk mereproduksi prototipe lama gunakan commit 7890d6a.
 
-Usulan setelah disetujui adalah memilih animasi dan titik kerja dari data pekerjaan, memasang alat tetap di dunia, lalu menguji akses, jam layanan, percakapan dan cuaca di setiap lokasi. Tidak ada hasil panen, konsumsi stok, atau transaksi tambahan dalam prototipe.
+## Verifikasi
 
-## Berkas baru dan cara kerja
-
-- `tests/work_preview/jobs.png` dan `.import` berisi atlas 6 × 3 sel 56 × 52 px, dibuat dengan generasi gambar berdasarkan sprite Rowan dan diproses untuk menjaga skala serta posisi kaki.
-- `tests/work_preview/action.gd` beserta UID mengatur urutan pose, bayangan, alat dan interupsi. Komponen aktif saat warga berada di dekat pemain, sedang bekerja, tidak berjalan dan tidak diajak bicara.
-- `tests/work_preview/review.gd` beserta UID memuat RowanV3, menahan waktu pagi, memasang komponen satu per satu dan mengatur kamera 3×. Pemain diposisikan untuk setiap cuplikan dan Rami ditempatkan di sisi gandum. Kamera dan penempatan ini hanya untuk uji.
-- `docs/m942/` berisi laporan ini, tiga PNG dan video MP4 tanpa suara. Tidak ada modifikasi berkas gameplay sebelumnya.
-
-## Reproduksi lokal
-
-Dari root proyek dengan Godot 4.8 pada PATH. Mode grafis menulis ulang tiga PNG di folder laporan.
+Gunakan Godot 4.8 di PATH dari root proyek. Untuk merekam ulang dari ZIP tanpa dokumentasi buat folder docs/m942/live dahulu. Mode grafis menulis ulang PNG.
 
 ```powershell
 godot --headless --import
 godot --headless --fixed-fps 24 --script tests/work_preview/review.gd
-godot --headless --fixed-fps 15 --script tests/work_preview/review.gd
 godot --fixed-fps 24 --script tests/work_preview/review.gd
+godot --disable-vsync --script tests/life_profile.gd -- --bench --crowd
 ```
 
-## Hasil dan batasan
+Rekaman terkontrol memakai jam pagi 09.00. Skrip menempatkan pemain di depan pintu, menggunakan input E, bergerak masuk dan membuka toko. Kemudian skrip memindahkan pemain dan kamera di antara lokasi contoh dengan jam dibekukan. Gambar memakai kamera 2× atau 3×. Animasi berasal dari sistem pekerjaan yang dipakai F5. Video dibuat sebelum penyesuaian lebar tabrakan landasan dan penghentian penawaran saat pasar tutup.
 
-Checkpoint kode lokal `547fe23`. Godot 4.8 stable Linux, llvmpipe. Uji headless 24 dan 15 FPS lulus untuk semua pose, siklus, interupsi dengan simulasi penanda percakapan, pemulihan, dan berhenti saat penugasan berubah. Uji dasar life.gd (267 pemeriksaan) dan traffic_live.gd (nol kegagalan) lulus selama tahap prototipe. Belum diuji menyeluruh lewat input E, cuaca, muat ulang save, atau Windows.
+Uji awal gagal ketika perubahan tanda tangan build tidak cocok dengan skrip bangunan turunan. Tanda tangan dipulihkan dan bengkel memakai pengaturan tersendiri. Uji Ina pukul 09.00 mendapati ia berbelanja. Uji kios setelah badai pukul 12.45 mendapati Laras masih makan siang. Pengujian mengikuti jadwal asli dengan memeriksa seluruh pekerja pukul 09.45 dan kios setelah pukul 13.15.
 
-Rekaman pertama memperlihatkan pagar menutupi Rami dan kepala palu tertutup landasan. Titik berdiri dan urutan gambar disesuaikan. Rekaman ulang lulus dengan 5 siklus Bara, 2 Rami, 2 Laras. Sebagian pemain masih tertutup tepi kios ketika mendekati Laras. Sprite pekerjaan hanya menghadap kanan. Posisi alat dan ladang masih khusus demonstrasi. Tidak ada pengujian collision landasan atau penentuan rute ke titik panen baru.
+Uji akhir review.gd 24 FPS dari ZIP kode 1ba64e9 lulus sesudah impor bersih. Mencakup seluruh pose 20 warga, interupsi melalui penanda percakapan dan lanjut bekerja, akses toko dengan E, atap, jam makan, kerja di dalam saat badai, kios berhenti dan kembali menawarkan barang, keluar setelah tutup, posisi kerja bebas pada grid, perjalanan pagi ke bengkel dan jam buka. Pemeriksaan arsip dan dekode video H.264 787 frame (32,79 detik) lulus.
 
-Movie Maker menghasilkan 623 frame pada 24 FPS, durasi 25,96 detik, waktu proses 56 detik dan waktu render CPU 44,56 ms/frame. Dekode MP4 lulus. Driver tidak mendukung pengubahan VSync. Angka ini tidak mengukur FPS permainan normal atau biaya animasi seluruh desa. Perlu persetujuan tampilan sebelum integrasi, serta izin unggah branch tanpa merge.
+Lima belas skrip regresi lulus dalam rangkaian integrasi. Setelah penyesuaian tabrakan dan kondisi kios, sembilan skrip terkait dijalankan ulang dan lulus (life, weather, rowan_links, rowan_live, day_routes, traffic_live, meeting, daily_events, save). Enam lainnya (calendar, royal, combat, fluidity, dialogue_controls, inventory) terakhir dijalankan sebelum dua penyesuaian tersebut. Tidak ada kegagalan tersisa yang diketahui dalam kasus yang diuji.
+
+## Profil dan keterbatasan
+
+Godot 4.8 Linux llvmpipe, VSync tidak didukung. Startup 11,77 detik. Pagi 12,88 FPS, kedatangan 10,38, makan siang 11,78, badai 11,11, kerumunan 23 NPC aktif 10,72 (93,25 ms per frame, 145 draw call). Uji kerumunan sintetis mengukur aktivitas populasi, bukan 20 animasi pekerjaan serentak. Pembanding 9.4.1 sebesar 12,85 FPS dalam kerumunan dan profil sebelum V3 sebesar 86,90 ms per frame dalam kondisi berbeda. CPU proses rata-rata 211%, RSS puncak 528 MiB, tekstur akhir 118 MiB. Total pencarian rute 96 selama 51,98 ms. Biaya partikel tidak diisolasi dan performa mesin cloud bervariasi.
+
+Belum diuji pada Windows, seluruh kombinasi jadwal mingguan atau migrasi semua save lama. Interupsi 20 pekerja memakai penanda percakapan, bukan input manual satu per satu. Animasi tugas satu arah, sementara gerak perjalanan tetap delapan arah. Peralatan kecil merupakan bagian sprite. Tidak ada perubahan ekonomi, penambahan hasil panen atau konsumsi barang dari animasi. Tinjau posisi Bara dan tempo gerak sebelum memulai 9.4.3.
