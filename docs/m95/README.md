@@ -1,3 +1,5 @@
+> **Pembaruan** • [Implementasi Rowan 9.5, cara bermain dan bukti uji](live/README.md). Laporan di bawah mencatat tahap prototipe sebelumnya.
+
 # Rowan 9.5 • Rumah dan istirahat
 
 Prototipe lokal untuk review pemilik di `milestone-9-living-world`, commit kode `eae07ac` di atas 9.4.3 (`9fdab4d`). Belum masuk dunia utama. F5 dan simpanan Rowan tetap seperti 9.4.3.

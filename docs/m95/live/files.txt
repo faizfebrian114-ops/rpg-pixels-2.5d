@@ -1,0 +1,75 @@
+M	combat/hero.gd
+M	combat/vitals.gd
+M	daily/counter.gd
+M	daily/life.gd
+M	dialogue/bonds.gd
+M	dialogue/manager.gd
+R100	tests/housing/art/armor.png	housing/art/armor.png
+R079	tests/housing/art/armor.png.import	housing/art/armor.png.import
+R100	tests/housing/art/banner.png	housing/art/banner.png
+R079	tests/housing/art/banner.png.import	housing/art/banner.png.import
+R100	tests/housing/art/bench.png	housing/art/bench.png
+R079	tests/housing/art/bench.png.import	housing/art/bench.png.import
+R100	tests/housing/art/calendar.png	housing/art/calendar.png
+R079	tests/housing/art/calendar.png.import	housing/art/calendar.png.import
+R100	tests/housing/art/chest.png	housing/art/chest.png
+R079	tests/housing/art/chest.png.import	housing/art/chest.png.import
+R100	tests/housing/art/command.png	housing/art/command.png
+R079	tests/housing/art/command.png.import	housing/art/command.png.import
+R100	tests/housing/art/crystal.png	housing/art/crystal.png
+R079	tests/housing/art/crystal.png.import	housing/art/crystal.png.import
+R100	tests/housing/art/ivory.png	housing/art/ivory.png
+R079	tests/housing/art/ivory.png.import	housing/art/ivory.png.import
+R100	tests/housing/art/lilies.png	housing/art/lilies.png
+R079	tests/housing/art/lilies.png.import	housing/art/lilies.png.import
+A	housing/art/medals.png
+A	housing/art/medals.png.import
+R100	tests/housing/art/pine.png	housing/art/pine.png
+R080	tests/housing/art/pine.png.import	housing/art/pine.png.import
+R100	tests/housing/art/potions.png	housing/art/potions.png
+R079	tests/housing/art/potions.png.import	housing/art/potions.png.import
+R100	tests/housing/art/prayer.png	housing/art/prayer.png
+R079	tests/housing/art/prayer.png.import	housing/art/prayer.png.import
+R100	tests/housing/art/research.png	housing/art/research.png
+R079	tests/housing/art/research.png.import	housing/art/research.png.import
+R100	tests/housing/art/rest.png	housing/art/rest.png
+R080	tests/housing/art/rest.png.import	housing/art/rest.png.import
+R100	tests/housing/art/scarlet.png	housing/art/scarlet.png
+R079	tests/housing/art/scarlet.png.import	housing/art/scarlet.png.import
+R100	tests/housing/art/soup.png	housing/art/soup.png
+R080	tests/housing/art/soup.png.import	housing/art/soup.png.import
+R100	tests/housing/art/steak.png	housing/art/steak.png
+R079	tests/housing/art/steak.png.import	housing/art/steak.png.import
+R100	tests/housing/art/table.png	housing/art/table.png
+R079	tests/housing/art/table.png.import	housing/art/table.png.import
+R100	tests/housing/art/tea.png	housing/art/tea.png
+R080	tests/housing/art/tea.png.import	housing/art/tea.png.import
+R100	tests/housing/art/violet.png	housing/art/violet.png
+R079	tests/housing/art/violet.png.import	housing/art/violet.png.import
+A	housing/household.gd
+A	housing/household.gd.uid
+A	housing/interiors.gd
+A	housing/interiors.gd.uid
+A	housing/panel.gd
+A	housing/panel.gd.uid
+A	housing/state.gd
+A	housing/state.gd.uid
+A	housing/visits.gd
+A	housing/visits.gd.uid
+M	inventory/menu.gd
+M	inventory/save.gd
+M	rowan_v3/live/save.gd
+M	rowan_v3/live/service.gd
+M	rowan_v3/live/town.gd
+M	rowan_v3/live/world.gd
+M	tests/day_routes.gd
+A	tests/housing/live.gd
+A	tests/housing/live.gd.uid
+M	tests/housing/preview.gd
+M	tests/housing/state.gd
+M	tests/life.gd
+M	tests/rowan_links.gd
+M	tests/rowan_live.gd
+M	village/buildings/house.gd
+M	village/interaction/door.gd
+M	world_time/dial.gd
