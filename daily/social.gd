@@ -1,5 +1,6 @@
 extends RefCounted
 const Remark=preload("remark.gd")
+const Stories=preload("heroines/stories.gd")
 const LUNCH=preload("lunch.json")
 const MEETINGS=[
 	["lunch",["heroine_elysia","heroine_scarlett","heroine_selene"],720,795],
@@ -35,6 +36,12 @@ func update(sim,dt):
 	if w.interior or w.chart.visible or w.weather.current in ["rain","storm"]:
 		stop()
 		return
+	if active=="lunch":
+		for id in Stories.VOICES:
+			var person=sim.people[id]
+			if person.walking or person.job[0]!="lunch" or person.actor.global_position.distance_to(w.hero.position)>260:
+				stop()
+				return
 	if lines.is_empty():
 		if now==last_check: return
 		last_check=now
@@ -50,7 +57,10 @@ func update(sim,dt):
 			if e[0]=="lunch" and anchor.job[0]!="lunch": continue
 			if e[0]!="lunch" and rng.randf()>0.33: continue
 			active=e[0]
-			lines=LUNCH.data if active=="lunch" else LINES[active]
+			if active=="lunch":
+				var key=Stories.theme(w.clock.day,w.weather.current,w.crypt_flags.has("completed"))
+				lines=LUNCH.data if key=="ink" and w.clock.day%3==0 else Stories.lunch(key)
+			else: lines=LINES[active]
 			cooldown[active]=now+180
 			index=0
 			observed+=1
@@ -67,9 +77,10 @@ func update(sim,dt):
 	if r.walking or r.actor.global_position.distance_to(w.hero.position)>260:
 		stop()
 		return
-	bubble=Remark.new()
-	r.actor.add_child(bubble)
-	bubble.say(r.title,row[1],Color(row[3]))
+	if active!="lunch":
+		bubble=Remark.new()
+		r.actor.add_child(bubble)
+		bubble.say(r.title,row[1],Color(row[3]))
 	if r.featured: r.actor.gesture(int(row[2]))
 	index+=1
-	left=2.45
+	left=3.1 if active=="lunch" else 2.45

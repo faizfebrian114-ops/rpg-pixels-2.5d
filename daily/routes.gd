@@ -74,7 +74,7 @@ func destination(id:String,site:String,slot:int)->Vector2:
 	match site:
 		"work": return posts[id]
 		"home": target=homes[id]
-		"lunch": target=plaza+Vector2([-32,32,0][slot],32)
+		"lunch": target=plaza+Vector2([-32,32,0][slot],16 if slot==2 else 32)
 		"square": target=plaza+offset+Vector2(0,112)
 		"drill": target=town.entry("watch")+offset+Vector2(0,80)
 		"gate": target=town.entry("post")+offset+Vector2(0,80)

@@ -5,6 +5,7 @@ const SHELTER=preload("res://weather/responses.gd").SHELTER
 const Motion=preload("motion.gd")
 var routes=preload("routes.gd").new()
 var traffic=preload("traffic.gd").new()
+var ambient=preload("heroines/ambient.gd").new()
 var social=preload("social.gd").new()
 var people={}
 var town
@@ -25,6 +26,7 @@ func register(id,a):
 
 func setup(w):
 	world=w
+	w.get_node("UI").add_child(ambient)
 	town=w.get_node("Depth/Rowan")
 	for id in w.dialogue.places:
 		var place=w.dialogue.places[id]
@@ -45,7 +47,7 @@ func setup(w):
 		doors[routes.cell(door.global_position)]=door
 	w.clock.minute_changed.connect(func(_day,_minute): refresh())
 	w.weather.changed.connect(func(_id): refresh())
-	w.clock.skipped.connect(func(_amount): social.stop())
+	w.clock.skipped.connect(func(_amount): interrupt())
 	started=true
 	restore(pending)
 
@@ -74,6 +76,7 @@ func rebuild_active():
 		r.tier=0 if close else (1 if near(r.actor.global_position,820) else 2)
 		if not close and r.work: r.work.stop()
 		if r.featured:
+			if not close: r.moment.stop()
 			world.dialogue.places[r.id].warm(close)
 		if r.walking or r.tier<2: active.append(r)
 
@@ -95,6 +98,13 @@ func _physics_process(dt):
 			r.step(self,r.elapsed)
 		r.elapsed=0
 	social.update(self,dt)
+	ambient.update(self,dt)
+
+func interrupt():
+	ambient.clear()
+	social.stop()
+	for r in active:
+		if r.featured: r.moment.stop()
 
 func open_path(pos:Vector2):
 	var c=routes.cell(pos)
@@ -119,11 +129,15 @@ func capture():
 	var moving={}
 	for r in people.values():
 		if r.walking: moving[r.id]=r.actor.global_position
-	return {"version":1,"moving":moving,"cooldown":social.cooldown.duplicate()}
+	return {"version":1,"moving":moving,"heard":ambient.seen.duplicate(),"cooldown":social.cooldown.duplicate()}
 
 static func valid(data)->bool:
 	if not data is Dictionary or data.get("version")!=1: return false
 	if not data.get("moving") is Dictionary or not data.get("cooldown") is Dictionary: return false
+	var heard=data.get("heard",{})
+	if not heard is Dictionary: return false
+	for id in heard:
+		if not preload("heroines/stories.gd").VOICES.has(id) or not heard[id] is int or heard[id]<1: return false
 	for id in data.moving:
 		var p=data.moving[id]
 		if not Schedule.PEOPLE.data.has(id) or not p is Vector2 or not p.is_finite() or not Rect2(-8192,0,8192,7168).has_point(p): return false
@@ -135,7 +149,9 @@ func restore(data):
 	if not started:
 		pending=data
 		return
-	social.stop()
+	interrupt()
+	social.last_check=-1
+	ambient.seen=data.get("heard",{}).duplicate()
 	social.cooldown=data.get("cooldown",{}).duplicate()
 	refresh(true)
 	for id in data.get("moving",{}):

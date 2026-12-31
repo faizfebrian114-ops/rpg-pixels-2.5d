@@ -77,6 +77,7 @@ func begin(id:String, event_background:=false):
 	closing = false
 	skip = false
 	auto = false
+	if world.get("life")!=null: world.life.interrupt()
 	active = true
 	old_mode = get_window().content_scale_mode
 	old_stretch = get_window().content_scale_stretch

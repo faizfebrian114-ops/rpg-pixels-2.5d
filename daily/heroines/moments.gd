@@ -1,6 +1,11 @@
 extends Node2D
 
-# Preview-only overlay. Only claim the body when its scheduled action is active.
+# Alternative assignments reuse a compatible set of hand poses.
+const VARIANTS={
+	"heroine_scarlett":["Menandai jalur bukit","Menyusun rute latihan","Memetakan makam"],
+	"heroine_selene":["Menyaring air hujan","Menyuling mint","Menguji serbuk makam"],
+	"heroine_elysia":["Menyiapkan doa bagi musafir","Membaca catatan paroki","Mencatat nama dari makam"]
+}
 const ROWS={
 	"heroine_elysia":["Membaca",0,[[0,.55],[1,.28],[2,.42],[3,.92],[4,.35],[3,.65],[2,.3],[1,.2],[5,1.1],[0,.38]]],
 	"heroine_scarlett":["Memeriksa laporan",1,[[0,.46],[1,.38],[2,.65],[3,.82],[2,.38],[4,.45],[1,.22],[0,.2],[5,.94],[0,.32]]],
@@ -18,6 +23,7 @@ func bind(r):
 	resident=r
 	sequence=ROWS[r.id][2]
 	r.actor.add_child(self)
+	if r.id=="heroine_selene": sprite.modulate=Color(1.16,1.12,1.18)
 	sprite.texture=preload("tasks.png")
 	sprite.hframes=6
 	sprite.vframes=3
@@ -37,7 +43,8 @@ func stop():
 func advance(dt,interrupted):
 	var r=resident
 	var row=ROWS[r.id]
-	if interrupted or r.walking or r.tier!=0 or r.job[1]!=row[0] or r.actor.action!=r.job[2]:
+	var fits=r.job[1]==row[0] or r.job[1] in VARIANTS[r.id]
+	if interrupted or r.walking or r.tier!=0 or not fits or r.actor.action!=r.job[2] or r.job[0]!="work":
 		stop()
 		return
 	if not active:

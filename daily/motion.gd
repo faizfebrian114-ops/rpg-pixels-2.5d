@@ -17,6 +17,7 @@ var stalled:=0.0
 var phase:=0.0
 var prop:Sprite2D
 var work
+var moment
 var gait
 var speed:=0.0
 var base:Vector2
@@ -34,7 +35,10 @@ func setup(key,a,info,index):
 	slot=index
 	featured=id.begins_with("heroine_")
 	default_layer=a.blocker.collision_layer
-	if not featured:
+	if featured:
+		moment=preload("heroines/moments.gd").new()
+		moment.bind(self)
+	else:
 		base=a.sprite.position
 		gait=preload("gait.gd").new()
 		gait.setup(a,id)
@@ -48,6 +52,7 @@ func setup(key,a,info,index):
 			work.setup(self)
 
 func assign(sim,next,target,initial):
+	if moment: moment.stop()
 	if work: work.stop()
 	sim.traffic.cancel(self)
 	job=next
@@ -65,6 +70,7 @@ func assign(sim,next,target,initial):
 	else: travel(sim)
 
 func travel(sim,avoid=null):
+	if moment: moment.stop()
 	if work: work.stop()
 	stalled=0
 	if actor.global_position.distance_to(goal)<1:
@@ -133,6 +139,7 @@ func step(sim,dt):
 			if actor.phase>4.0 and actor.action!=job[2]: actor.gesture(job[2])
 			elif actor.action>=0 and actor.phase>5.0: actor.gesture(job[2])
 			actor.tick(dt,actor.position)
+			moment.advance(dt,sim.world.dialogue.active)
 		elif prop.visible:
 			prop.position=Vector2(9,-19+sin(phase*4)*3)
 			prop.rotation=sin(phase*5)*0.25
