@@ -13,7 +13,20 @@ func _initialize():
 	w.hero.position=w.town_spawn()+Vector2(8,70)
 	w.fx.camera.reset_smoothing()
 	w.weather.begin("clear",900)
-	for sample in ["morning","approach","lunch","storm"]:
+	var samples=["morning","approach","lunch","storm"]
+	if "--crowd" in OS.get_cmdline_user_args(): samples.append("crowd")
+	for sample in samples:
+		if sample=="crowd":
+			w.clock.set_process(false)
+			var index=0
+			for r in sim.people.values():
+				var origin=w.town_spawn()+Vector2((index%6-3)*64,96+(index/6)*48)
+				var goal=origin+Vector2(64 if index%2==0 else -64,32)
+				r.actor.position=sim.routes.point(sim.routes.nearest(origin))
+				r.assign(sim,r.job,sim.routes.point(sim.routes.nearest(goal)),false)
+				index+=1
+			sim.rebuild_active()
+			assert(sim.active.size()==23)
 		if sample=="approach": w.clock.jump(720-w.clock.elapsed_minutes)
 		if sample=="lunch":
 			for i in 400:

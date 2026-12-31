@@ -1,5 +1,11 @@
 extends RefCounted
-# Prototype. Instantiated only by the traffic review scene.
+# One reservation per doorway, discarded on reassignment or load.
+func cancel(r):
+	yielding.erase(r)
+	cooldown.erase(r.id)
+	for door in passage.keys():
+		if passage[door]==r: passage.erase(door)
+
 const SPACE=21.0
 const LOOK=88.0
 var passage={}
@@ -11,7 +17,7 @@ var detours:=0
 func free_passages():
 	for door in passage.keys():
 		var owner=passage[door]
-		if not owner.walking or owner.actor.global_position.distance_to(door.global_position)>52:
+		if owner.tier==2 or not owner.walking or owner.actor.global_position.distance_to(door.global_position)>52:
 			passage.erase(door)
 
 func next_direction(r)->Vector2:
@@ -55,6 +61,10 @@ func reserve(sim,r,p:Vector2,heading:Vector2)->bool:
 func pass_around(sim,r,obstacle:Vector2):
 	if cooldown.get(r.id,0)>0: return
 	cooldown[r.id]=1.5
+	# Leave room for a lateral first step when the two actors are already close.
+	var start:Vector2=r.actor.global_position
+	if start.distance_to(obstacle)<30:
+		obstacle=start+start.direction_to(obstacle)*32
 	var route=sim.routes.path(r.actor.global_position,r.goal,obstacle)
 	if route.size()<2: return
 	# Avoid reversing to the centre of the current grid square.
@@ -67,7 +77,7 @@ func permit(sim,r,others,dt:float)->bool:
 	var p:Vector2=r.actor.global_position
 	if yielding.has(r):
 		var ticket=yielding[r]
-		if not passage.has(ticket[0]):
+		if not passage.has(ticket[0]) or passage[ticket[0]]==r:
 			yielding.erase(r)
 			r.travel(sim)
 			return false
@@ -91,7 +101,10 @@ func permit(sim,r,others,dt:float)->bool:
 			if not other.walking: pass_around(sim,r,q)
 			elif r.slot<other.slot and facing.dot(heading)<-0.8:
 				pass_around(sim,r,(p+q)*0.5)
-		if p.distance_to(q)<SPACE+dt*55 and next_direction(r).dot(delta)>0:
+		var predicted=p.move_toward(p+next_direction(r)*16,dt*55)
+		if predicted.distance_to(q)<minf(SPACE,delta.length()):
+			if r.slot<other.slot and facing.dot(delta)<0 and not passage.values().has(r):
+				pass_around(sim,r,q)
 			waits+=1
 			return false
 	return true

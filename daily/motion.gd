@@ -16,7 +16,8 @@ var path:=PackedVector2Array()
 var stalled:=0.0
 var phase:=0.0
 var prop:Sprite2D
-var stride:ShaderMaterial
+var gait
+var speed:=0.0
 var base:Vector2
 var default_layer:int
 var attempts:=0
@@ -34,16 +35,15 @@ func setup(key,a,info,index):
 	default_layer=a.blocker.collision_layer
 	if not featured:
 		base=a.sprite.position
-		if a.sprite.texture is AtlasTexture:
-			stride=ShaderMaterial.new()
-			stride.shader=preload("stride.gdshader")
-			a.sprite.material=stride
+		gait=preload("gait.gd").new()
+		gait.setup(a,id)
 		prop=Sprite2D.new()
 		prop.scale=Vector2.ONE*0.45
 		a.add_child(prop)
 		prop.hide()
 
 func assign(sim,next,target,initial):
+	sim.traffic.cancel(self)
 	job=next
 	goal=target
 	attempts=0
@@ -85,11 +85,13 @@ func travel(sim,avoid=null):
 			actor.global_position=p
 		path=sim.routes.path(actor.global_position,goal)
 	walking=true
-	actor.blocker.collision_layer=0
+	actor.blocker.collision_layer=default_layer
+	if not featured: prop.hide()
 	if featured: actor.gesture(-1)
 
 func arrive(sim):
 	walking=false
+	speed=0
 	actor.blocker.collision_layer=default_layer
 	path.clear()
 	if featured:
@@ -98,7 +100,7 @@ func arrive(sim):
 		actor.sprite.position=base
 		actor.sprite.flip_h=false
 		prop.position=Vector2(9,-19)
-		if stride: stride.set_shader_parameter("beat",0.0)
+		gait.idle(actor)
 		var item=ITEMS.get(job[1],"")
 		if job[1]=="Bekerja":
 			item={"mira":"health_potion","ratih":"small_health_potion","danu":"iron_sword","ayu":"bread","nara":"apple","rami":"apple"}.get(id,"")
@@ -106,9 +108,16 @@ func arrive(sim):
 		if prop.visible: prop.texture=load("res://inventory/art/"+item+".png")
 	if id in ["bara","sari","laras","ina"] and sim.started: sim.Hours.refresh(sim.world,sim.town,sim.people)
 
+func hold():
+	speed=0
+	if featured: actor.tick(0.016,actor.position)
+	else: gait.advance(actor,Vector2.ZERO)
+
 func step(sim,dt):
 	phase+=dt
-	if actor.get_meta("talk_until",0)>Time.get_ticks_msec(): return
+	if actor.get_meta("talk_until",0)>Time.get_ticks_msec():
+		if walking: hold()
+		return
 	if retry_after>0:
 		retry_after-=dt
 		if retry_after<=0: travel(sim)
@@ -128,7 +137,9 @@ func step(sim,dt):
 		arrive(sim)
 		return
 	var here:Vector2=actor.global_position
-	var next=here.move_toward(path[0],dt*52)
+	speed=move_toward(speed,52.,dt*480.)
+	if path.size()==1: speed=minf(speed,maxf(14.,sqrt(800.*here.distance_to(goal))))
+	var next=here.move_toward(path[0],dt*speed)
 	sim.open_path(here)
 	var hero:Vector2=sim.world.hero.global_position
 	var blocked=next.distance_to(hero)<18 and next.distance_to(hero)<here.distance_to(hero)
@@ -138,9 +149,8 @@ func step(sim,dt):
 		else:
 			actor.global_position=next
 			if not featured and tier<2:
-				if stride: stride.set_shader_parameter("beat",snappedf(sin(phase*10),0.25))
-				if absf(next.x-here.x)>0.1: actor.sprite.flip_h=next.x<here.x
-				actor.sprite.position=base+Vector2(sin(phase*10),-absf(sin(phase*10))*2).round()
+				gait.advance(actor,next-here)
+	else: hold()
 	if here.distance_to(actor.global_position)<0.01:
 		stalled+=dt
 		if stalled>1.25:

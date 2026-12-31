@@ -4,6 +4,7 @@ const Hours=preload("hours.gd")
 const SHELTER=preload("res://weather/responses.gd").SHELTER
 const Motion=preload("motion.gd")
 var routes=preload("routes.gd").new()
+var traffic=preload("traffic.gd").new()
 var social=preload("social.gd").new()
 var people={}
 var town
@@ -82,11 +83,15 @@ func _physics_process(dt):
 		poll=0.25
 		release_doors()
 		rebuild_active()
+	traffic.free_passages()
 	for r in active:
 		r.elapsed+=dt
 		if r.tier==1 and r.elapsed<0.1: continue
 		if r.tier==2 and r.elapsed<0.5: continue
-		r.step(self,r.elapsed)
+		if r.walking and r.tier<2 and not traffic.permit(self,r,active,r.elapsed):
+			r.hold()
+		else:
+			r.step(self,r.elapsed)
 		r.elapsed=0
 	social.update(self,dt)
 
