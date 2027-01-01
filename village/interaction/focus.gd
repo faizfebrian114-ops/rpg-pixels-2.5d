@@ -30,7 +30,11 @@ func _unhandled_key_input(event: InputEvent):
 	if target and event.pressed and not event.echo and event.keycode == KEY_E:
 		if target.has_meta("speaker"):
 			get_viewport().set_input_as_handled()
-			get_tree().current_scene.dialogue.begin(target.get_meta("speaker"))
+			var world=get_tree().current_scene
+			var id=target.get_meta("speaker")
+			if world.get("social_panel") and world.bonds.records[id].met:
+				world.social_panel.begin(id)
+			else: world.dialogue.begin(id)
 			return
 		var shop = target.get_meta("shop","")
 		if shop:

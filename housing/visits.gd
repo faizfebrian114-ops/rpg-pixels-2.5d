@@ -19,7 +19,7 @@ func converse(id,record):
 	if p.get("talk_day",0)==day: return ""
 	p.talk_day=day
 	p.talk_count=mini(3,p.get("talk_count",0)+1)
-	if record.stage=="Acquaintance" and p.talk_count>=3: record.stage="Friend"
+	preload("res://social/progress.gd").reward(record,world.bonds.STAGES,day,"talk",2,1)
 	if not State.can_visit(true,record.stage,true): return ""
 	var hours=WINDOWS[key]
 	if world.clock.minute>=hours[1]: return ""

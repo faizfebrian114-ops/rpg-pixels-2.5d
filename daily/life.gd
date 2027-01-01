@@ -58,6 +58,7 @@ func refresh(initial=false):
 	for id in people:
 		var r=people[id]
 		var job=Schedule.resolve(id,world.clock.day,world.clock.minute,world.weather.current,world.crypt_flags.has("completed"))
+		if r.featured: job=preload("res://social/outing.gd").job_for(world,id,job)
 		var target=routes.destination(id,job[0],r.slot)
 		if job[0]=="work" and r.site in SHELTER and world.weather.current in ["rain","storm"]:
 			target=r.post+Vector2(-24,-37)

@@ -130,6 +130,9 @@ func _initialize():
 		var door=house.door
 		check(door.use(h)!="" and not door.opened,"locked "+key)
 		await arrive(town.entry("player")+Vector2(0,70))
+		# 9.6 uses both affection and trust. Cross the Friend threshold on day three.
+		w.bonds.records[id].affection=19- w.bonds.Catalog.PEOPLE[id].options[0][1]
+		w.bonds.records[id].trust=4
 		for day in 3:
 			w.clock.jump(1440-w.clock.minute+600)
 			w.dialogue.animated=false

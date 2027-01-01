@@ -151,14 +151,17 @@ func choose(index:int):
 	sound.cue("choose")
 	var option = person.options[index]
 	lines.append(["answer"+str(index),portrait.emotion,option[0]])
-	gain = world.bonds.meet(speaker,index)
+	gain = world.bonds.meet(speaker,index,world.get("visits")!=null)
 	var reply = option[3]
 	if person.has("heal") and index==0 and gain>0:
 		var stats = world.hero.stats
 		var before = stats.hp
 		stats.adjust(person.heal)
 		if stats.hp>before: reply += "  (+%d HP)"%(stats.hp-before)
-	if world.get("visits"): reply+=world.visits.converse(speaker,record)
+	if world.get("visits"):
+		var before_talk=record.affection
+		reply+=world.visits.converse(speaker,record)
+		gain+=record.affection-before_talk
 	lines.append(["reply"+str(index),option[2],reply])
 	next_line()
 

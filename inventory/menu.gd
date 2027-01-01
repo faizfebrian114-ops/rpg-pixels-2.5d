@@ -170,7 +170,7 @@ func button(cmd,x,y,w,hot=false):
 
 func icon(id,p):
 	if not icons.has(id): icons[id] = load(bag.catalog[id].icon)
-	draw_texture(icons[id],p)
+	draw_texture_rect(icons[id],Rect2(p,Vector2(28,28)),false)
 
 func portrait():
 	var pose = world.hero.pose

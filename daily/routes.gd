@@ -79,6 +79,8 @@ func destination(id:String,site:String,slot:int)->Vector2:
 		"drill": target=town.entry("watch")+offset+Vector2(0,80)
 		"gate": target=town.entry("post")+offset+Vector2(0,80)
 		"herbs": target=town.entry("lab")+Vector2(-160,80)
+		"stroll": target=town.entry("gazebo")+offset+Vector2(144,112)
+		"pier": target=town.entry("pier")+offset+Vector2(0,110)
 		"garden": target=town.entry("gazebo")+offset+Vector2(0,96)
 		"cafe": target=town.entry("inn")+offset+Vector2(0,96)
 		_: target=town.entry(site)+offset+Vector2(0,96)
