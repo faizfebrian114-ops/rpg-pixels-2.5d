@@ -1,3 +1,5 @@
+> [Implementasi 9.6 di Rowan dan bukti pengujian](live/README.md). Bagian berikut mendokumentasikan prototipe sebelum integrasi.
+
 # Rowan 9.6 • Review interaksi sosial
 
 Status prototipe lokal pada `milestone-9-living-world`, kode `369c106` di atas `7b2e7b4`. Tidak ada perubahan pada scene utama, aset, atau save pemain. F5 tetap menjalankan 9.5.
